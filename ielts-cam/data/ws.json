@@ -160,6 +160,38 @@
 }
 },
 {
+"id": "CW1703",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 17 Test 3",
+"source": "Cam 17 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The chart below gives information about how families in one country spent their weekly income in 1968 and in 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T3_T1.png"
+},
+"t2": {
+"p": "Some people believe that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW1704",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 17 Test 4",
+"source": "Cam 17 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The graph below shows the number of shops that closed and the number of new shops that opened in one country between 2011 and 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T4_T1.png"
+},
+"t2": {
+"p": "Nowadays, a growing number of people with health problems are trying alternative medicines and treatments instead of visiting their usual doctor. Do you think this is a positive or a negative development?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -290,6 +322,32 @@
 }
 },
 {
+"id": "CW11703",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 17 Test 3",
+"source": "The chart below gives information about how families in one country sp…",
+"minutes": 20,
+"t1": {
+"p": "The chart below gives information about how families in one country spent their weekly income in 1968 and in 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T3_T1.png"
+}
+},
+{
+"id": "CW11704",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 17 Test 4",
+"source": "The graph below shows the number of shops that closed and the number o…",
+"minutes": 20,
+"t1": {
+"p": "The graph below shows the number of shops that closed and the number of new shops that opened in one country between 2011 and 2018. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -407,6 +465,30 @@
 "minutes": 45,
 "t2": {
 "p": "Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?"
+}
+},
+{
+"id": "CW21703",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 17 Test 3",
+"source": "Some people believe that professionals, such as doctors and engineers,…",
+"minutes": 45,
+"t2": {
+"p": "Some people believe that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW21704",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 17 Test 4",
+"source": "Nowadays, a growing number of people with health problems are trying a…",
+"minutes": 45,
+"t2": {
+"p": "Nowadays, a growing number of people with health problems are trying alternative medicines and treatments instead of visiting their usual doctor. Do you think this is a positive or a negative development?"
 }
 },
 {
@@ -790,6 +872,82 @@
 ]
 },
 {
+"id": "CS1703",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 17 Test 3",
+"source": "Part 2: Describe a monument (e.g. a statue or sculpture) that you like",
+"p1": [
+{
+"topic": "Drinks",
+"qs": [
+"What do you like to drink with your dinner? [Why?]",
+"Do you drink a lot of water every day? [Why/Why not?]",
+"Do you prefer drinking tea or coffee? [Why?]",
+"If people visit you in your home, what do you usually offer them to drink? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a monument (e.g. a statue or sculpture) that you like.",
+"You should say:",
+"– what this monument is",
+"– where this monument is",
+"– what it looks like",
+"and explain why you like this monument."
+],
+"round": []
+},
+"p3": [
+"What kinds of monuments do tourists in your country enjoy visiting?",
+"Why do you think there are often statues of famous people in public places?",
+"Do you agree that old monuments and buildings should always be preserved?",
+"Why is architecture such a popular university subject?",
+"In what ways has the design of homes changed in recent years?",
+"To what extent does the design of buildings affect people's moods?"
+]
+},
+{
+"id": "CS1704",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 17 Test 4",
+"source": "Part 2: Describe an occasion when you had to do something in a hurry",
+"p1": [
+{
+"topic": "Maps",
+"qs": [
+"Do you think it's better to use a paper map or a map on your phone? [Why?]",
+"When was the last time you needed to use a map? [Why/Why not?]",
+"If you visit a new city, do you always use a map to find your way around? [Why/Why not?]",
+"In general, do you find it easy to read maps? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe an occasion when you had to do something in a hurry.",
+"You should say:",
+"– what you had to do",
+"– why you had to do this in a hurry",
+"– how well you did this",
+"and explain how you felt about having to do this in a hurry."
+],
+"round": []
+},
+"p3": [
+"Do you think it's OK to arrive late when meeting a friend?",
+"What should happen to people who arrive late for work?",
+"Can you suggest how people can make sure they don't arrive late?",
+"Is it better to study for long periods or in shorter blocks of time?",
+"What are the likely effects of students not managing their study time well?",
+"How important is it for students to have enough leisure time?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -975,6 +1133,44 @@
 "How much reading do you do for your work/studies? [Why/Why not?]",
 "What kinds of books do you read for pleasure? [Why/Why not?]",
 "Do you prefer to read a newspaper or a magazine online, or to buy a copy? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11703",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Drinks",
+"source": "Cam 17 · Test 3",
+"p1": [
+{
+"topic": "Drinks",
+"qs": [
+"What do you like to drink with your dinner? [Why?]",
+"Do you drink a lot of water every day? [Why/Why not?]",
+"Do you prefer drinking tea or coffee? [Why?]",
+"If people visit you in your home, what do you usually offer them to drink? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11704",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Maps",
+"source": "Cam 17 · Test 4",
+"p1": [
+{
+"topic": "Maps",
+"qs": [
+"Do you think it's better to use a paper map or a map on your phone? [Why?]",
+"When was the last time you needed to use a map? [Why/Why not?]",
+"If you visit a new city, do you always use a map to find your way around? [Why/Why not?]",
+"In general, do you find it easy to read maps? [Why/Why not?]"
 ]
 }
 ]
@@ -1170,6 +1366,44 @@
 }
 },
 {
+"id": "CS21703",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 17 Test 3",
+"source": "Describe a monument (e.g. a statue or sculpture) that you like.",
+"p2": {
+"card": [
+"Describe a monument (e.g. a statue or sculpture) that you like.",
+"You should say:",
+"– what this monument is",
+"– where this monument is",
+"– what it looks like",
+"and explain why you like this monument."
+],
+"round": []
+}
+},
+{
+"id": "CS21704",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 17 Test 4",
+"source": "Describe an occasion when you had to do something in a hurry.",
+"p2": {
+"card": [
+"Describe an occasion when you had to do something in a hurry.",
+"You should say:",
+"– what you had to do",
+"– why you had to do this in a hurry",
+"– how well you did this",
+"and explain how you felt about having to do this in a hurry."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -1327,6 +1561,38 @@
 "Why have cities increased in size in recent years?",
 "What are the challenges created by ever-growing cities?",
 "In what ways do you think cities of the future will be different to cities today?"
+]
+},
+{
+"id": "CS31703",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Public monuments, Architecture",
+"source": "Cam 17 · Test 3",
+"p3": [
+"What kinds of monuments do tourists in your country enjoy visiting?",
+"Why do you think there are often statues of famous people in public places?",
+"Do you agree that old monuments and buildings should always be preserved?",
+"Why is architecture such a popular university subject?",
+"In what ways has the design of homes changed in recent years?",
+"To what extent does the design of buildings affect people's moods?"
+]
+},
+{
+"id": "CS31704",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Arriving late, Managing study time",
+"source": "Cam 17 · Test 4",
+"p3": [
+"Do you think it's OK to arrive late when meeting a friend?",
+"What should happen to people who arrive late for work?",
+"Can you suggest how people can make sure they don't arrive late?",
+"Is it better to study for long periods or in shorter blocks of time?",
+"What are the likely effects of students not managing their study time well?",
+"How important is it for students to have enough leisure time?"
 ]
 }
 ]

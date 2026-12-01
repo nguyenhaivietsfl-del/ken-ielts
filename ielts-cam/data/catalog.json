@@ -218,5 +218,49 @@
 "duration": 0,
 "count": 40,
 "set": "Cambridge IELTS 17"
+},
+{
+"id": "L1703",
+"type": "Listening",
+"title": "Cambridge IELTS 17 – Test 3 – Listening",
+"source": "Cam 17 · Test 3",
+"minutes": 0,
+"audio": "audio/L1703.mp3",
+"duration": 1805,
+"count": 40,
+"set": "Cambridge IELTS 17"
+},
+{
+"id": "R1703",
+"type": "Reading",
+"title": "Cambridge IELTS 17 – Test 3 – Reading",
+"source": "Cam 17 · Test 3",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 17"
+},
+{
+"id": "L1704",
+"type": "Listening",
+"title": "Cambridge IELTS 17 – Test 4 – Listening",
+"source": "Cam 17 · Test 4",
+"minutes": 0,
+"audio": "audio/L1704.mp3",
+"duration": 1783,
+"count": 40,
+"set": "Cambridge IELTS 17"
+},
+{
+"id": "R1704",
+"type": "Reading",
+"title": "Cambridge IELTS 17 – Test 4 – Reading",
+"source": "Cam 17 · Test 4",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 17"
 }
 ]

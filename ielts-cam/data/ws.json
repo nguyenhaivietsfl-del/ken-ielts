@@ -16,6 +16,54 @@
 }
 },
 {
+"id": "CW1502",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 15 Test 2",
+"source": "Cam 15 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T2_T1.png"
+},
+"t2": {
+"p": "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying. To what extent do you agree or disagree with this statement?"
+}
+},
+{
+"id": "CW1503",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 15 Test 3",
+"source": "Cam 15 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows how instant noodles are manufactured. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T3_T1.png"
+},
+"t2": {
+"p": "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW1504",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 15 Test 4",
+"source": "Cam 15 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T4_T1.png"
+},
+"t2": {
+"p": "In some cultures, children are often told that they can achieve anything if they try hard enough. What are the advantages and disadvantages of giving children this message?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -29,6 +77,45 @@
 }
 },
 {
+"id": "CW11502",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 15 Test 2",
+"source": "The graph below shows the number of tourists visiting a particular Car…",
+"minutes": 20,
+"t1": {
+"p": "The graph below shows the number of tourists visiting a particular Caribbean island between 2010 and 2017. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T2_T1.png"
+}
+},
+{
+"id": "CW11503",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 15 Test 3",
+"source": "The diagram below shows how instant noodles are manufactured. Summaris…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows how instant noodles are manufactured. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T3_T1.png"
+}
+},
+{
+"id": "CW11504",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 15 Test 4",
+"source": "The chart below shows what Anthropology graduates from one university …",
+"minutes": 20,
+"t1": {
+"p": "The chart below shows what Anthropology graduates from one university did after finishing their undergraduate degree course. The table shows the salaries of the anthropologists in work after five years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -38,6 +125,42 @@
 "minutes": 45,
 "t2": {
 "p": "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?"
+}
+},
+{
+"id": "CW21502",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 15 Test 2",
+"source": "In the future, nobody will buy printed newspapers or books because the…",
+"minutes": 45,
+"t2": {
+"p": "In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying. To what extent do you agree or disagree with this statement?"
+}
+},
+{
+"id": "CW21503",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 15 Test 3",
+"source": "Some people say that advertising is extremely successful at persuading…",
+"minutes": 45,
+"t2": {
+"p": "Some people say that advertising is extremely successful at persuading us to buy things. Other people think that advertising is so common that we no longer pay attention to it. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW21504",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 15 Test 4",
+"source": "In some cultures, children are often told that they can achieve anythi…",
+"minutes": 45,
+"t2": {
+"p": "In some cultures, children are often told that they can achieve anything if they try hard enough. What are the advantages and disadvantages of giving children this message?"
 }
 },
 {
@@ -79,6 +202,120 @@
 ]
 },
 {
+"id": "CS1502",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 15 Test 2",
+"source": "Part 2: Describe a website that you bought something from",
+"p1": [
+{
+"topic": "Languages",
+"qs": [
+"How many languages can you speak? [Why/Why not?]",
+"How useful will English be to you in your future? [Why/Why not?]",
+"What do you remember about learning languages at school? [Why/Why not?]",
+"What do you think would be the hardest language for you to learn? [Why?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a website that you bought something from.",
+"You should say:",
+"– what the website is",
+"– what you bought from this website",
+"– how satisfied you were with what you bought",
+"and explain what you liked or disliked about using this website."
+],
+"round": []
+},
+"p3": [
+"What kinds of things do people in your country often buy from online shops?",
+"Why do you think online shopping has become so popular nowadays?",
+"What are some possible disadvantages of buying things from online shops?",
+"Why do many people today keep buying things which they do not need?",
+"Do you believe the benefits of a consumer society outweigh the disadvantages?",
+"How possible is it to avoid the culture of consumerism?"
+]
+},
+{
+"id": "CS1503",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 15 Test 3",
+"source": "Part 2: Describe a famous business person that you know about",
+"p1": [
+{
+"topic": "Swimming",
+"qs": [
+"Did you learn to swim when you were a child? [Why/Why not?]",
+"How often do you go swimming now? [Why/Why not?]",
+"What places are there for swimming where you live? [Why?]",
+"Do you think it would be more enjoyable to go swimming outdoors or at an indoor pool? [Why?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a famous business person that you know about.",
+"You should say:",
+"– who this person is",
+"– what kind of business this person is involved in",
+"– what you know about this business person",
+"and explain what you think of this business person."
+],
+"round": []
+},
+"p3": [
+"What kinds of people are most famous in your country today?",
+"Why are there so many stories about famous people in the news?",
+"Do you agree or disagree that many young people today want to be famous?",
+"Do you think it is easy for famous people to earn a lot of money?",
+"Why might famous people enjoy having fans?",
+"In what ways could famous people use their influence to do good things in the world?"
+]
+},
+{
+"id": "CS1504",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 15 Test 4",
+"source": "Part 2: Describe an interesting TV programme you watched about a science topic",
+"p1": [
+{
+"topic": "Jewellery",
+"qs": [
+"How often do you wear jewellery? [Why/Why not?]",
+"What type of jewellery do you like best? [Why/Why not?]",
+"When do people like to give jewellery in your country? [Why?]",
+"Have you ever given jewellery to someone as a gift? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe an interesting TV programme you watched about a science topic.",
+"You should say:",
+"– what science topic this TV programme was about",
+"– when you saw this TV programme",
+"– what you learnt from this TV programme about a science topic",
+"and explain why you found this TV programme interesting."
+],
+"round": []
+},
+"p3": [
+"How interested are most people in your country in science?",
+"Why do you think children today might be better at science than their parents?",
+"How do you suggest the public can learn more about scientific developments?",
+"What do you think are the most important scientific discoveries in the last 100 years?",
+"Do you agree or disagree that there are no more major scientific discoveries left to make?",
+"Who should pay for scientific research – governments or private companies?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -93,6 +330,63 @@
 "Do you prefer to email, phone or text your friends? [Why?]",
 "Do you reply to emails and messages as soon as you receive them? [Why/Why not?]",
 "Are you happy to receive emails that are advertising things? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11502",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Languages",
+"source": "Cam 15 · Test 2",
+"p1": [
+{
+"topic": "Languages",
+"qs": [
+"How many languages can you speak? [Why/Why not?]",
+"How useful will English be to you in your future? [Why/Why not?]",
+"What do you remember about learning languages at school? [Why/Why not?]",
+"What do you think would be the hardest language for you to learn? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11503",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Swimming",
+"source": "Cam 15 · Test 3",
+"p1": [
+{
+"topic": "Swimming",
+"qs": [
+"Did you learn to swim when you were a child? [Why/Why not?]",
+"How often do you go swimming now? [Why/Why not?]",
+"What places are there for swimming where you live? [Why?]",
+"Do you think it would be more enjoyable to go swimming outdoors or at an indoor pool? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11504",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Jewellery",
+"source": "Cam 15 · Test 4",
+"p1": [
+{
+"topic": "Jewellery",
+"qs": [
+"How often do you wear jewellery? [Why/Why not?]",
+"What type of jewellery do you like best? [Why/Why not?]",
+"When do people like to give jewellery in your country? [Why?]",
+"Have you ever given jewellery to someone as a gift? [Why/Why not?]"
 ]
 }
 ]
@@ -117,6 +411,63 @@
 }
 },
 {
+"id": "CS21502",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 15 Test 2",
+"source": "Describe a website that you bought something from.",
+"p2": {
+"card": [
+"Describe a website that you bought something from.",
+"You should say:",
+"– what the website is",
+"– what you bought from this website",
+"– how satisfied you were with what you bought",
+"and explain what you liked or disliked about using this website."
+],
+"round": []
+}
+},
+{
+"id": "CS21503",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 15 Test 3",
+"source": "Describe a famous business person that you know about.",
+"p2": {
+"card": [
+"Describe a famous business person that you know about.",
+"You should say:",
+"– who this person is",
+"– what kind of business this person is involved in",
+"– what you know about this business person",
+"and explain what you think of this business person."
+],
+"round": []
+}
+},
+{
+"id": "CS21504",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 15 Test 4",
+"source": "Describe an interesting TV programme you watched about a science topic.",
+"p2": {
+"card": [
+"Describe an interesting TV programme you watched about a science topic.",
+"You should say:",
+"– what science topic this TV programme was about",
+"– when you saw this TV programme",
+"– what you learnt from this TV programme about a science topic",
+"and explain why you found this TV programme interesting."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -130,6 +481,54 @@
 "Do you think hotel work is a good career for life?",
 "How does working in a big hotel compare with working in a small hotel?",
 "What skills are needed to be a successful hotel manager?"
+]
+},
+{
+"id": "CS31502",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Shopping online, The culture of consumerism",
+"source": "Cam 15 · Test 2",
+"p3": [
+"What kinds of things do people in your country often buy from online shops?",
+"Why do you think online shopping has become so popular nowadays?",
+"What are some possible disadvantages of buying things from online shops?",
+"Why do many people today keep buying things which they do not need?",
+"Do you believe the benefits of a consumer society outweigh the disadvantages?",
+"How possible is it to avoid the culture of consumerism?"
+]
+},
+{
+"id": "CS31503",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Famous people today, Advantages of being famous",
+"source": "Cam 15 · Test 3",
+"p3": [
+"What kinds of people are most famous in your country today?",
+"Why are there so many stories about famous people in the news?",
+"Do you agree or disagree that many young people today want to be famous?",
+"Do you think it is easy for famous people to earn a lot of money?",
+"Why might famous people enjoy having fans?",
+"In what ways could famous people use their influence to do good things in the world?"
+]
+},
+{
+"id": "CS31504",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Science and the public, Scientific discoveries",
+"source": "Cam 15 · Test 4",
+"p3": [
+"How interested are most people in your country in science?",
+"Why do you think children today might be better at science than their parents?",
+"How do you suggest the public can learn more about scientific developments?",
+"What do you think are the most important scientific discoveries in the last 100 years?",
+"Do you agree or disagree that there are no more major scientific discoveries left to make?",
+"Who should pay for scientific research – governments or private companies?"
 ]
 }
 ]

@@ -224,6 +224,38 @@
 }
 },
 {
+"id": "CW1803",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 18 Test 3",
+"source": "Cam 18 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows the floor plan of a public library 20 years ago and how it looks now. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C18T3_T1.png"
+},
+"t2": {
+"p": "In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?"
+}
+},
+{
+"id": "CW1804",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 18 Test 4",
+"source": "Cam 18 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The graph below shows the average monthly change in the prices of three metals during 2014. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C18T4_T1.png"
+},
+"t2": {
+"p": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -406,6 +438,32 @@
 }
 },
 {
+"id": "CW11803",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 18 Test 3",
+"source": "The diagram below shows the floor plan of a public library 20 years ag…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows the floor plan of a public library 20 years ago and how it looks now. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C18T3_T1.png"
+}
+},
+{
+"id": "CW11804",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 18 Test 4",
+"source": "The graph below shows the average monthly change in the prices of thre…",
+"minutes": 20,
+"t1": {
+"p": "The graph below shows the average monthly change in the prices of three metals during 2014. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C18T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -571,6 +629,30 @@
 "minutes": 45,
 "t2": {
 "p": "Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW21803",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 18 Test 3",
+"source": "In many countries around the world, rural people are moving to cities,…",
+"minutes": 45,
+"t2": {
+"p": "In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?"
+}
+},
+{
+"id": "CW21804",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 18 Test 4",
+"source": "In many countries, people are now living longer than ever before. Some…",
+"minutes": 45,
+"t2": {
+"p": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?"
 }
 },
 {
@@ -1106,6 +1188,82 @@
 ]
 },
 {
+"id": "CS1803",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 18 Test 3",
+"source": "Part 2: Describe a time when you enjoyed visiting a member of your family in their home",
+"p1": [
+{
+"topic": "Online shopping",
+"qs": [
+"How often do you buy things online? [Why?]",
+"What was the last thing you bought online?",
+"Do you ever see things in shops and then buy them online? [Why/Why not?]",
+"Do you think the popularity of online shopping is changing your town or city centre? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you enjoyed visiting a member of your family in their home.",
+"You should say:",
+"– who you visited and where they lived",
+"– why you made this visit",
+"– what happened during this visit",
+"and explain what you enjoyed about this visit."
+],
+"round": []
+},
+"p3": [
+"When do families celebrate together in your country?",
+"How often do all the generations in a family come together in your country?",
+"Why is it that some people might not enjoy attending family occasions?",
+"Do you think it is a good thing for parents to help their children with schoolwork?",
+"How important do you think it is for families to eat together at least once a day?",
+"Do you believe that everyone in a family should share household tasks?"
+]
+},
+{
+"id": "CS1804",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 18 Test 4",
+"source": "Part 2: Describe a time when you met someone who you became good friends with",
+"p1": [
+{
+"topic": "Sleep",
+"qs": [
+"How many hours do you usually sleep at night?",
+"Do you sometimes sleep during the day? [Why/Why not?]",
+"What do you do if you can't get to sleep at night? [Why?]",
+"Do you ever remember the dreams you've had while you were asleep?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you met someone who you became good friends with.",
+"You should say:",
+"– who you met",
+"– when and where you met this person",
+"– what you thought about this person when you first met",
+"and explain why you think you became good friends with this person."
+],
+"round": []
+},
+"p3": [
+"How important is it for children to have lots of friends at school?",
+"Do you think it is wrong for parents to influence which friends their children have?",
+"Why do you think children often choose different friends as they get older?",
+"If a person is moving to a new town, what is a good way for them to make friends?",
+"Can you think of any disadvantages of making new friends online?",
+"Would you say it is harder for people to make new friends as they get older?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -1367,6 +1525,44 @@
 "What do you remember about your science teachers at school?",
 "How interested are you in science now? [Why/Why not?]",
 "What do you think has been an important recent scientific development? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11803",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Online shopping",
+"source": "Cam 18 · Test 3",
+"p1": [
+{
+"topic": "Online shopping",
+"qs": [
+"How often do you buy things online? [Why?]",
+"What was the last thing you bought online?",
+"Do you ever see things in shops and then buy them online? [Why/Why not?]",
+"Do you think the popularity of online shopping is changing your town or city centre? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11804",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Sleep",
+"source": "Cam 18 · Test 4",
+"p1": [
+{
+"topic": "Sleep",
+"qs": [
+"How many hours do you usually sleep at night?",
+"Do you sometimes sleep during the day? [Why/Why not?]",
+"What do you do if you can't get to sleep at night? [Why?]",
+"Do you ever remember the dreams you've had while you were asleep?"
 ]
 }
 ]
@@ -1638,6 +1834,44 @@
 }
 },
 {
+"id": "CS21803",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 18 Test 3",
+"source": "Describe a time when you enjoyed visiting a member of your family in their home.",
+"p2": {
+"card": [
+"Describe a time when you enjoyed visiting a member of your family in their home.",
+"You should say:",
+"– who you visited and where they lived",
+"– why you made this visit",
+"– what happened during this visit",
+"and explain what you enjoyed about this visit."
+],
+"round": []
+}
+},
+{
+"id": "CS21804",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 18 Test 4",
+"source": "Describe a time when you met someone who you became good friends with.",
+"p2": {
+"card": [
+"Describe a time when you met someone who you became good friends with.",
+"You should say:",
+"– who you met",
+"– when and where you met this person",
+"– what you thought about this person when you first met",
+"and explain why you think you became good friends with this person."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -1859,6 +2093,38 @@
 "Why, do you think, do some people book package holidays rather than travelling independently?",
 "Would you say that large numbers of tourists cause problems for local people?",
 "What sort of impact can large holiday resorts have on the environment?"
+]
+},
+{
+"id": "CS31803",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Family occasions, Everyday life in families",
+"source": "Cam 18 · Test 3",
+"p3": [
+"When do families celebrate together in your country?",
+"How often do all the generations in a family come together in your country?",
+"Why is it that some people might not enjoy attending family occasions?",
+"Do you think it is a good thing for parents to help their children with schoolwork?",
+"How important do you think it is for families to eat together at least once a day?",
+"Do you believe that everyone in a family should share household tasks?"
+]
+},
+{
+"id": "CS31804",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Friends at school, Making new friends",
+"source": "Cam 18 · Test 4",
+"p3": [
+"How important is it for children to have lots of friends at school?",
+"Do you think it is wrong for parents to influence which friends their children have?",
+"Why do you think children often choose different friends as they get older?",
+"If a person is moving to a new town, what is a good way for them to make friends?",
+"Can you think of any disadvantages of making new friends online?",
+"Would you say it is harder for people to make new friends as they get older?"
 ]
 }
 ]

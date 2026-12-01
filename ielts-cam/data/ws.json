@@ -320,6 +320,70 @@
 }
 },
 {
+"id": "CW2001",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 20 Test 1",
+"source": "Cam 20 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T1_T1.png"
+},
+"t2": {
+"p": "Access to clean water is a basic human right. Therefore, every home should have a water supply that is provided free of charge. Do you agree or disagree?"
+}
+},
+{
+"id": "CW2002",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 20 Test 2",
+"source": "Cam 20 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The plans below show the site of a farm in 1950 and the same site today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T2_T1.png"
+},
+"t2": {
+"p": "In many countries, primary and secondary schools close for two months or more in the summer holidays. What is the value of long school holidays? What are the arguments in favour of shorter school holidays?"
+}
+},
+{
+"id": "CW2003",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 20 Test 3",
+"source": "Cam 20 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The charts below give information about a public library in a town called Little Chalfont. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T3_T1.png"
+},
+"t2": {
+"p": "Some people have decided to reduce the number of times they fly every year or to stop flying altogether. Do you think the environmental benefits of this development outweigh the disadvantages for individuals and businesses?"
+}
+},
+{
+"id": "CW2004",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 20 Test 4",
+"source": "Cam 20 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows how fabric is manufactured from bamboo. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T4_T1.png"
+},
+"t2": {
+"p": "Many aspects of the way people dress today are influenced by global fashion trends. How has global fashion become such a strong influence on people's lives? Do you think this is a positive or negative development?"
+}
+},
+{
 "id": "CW2101",
 "type": "Writing",
 "mode": "full",
@@ -644,6 +708,58 @@
 }
 },
 {
+"id": "CW12001",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 20 Test 1",
+"source": "The first table below shows changes in the total population of New Yor…",
+"minutes": 20,
+"t1": {
+"p": "The first table below shows changes in the total population of New York City from 1800 to 2000. The second and third tables show changes in the population of the five districts of the city (Manhattan, Brooklyn, Bronx, Queens, Staten Island) over the same period. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T1_T1.png"
+}
+},
+{
+"id": "CW12002",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 20 Test 2",
+"source": "The plans below show the site of a farm in 1950 and the same site toda…",
+"minutes": 20,
+"t1": {
+"p": "The plans below show the site of a farm in 1950 and the same site today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T2_T1.png"
+}
+},
+{
+"id": "CW12003",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 20 Test 3",
+"source": "The charts below give information about a public library in a town cal…",
+"minutes": 20,
+"t1": {
+"p": "The charts below give information about a public library in a town called Little Chalfont. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T3_T1.png"
+}
+},
+{
+"id": "CW12004",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 20 Test 4",
+"source": "The diagram below shows how fabric is manufactured from bamboo. Summar…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows how fabric is manufactured from bamboo. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C20T4_T1.png"
+}
+},
+{
 "id": "CW12101",
 "type": "Writing",
 "mode": "task1",
@@ -933,6 +1049,54 @@
 "minutes": 45,
 "t2": {
 "p": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?"
+}
+},
+{
+"id": "CW22001",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 20 Test 1",
+"source": "Access to clean water is a basic human right. Therefore, every home sh…",
+"minutes": 45,
+"t2": {
+"p": "Access to clean water is a basic human right. Therefore, every home should have a water supply that is provided free of charge. Do you agree or disagree?"
+}
+},
+{
+"id": "CW22002",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 20 Test 2",
+"source": "In many countries, primary and secondary schools close for two months …",
+"minutes": 45,
+"t2": {
+"p": "In many countries, primary and secondary schools close for two months or more in the summer holidays. What is the value of long school holidays? What are the arguments in favour of shorter school holidays?"
+}
+},
+{
+"id": "CW22003",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 20 Test 3",
+"source": "Some people have decided to reduce the number of times they fly every …",
+"minutes": 45,
+"t2": {
+"p": "Some people have decided to reduce the number of times they fly every year or to stop flying altogether. Do you think the environmental benefits of this development outweigh the disadvantages for individuals and businesses?"
+}
+},
+{
+"id": "CW22004",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 20 Test 4",
+"source": "Many aspects of the way people dress today are influenced by global fa…",
+"minutes": 45,
+"t2": {
+"p": "Many aspects of the way people dress today are influenced by global fashion trends. How has global fashion become such a strong influence on people's lives? Do you think this is a positive or negative development?"
 }
 },
 {
@@ -1744,6 +1908,158 @@
 ]
 },
 {
+"id": "CS2001",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 20 Test 1",
+"source": "Part 2: Describe a play or a film you have seen that you would like to see again with friends",
+"p1": [
+{
+"topic": "Walking",
+"qs": [
+"How much walking do you do in your daily life?",
+"Did you walk more when you were at school than now?",
+"What places are there to go for a walk near where you live?",
+"Would you ever like to go on a walking holiday?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a play or a film you have seen that you would like to see again with friends.",
+"You should say:",
+"– what play or film you'd like to go to see again",
+"– who you would go with",
+"– what other people have said about this play or film",
+"and explain why you would like to see this play or film again with friends."
+],
+"round": []
+},
+"p3": [
+"What are the most popular kinds of plays or shows at theatres in your country?",
+"How easy is it to get tickets to the theatre?",
+"Do you think theatres need to do more to attract younger audiences?",
+"What do you think attracts people to working as an actor?",
+"What are some of the qualities that a person needs to have if they want to become an actor?",
+"Can you think of any disadvantages of working as an actor?"
+]
+},
+{
+"id": "CS2002",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 20 Test 2",
+"source": "Part 2: Describe a time when you changed a plan you had made",
+"p1": [
+{
+"topic": "Fruit",
+"qs": [
+"What's your favourite fruit?",
+"Are there any kinds of fruit that you don't like eating?",
+"Do you like eating cooked food that has fruit in it?",
+"Where's the best place to buy fruit where you live?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you changed a plan you had made.",
+"You should say:",
+"– what your original plan was",
+"– why you changed it",
+"– what new plan you made",
+"and explain how you felt about changing your plan."
+],
+"round": []
+},
+"p3": [
+"What kinds of plans do friends make together?",
+"Do you think it's better to discuss future plans with friends or with family?",
+"When making plans for the future, is it important not to copy friends?",
+"When people are choosing what to study, how important is it that their course should lead directly to a career?",
+"Why is it a good idea to get some work experience before deciding on a future career?",
+"How easy do you think it is for people to change from one career to another?"
+]
+},
+{
+"id": "CS2003",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 20 Test 3",
+"source": "Part 2: Describe a piece of work you did for your job or your studies that you felt very satisfied with",
+"p1": [
+{
+"topic": "Museums",
+"qs": [
+"Did you enjoy going to museums when you were a child?",
+"Are there any interesting museums near where you live now?",
+"Do you think it is best to go to museums by yourself or with friends?",
+"When you visit another city or country, do you think it's important to go to a museum there?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a piece of work you did for your job or your studies that you felt very satisfied with.",
+"You should say:",
+"– what this piece of work was",
+"– why you did this piece of work",
+"– who or what helped you to do this work",
+"and explain why you felt so satisfied with this piece of work."
+],
+"round": []
+},
+"p3": [
+"What are some aspects of people's lives that they can often be dissatisfied with?",
+"Would you say that having ambitions in life is always a positive thing?",
+"What do you believe the most important components are of a satisfying life?",
+"What makes a job more satisfying: a high salary or having good colleagues?",
+"Do you think people need to change jobs regularly if they want to stay satisfied at work?",
+"Is it possible to find job satisfaction in all types of work?"
+]
+},
+{
+"id": "CS2004",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 20 Test 4",
+"source": "Part 2: Describe a time when you had a long discussion about a news story",
+"p1": [
+{
+"topic": "Personal qualities",
+"qs": [
+"What do you think your best personal qualities are? [Why?]",
+"Do you have the same personal qualities as your parents? [Why/Why not?]",
+"What personal qualities are important to you in a friend? [Why?]",
+"Do you think you have the personal qualities to be a good/successful leader? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you had a long discussion about a news story.",
+"You should say:",
+"– what the news story was about",
+"– who you discussed this news story with",
+"– what people's opinions were",
+"and explain why you had such a long discussion about this news story."
+],
+"round": []
+},
+"p3": [
+"How do most people find out about the news in your country?",
+"Are people more interested in local news than national news?",
+"How important is it to know about international news?",
+"Why are discussion programmes involving members of the public popular on TV and radio?",
+"What kinds of people want to take part in discussion programmes?",
+"Do discussion programmes influence people in a good or bad way?"
+]
+},
+{
 "id": "CS2101",
 "type": "Speaking",
 "mode": "full",
@@ -2276,6 +2592,82 @@
 ]
 },
 {
+"id": "CS12001",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Walking",
+"source": "Cam 20 · Test 1",
+"p1": [
+{
+"topic": "Walking",
+"qs": [
+"How much walking do you do in your daily life?",
+"Did you walk more when you were at school than now?",
+"What places are there to go for a walk near where you live?",
+"Would you ever like to go on a walking holiday?"
+]
+}
+]
+},
+{
+"id": "CS12002",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Fruit",
+"source": "Cam 20 · Test 2",
+"p1": [
+{
+"topic": "Fruit",
+"qs": [
+"What's your favourite fruit?",
+"Are there any kinds of fruit that you don't like eating?",
+"Do you like eating cooked food that has fruit in it?",
+"Where's the best place to buy fruit where you live?"
+]
+}
+]
+},
+{
+"id": "CS12003",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Museums",
+"source": "Cam 20 · Test 3",
+"p1": [
+{
+"topic": "Museums",
+"qs": [
+"Did you enjoy going to museums when you were a child?",
+"Are there any interesting museums near where you live now?",
+"Do you think it is best to go to museums by yourself or with friends?",
+"When you visit another city or country, do you think it's important to go to a museum there?"
+]
+}
+]
+},
+{
+"id": "CS12004",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Personal qualities",
+"source": "Cam 20 · Test 4",
+"p1": [
+{
+"topic": "Personal qualities",
+"qs": [
+"What do you think your best personal qualities are? [Why?]",
+"Do you have the same personal qualities as your parents? [Why/Why not?]",
+"What personal qualities are important to you in a friend? [Why?]",
+"Do you think you have the personal qualities to be a good/successful leader? [Why/Why not?]"
+]
+}
+]
+},
+{
 "id": "CS12101",
 "type": "Speaking",
 "mode": "p1",
@@ -2732,6 +3124,82 @@
 }
 },
 {
+"id": "CS22001",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 20 Test 1",
+"source": "Describe a play or a film you have seen that you would like to see again with friends.",
+"p2": {
+"card": [
+"Describe a play or a film you have seen that you would like to see again with friends.",
+"You should say:",
+"– what play or film you'd like to go to see again",
+"– who you would go with",
+"– what other people have said about this play or film",
+"and explain why you would like to see this play or film again with friends."
+],
+"round": []
+}
+},
+{
+"id": "CS22002",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 20 Test 2",
+"source": "Describe a time when you changed a plan you had made.",
+"p2": {
+"card": [
+"Describe a time when you changed a plan you had made.",
+"You should say:",
+"– what your original plan was",
+"– why you changed it",
+"– what new plan you made",
+"and explain how you felt about changing your plan."
+],
+"round": []
+}
+},
+{
+"id": "CS22003",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 20 Test 3",
+"source": "Describe a piece of work you did for your job or your studies that you felt very satisfied with.",
+"p2": {
+"card": [
+"Describe a piece of work you did for your job or your studies that you felt very satisfied with.",
+"You should say:",
+"– what this piece of work was",
+"– why you did this piece of work",
+"– who or what helped you to do this work",
+"and explain why you felt so satisfied with this piece of work."
+],
+"round": []
+}
+},
+{
+"id": "CS22004",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 20 Test 4",
+"source": "Describe a time when you had a long discussion about a news story.",
+"p2": {
+"card": [
+"Describe a time when you had a long discussion about a news story.",
+"You should say:",
+"– what the news story was about",
+"– who you discussed this news story with",
+"– what people's opinions were",
+"and explain why you had such a long discussion about this news story."
+],
+"round": []
+}
+},
+{
 "id": "CS22101",
 "type": "Speaking",
 "mode": "p2",
@@ -3125,6 +3593,70 @@
 "Why do many people equate youth with beauty?",
 "Do you think that being beautiful could affect a person's success in life?",
 "Why might society's ideas about beauty change over time?"
+]
+},
+{
+"id": "CS32001",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Theatre, Working as an actor",
+"source": "Cam 20 · Test 1",
+"p3": [
+"What are the most popular kinds of plays or shows at theatres in your country?",
+"How easy is it to get tickets to the theatre?",
+"Do you think theatres need to do more to attract younger audiences?",
+"What do you think attracts people to working as an actor?",
+"What are some of the qualities that a person needs to have if they want to become an actor?",
+"Can you think of any disadvantages of working as an actor?"
+]
+},
+{
+"id": "CS32002",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Making plans with friends, Career plans",
+"source": "Cam 20 · Test 2",
+"p3": [
+"What kinds of plans do friends make together?",
+"Do you think it's better to discuss future plans with friends or with family?",
+"When making plans for the future, is it important not to copy friends?",
+"When people are choosing what to study, how important is it that their course should lead directly to a career?",
+"Why is it a good idea to get some work experience before deciding on a future career?",
+"How easy do you think it is for people to change from one career to another?"
+]
+},
+{
+"id": "CS32003",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Satisfaction in life, Job satisfaction",
+"source": "Cam 20 · Test 3",
+"p3": [
+"What are some aspects of people's lives that they can often be dissatisfied with?",
+"Would you say that having ambitions in life is always a positive thing?",
+"What do you believe the most important components are of a satisfying life?",
+"What makes a job more satisfying: a high salary or having good colleagues?",
+"Do you think people need to change jobs regularly if they want to stay satisfied at work?",
+"Is it possible to find job satisfaction in all types of work?"
+]
+},
+{
+"id": "CS32004",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – The news, Discussion programmes",
+"source": "Cam 20 · Test 4",
+"p3": [
+"How do most people find out about the news in your country?",
+"Are people more interested in local news than national news?",
+"How important is it to know about international news?",
+"Why are discussion programmes involving members of the public popular on TV and radio?",
+"What kinds of people want to take part in discussion programmes?",
+"Do discussion programmes influence people in a good or bad way?"
 ]
 },
 {

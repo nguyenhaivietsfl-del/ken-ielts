@@ -440,6 +440,94 @@
 "set": "Cambridge IELTS 19"
 },
 {
+"id": "L2001",
+"type": "Listening",
+"title": "Cambridge IELTS 20 – Test 1 – Listening",
+"source": "Cam 20 · Test 1",
+"minutes": 0,
+"audio": "audio/L2001.mp3",
+"duration": 1968,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "R2001",
+"type": "Reading",
+"title": "Cambridge IELTS 20 – Test 1 – Reading",
+"source": "Cam 20 · Test 1",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "L2002",
+"type": "Listening",
+"title": "Cambridge IELTS 20 – Test 2 – Listening",
+"source": "Cam 20 · Test 2",
+"minutes": 0,
+"audio": "audio/L2002.mp3",
+"duration": 1831,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "R2002",
+"type": "Reading",
+"title": "Cambridge IELTS 20 – Test 2 – Reading",
+"source": "Cam 20 · Test 2",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "L2003",
+"type": "Listening",
+"title": "Cambridge IELTS 20 – Test 3 – Listening",
+"source": "Cam 20 · Test 3",
+"minutes": 0,
+"audio": "audio/L2003.mp3",
+"duration": 1925,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "R2003",
+"type": "Reading",
+"title": "Cambridge IELTS 20 – Test 3 – Reading",
+"source": "Cam 20 · Test 3",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "L2004",
+"type": "Listening",
+"title": "Cambridge IELTS 20 – Test 4 – Listening",
+"source": "Cam 20 · Test 4",
+"minutes": 0,
+"audio": "audio/L2004.mp3",
+"duration": 1906,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
+"id": "R2004",
+"type": "Reading",
+"title": "Cambridge IELTS 20 – Test 4 – Reading",
+"source": "Cam 20 · Test 4",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 20"
+},
+{
 "id": "L2101",
 "type": "Listening",
 "title": "Cambridge IELTS 21 – Test 1 – Listening",

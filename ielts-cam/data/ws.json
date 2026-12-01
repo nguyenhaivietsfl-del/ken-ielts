@@ -256,6 +256,38 @@
 }
 },
 {
+"id": "CW1901",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 19 Test 1",
+"source": "Cam 19 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The graph below gives information on the numbers of participants for different activities at one social centre in Melbourne, Australia for the period 2000 to 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T1_T1.png"
+},
+"t2": {
+"p": "Some people think that competition at work, at school and in daily life is a good thing. Others believe that we should try to cooperate more, rather than competing against each other. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW1902",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 19 Test 2",
+"source": "Cam 19 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The plans below show a harbour in 2000 and how it looks today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T2_T1.png"
+},
+"t2": {
+"p": "The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -464,6 +496,32 @@
 }
 },
 {
+"id": "CW11901",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 19 Test 1",
+"source": "The graph below gives information on the numbers of participants for d…",
+"minutes": 20,
+"t1": {
+"p": "The graph below gives information on the numbers of participants for different activities at one social centre in Melbourne, Australia for the period 2000 to 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T1_T1.png"
+}
+},
+{
+"id": "CW11902",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 19 Test 2",
+"source": "The plans below show a harbour in 2000 and how it looks today. Summari…",
+"minutes": 20,
+"t1": {
+"p": "The plans below show a harbour in 2000 and how it looks today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T2_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -653,6 +711,30 @@
 "minutes": 45,
 "t2": {
 "p": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?"
+}
+},
+{
+"id": "CW21901",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 19 Test 1",
+"source": "Some people think that competition at work, at school and in daily lif…",
+"minutes": 45,
+"t2": {
+"p": "Some people think that competition at work, at school and in daily life is a good thing. Others believe that we should try to cooperate more, rather than competing against each other. Discuss both these views and give your own opinion."
+}
+},
+{
+"id": "CW21902",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 19 Test 2",
+"source": "The working week should be shorter and workers should have a longer we…",
+"minutes": 45,
+"t2": {
+"p": "The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?"
 }
 },
 {
@@ -1264,6 +1346,82 @@
 ]
 },
 {
+"id": "CS1901",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 19 Test 1",
+"source": "Part 2: Describe a law that was introduced in your country and that you thought was a very good idea",
+"p1": [
+{
+"topic": "International food",
+"qs": [
+"Can you find food from many different countries where you live? [Why/Why not?]",
+"How often do you eat typical food from other countries? [Why/Why not?]",
+"Have you ever tried making food from another country? [Why/Why not?]",
+"What food from your country would you recommend to people from other countries? [Why?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a law that was introduced in your country and that you thought was a very good idea.",
+"You should say:",
+"– what the law was",
+"– who introduced it",
+"– when and why it was introduced",
+"and explain why you thought this law was such a good idea."
+],
+"round": []
+},
+"p3": [
+"What kinds of rules are common in a school?",
+"How important is it to have rules in a school?",
+"What do you recommend should happen if children break school rules?",
+"Can you suggest why many students decide to study law at university?",
+"What are the key personal qualities needed to be a successful lawyer?",
+"Do you agree that working in the legal profession is very stressful?"
+]
+},
+{
+"id": "CS1902",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 19 Test 2",
+"source": "Part 2: Describe a person from your country who has won a prize, award or medal",
+"p1": [
+{
+"topic": "Travelling by plane",
+"qs": [
+"Have you travelled a lot by plane? [To where?/Why not?]",
+"Why do you think some people enjoy travelling by plane?",
+"Would you like to live near an airport? [Why/Why not?]",
+"In the future, do you think that you will travel by plane more often? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a person from your country who has won a prize, award or medal.",
+"You should say:",
+"– who this person is",
+"– which prize, award or medal they received",
+"– what they did to win this",
+"and explain whether you think it was right that this person received this prize, award or medal."
+],
+"round": []
+},
+"p3": [
+"What types of school prizes do children in your country receive?",
+"What do you think are the advantages of rewarding schoolchildren for good work?",
+"Do you agree that it's more important for children to receive rewards from their parents than from teachers?",
+"Do you think that some sportspeople (e.g., top footballers) are paid too much money?",
+"Should everyone on a team get the same prize money when they win?",
+"Do you agree with the view that, in sport, taking part is more important than winning?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -1563,6 +1721,44 @@
 "Do you sometimes sleep during the day? [Why/Why not?]",
 "What do you do if you can't get to sleep at night? [Why?]",
 "Do you ever remember the dreams you've had while you were asleep?"
+]
+}
+]
+},
+{
+"id": "CS11901",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – International food",
+"source": "Cam 19 · Test 1",
+"p1": [
+{
+"topic": "International food",
+"qs": [
+"Can you find food from many different countries where you live? [Why/Why not?]",
+"How often do you eat typical food from other countries? [Why/Why not?]",
+"Have you ever tried making food from another country? [Why/Why not?]",
+"What food from your country would you recommend to people from other countries? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11902",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Travelling by plane",
+"source": "Cam 19 · Test 2",
+"p1": [
+{
+"topic": "Travelling by plane",
+"qs": [
+"Have you travelled a lot by plane? [To where?/Why not?]",
+"Why do you think some people enjoy travelling by plane?",
+"Would you like to live near an airport? [Why/Why not?]",
+"In the future, do you think that you will travel by plane more often? [Why/Why not?]"
 ]
 }
 ]
@@ -1872,6 +2068,44 @@
 }
 },
 {
+"id": "CS21901",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 19 Test 1",
+"source": "Describe a law that was introduced in your country and that you thought was a very good idea.",
+"p2": {
+"card": [
+"Describe a law that was introduced in your country and that you thought was a very good idea.",
+"You should say:",
+"– what the law was",
+"– who introduced it",
+"– when and why it was introduced",
+"and explain why you thought this law was such a good idea."
+],
+"round": []
+}
+},
+{
+"id": "CS21902",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 19 Test 2",
+"source": "Describe a person from your country who has won a prize, award or medal.",
+"p2": {
+"card": [
+"Describe a person from your country who has won a prize, award or medal.",
+"You should say:",
+"– who this person is",
+"– which prize, award or medal they received",
+"– what they did to win this",
+"and explain whether you think it was right that this person received this prize, award or medal."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -2125,6 +2359,38 @@
 "If a person is moving to a new town, what is a good way for them to make friends?",
 "Can you think of any disadvantages of making new friends online?",
 "Would you say it is harder for people to make new friends as they get older?"
+]
+},
+{
+"id": "CS31901",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – School rules, Working in the legal profession",
+"source": "Cam 19 · Test 1",
+"p3": [
+"What kinds of rules are common in a school?",
+"How important is it to have rules in a school?",
+"What do you recommend should happen if children break school rules?",
+"Can you suggest why many students decide to study law at university?",
+"What are the key personal qualities needed to be a successful lawyer?",
+"Do you agree that working in the legal profession is very stressful?"
+]
+},
+{
+"id": "CS31902",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Rewards for children at school, Rewards for sportspeople",
+"source": "Cam 19 · Test 2",
+"p3": [
+"What types of school prizes do children in your country receive?",
+"What do you think are the advantages of rewarding schoolchildren for good work?",
+"Do you agree that it's more important for children to receive rewards from their parents than from teachers?",
+"Do you think that some sportspeople (e.g., top footballers) are paid too much money?",
+"Should everyone on a team get the same prize money when they win?",
+"Do you agree with the view that, in sport, taking part is more important than winning?"
 ]
 }
 ]

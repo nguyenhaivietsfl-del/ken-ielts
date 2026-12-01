@@ -285,7 +285,8 @@ function drawList() {
   var H = hist(), list = CAT.filter(function (c) { return c.level === VIEW.level; });
   var h = '<div><span class="eyebrow">Bonjour ' + esc(student.name.split(' ').pop()) + ' !</span><h2 style="margin-top:10px">Chọn bài để luyện</h2></div>' +
     '<div class="chips"><span class="lab">Niveau :</span>' + LEVELS.map(function (l) { var n = CAT.filter(function (c) { return c.level === l; }).length; return '<button data-lv="' + l + '" class="' + (VIEW.level === l ? 'on' : '') + '">DELF ' + l + (n ? '' : ' (sắp có)') + '</button>'; }).join('') + '</div>' +
-    '<div class="seg">' + [['full', '📝 Đề đầy đủ'], ['skill', '🎯 Theo kỹ năng'], ['ex', '🧩 Theo dạng bài']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (VIEW.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    '<div class="seg">' + [['full', '📝 Đề đầy đủ'], ['skill', '🎯 Theo kỹ năng'], ['ex', '🧩 Theo dạng bài'], ['book', '📚 Bài tập giáo trình']].map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (VIEW.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  if (VIEW.tab === 'book') return BK.list(h);
   if (VIEW.tab === 'skill') h += '<div class="chips">' + ORDER.map(function (k) { return '<button data-skill="' + k + '" class="' + (VIEW.skill === k ? 'on' : '') + '">' + SKI[k] + ' ' + k + '</button>'; }).join('') + '<span class="lab" style="margin-left:6px">' + SKN[VIEW.skill] + ' · ⏱ ' + TIME[VIEW.level][VIEW.skill] + ' phút</span></div>';
   if (VIEW.tab === 'ex') {
     var exs = {}; list.forEach(function (c) { ['CO', 'CE', 'PE', 'PO'].forEach(function (s) { (c.exs[s] || []).forEach(function (n) { exs[s + n] = 1; }); }); });
@@ -652,6 +653,7 @@ if (student) renderList(); else renderInfo();
 if (/[?&]preview=1/.test(location.search)) setTimeout(function () { $('#pvBtn').click(); }, 300);
 
 </script>
+<script src="bk.js"></script>
 <script>window.KEN_ACCT={app:'delf',student:'kdf_student',keys:['kdf_student','kdf_hist','kdf_sess_','kdf_view','kdf_viol'],skip:['kdf_q_']};</script>
 <script src="../shared/ken-account.js"></script>
 </body>

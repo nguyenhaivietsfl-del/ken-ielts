@@ -168,7 +168,7 @@ footer button{background:none;border:0;color:var(--brand2);font:inherit;text-dec
 <div class="ken-by" id="kenBy"><span style="font-size:22px;line-height:1">🎓</span><span style="line-height:1.35"><span style="font-size:12.5px;letter-spacing:.04em;color:#6b5f8a">SITE CONÇU ET RÉALISÉ PAR</span><br><b style="font-size:18px;background:linear-gradient(90deg,#1d4ed8,#7c3aed,#dc2626);-webkit-background-clip:text;background-clip:text;color:transparent">Nguyen Hai Viet, M.A.</b><span style="display:block;font-size:12.5px;color:#6b5f8a">Enseignant · École des langues étrangères · Université de Thai Nguyen</span></span></div>
 <div id="warnbar" class="warnbar hidden"></div>
 <main id="app"><div class="loading">Đang tải…</div></main>
-<footer>MATERIALS OF KEN CLASSES · DELF A1 – B2 (Hachette DELF Tout public · Le DELF 100% Réussite · ABDOU)<br>Créé par <b>Nguyen Hai Viet</b> – Enseignant à l’École des langues étrangères, Université de Thai Nguyen · Compiled by: Nguyen Hai Viet, M.A<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span><br><button id="pvBtn">👩‍🏫 Giáo viên xem thử</button></footer>
+<footer>MATERIALS OF KEN CLASSES · DELF A1 – B2 (Hachette DELF Tout public · ABC DELF – CLE International)<br>Créé par <b>Nguyen Hai Viet</b> – Enseignant à l’École des langues étrangères, Université de Thai Nguyen · Compiled by: Nguyen Hai Viet, M.A<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span><br><button id="pvBtn">👩‍🏫 Giáo viên xem thử</button></footer>
 
 
 <script src="../shared/ken-config.js"></script>
@@ -251,7 +251,7 @@ function renderInfo(edit) {
   stopAll();
   var s = student || {}, isOther = s.school && CONFIG.SCHOOLS.indexOf(s.school) < 0;
   app.innerHTML = '<div class="hero"><div><span class="eyebrow">DELF Tout public · A1 → B2</span><h1 style="margin-top:14px">Luyện thi DELF<br>theo đúng format thật 🇫🇷</h1>' +
-    '<p class="lead">Đề thi thử DELF từ các bộ sách Hachette (DELF Tout public), Le DELF 100% Réussite và ABDOU. Làm đề đầy đủ 4 kỹ năng, luyện từng kỹ năng hoặc từng exercice; chấm ngay phần nghe – đọc, có transcription; Production écrite & orale được AI chấm theo barème DELF.</p>' +
+    '<p class="lead">Đề thi thử và bài tập luyện DELF từ các giáo trình Hachette (DELF Tout public) và ABC DELF (CLE International). Làm đề đầy đủ 4 kỹ năng, luyện từng kỹ năng hoặc từng exercice; chấm ngay phần nghe – đọc, có transcription; Production écrite & orale được AI chấm theo barème DELF.</p>' +
     '<div class="pills"><span>🎧 Compréhension de l’oral</span><span>📖 Compréhension des écrits</span><span>✍️ Production écrite</span><span>🗣️ Production orale</span><span>📱 Dùng tốt trên điện thoại</span></div></div>' +
     '<form class="card" id="infoForm" autocomplete="on"><h2>' + (edit ? 'Sửa thông tin' : 'Thông tin học viên') + '</h2>' +
     '<label>Họ và tên<input name="name" required value="' + esc(s.name || '') + '" placeholder="VD: Nguyễn Văn A"></label>' +

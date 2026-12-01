@@ -89,9 +89,9 @@ var BK = (function () {
   function qHtml(it, k, key, qn, rv) {
     var multi = it.multi || (key && key.length > 1), imgs = it.opts.some(function (o) { return o.img; }), v = S.ans[k] || (multi ? [] : '');
     var h = '<div class="q"><div class="qt">' + qn + '. ' + esc(it.q) + '</div><div class="opts' + (imgs ? ' imgopts' : '') + '">';
-    it.opts.forEach(function (o, j) { var l = LET.charAt(j), on = multi ? v.indexOf(l) >= 0 : v === l; h += '<label class="opt' + (on ? ' sel' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + k + '" value="' + l + '"' + (on ? ' checked' : '') + (rv ? ' disabled' : '') + '><span><b>' + l + '.</b> ' + (o.img ? img(o.img) : esc(o.x)) + '</span></label>'; });
+    it.opts.forEach(function (o, j) { var l = LET.charAt(j), on = multi ? v.indexOf(l) >= 0 : v === l; h += '<label class="opt' + (on ? ' sel' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + k + '" value="' + l + '"' + (on ? ' checked' : '') + (rv ? ' disabled' : '') + '><span><b>' + (S.b.up ? l.toUpperCase() : l) + '.</b> ' + (o.img ? img(o.img) : esc(o.x)) + '</span></label>'; });
     h += '</div>';
-    if (rv && key && key.length) { var ok = multi ? v.slice().sort().join(',') === key.slice().sort().join(',') : v === key[0]; h += mark(ok, 'Đáp án: ' + key.join(', ')); }
+    if (rv && key && key.length) { var ok = multi ? v.slice().sort().join(',') === key.slice().sort().join(',') : v === key[0]; h += mark(ok, 'Đáp án: ' + key.map(function (x) { return S.b.up ? x.toUpperCase() : x; }).join(', ')); }
     return h + '</div>';
   }
   function gridHtml(it, k, key, qn, rv) {

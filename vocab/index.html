@@ -194,7 +194,7 @@ function updateWho() {
 function renderLogin() {
   var st = student || {};
   app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto">' +
-    '<h1>Chào mừng đến KEN VOCAB 👋</h1><p class="muted">Mỗi ngày học <b>30 từ</b> Oxford 3000, từ A1 đến B2. Mỗi bài có 10 dạng bài tập, cần đạt <b>' + CONFIG.PASS + '%</b> mới được qua.</p>' +
+    '<h1>Chào mừng đến KEN VOCAB 👋</h1><p class="muted">Mỗi ngày học <b>30 từ</b> Oxford 3000, từ A1 đến B2. Mỗi bài có 6 dạng bài tập, cần đạt <b>' + CONFIG.PASS + '%</b> mới được qua.</p>' +
     '<form id="lf"><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '" autocomplete="name">' +
     '<label class="f">Mã SV/HS</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><select class="in" name="school">' + CONFIG.SCHOOLS.concat(['Khác']).map(function (s) { return '<option' + (st.school === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
@@ -232,7 +232,7 @@ function renderHome() {
   var acc = 0, qq = 0; for (var k in S.data.days) { qq += S.data.days[k].q; acc += S.data.days[k].ok; }
   var html = '<div class="card"><div class="goal"><div class="ring" style="--p:' + pct + '"><div><div><b>' + d.learned + '</b><br><span>/ ' + g + ' từ hôm nay</span></div></div></div>' +
     '<div style="flex:1;min-width:240px"><h2>' + (d.learned >= g ? '🎉 Đã đạt mục tiêu hôm nay!' : 'Mục tiêu hôm nay: ' + g + ' từ mới') + '</h2>' +
-    '<p class="muted" style="margin:0 0 10px">' + (d.learned >= g ? 'Tuyệt vời! Bạn có thể học thêm hoặc ôn lại từ cũ.' : 'Còn <b>' + (g - d.learned) + '</b> từ nữa. Mỗi bài 30 từ gồm 10 bài tập, mỗi bài tập cần đạt ≥ ' + CONFIG.PASS + '%.') + '</p>' +
+    '<p class="muted" style="margin:0 0 10px">' + (d.learned >= g ? 'Tuyệt vời! Bạn có thể học thêm hoặc ôn lại từ cũ.' : 'Còn <b>' + (g - d.learned) + '</b> từ nữa. Mỗi bài 30 từ gồm 6 bài tập, mỗi bài tập cần đạt ≥ ' + CONFIG.PASS + '%.') + '</p>' +
     '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + learnedCount() + '</b><span>từ đã học / ' + W.length + '</span></div><div class="stat"><b>' + (qq ? Math.round(acc / qq * 100) : 0) + '%</b><span>trả lời đúng</span></div></div></div></div>' +
     '<div class="row" style="margin-top:14px">' + (S.data.lesson ? '<button class="btn ok" id="goResume">⏯ Học tiếp ' + S.data.lesson.key.replace('-', ' · Bài ') + '</button>' : '') +
     '<button class="btn pri" id="goNext">▶ Học 30 từ mới tiếp theo</button>' +
@@ -323,10 +323,10 @@ var TYPES = {
   } },
   match: { name: 'Ghép từ với nghĩa', icon: '🔗', match: true }
 };
-/* 10 bài tập cho mỗi bài 30 từ */
+/* 6 bài tập cho mỗi bài 30 từ */
 var LESSON_PLAN = [
-  { t: 'en2vi', n: 15 }, { t: 'vi2en', n: 15 }, { t: 'match', n: 15 }, { t: 'listen', n: 10 }, { t: 'ctx', n: 15 },
-  { t: 'ctxmean', n: 10 }, { t: 'scramble', n: 10 }, { t: 'spell', n: 15 }, { t: 'dict', n: 10 }, { t: 'form', n: 15 }
+  { t: 'en2vi', n: 15 }, { t: 'match', n: 15 }, { t: 'ctx', n: 15 },
+  { t: 'vi2en', n: 15 }, { t: 'spell', n: 15 }, { t: 'form', n: 15 }
 ];
 function buildItems(type, words, n, pool) {
   var T = TYPES[type], cand = words.filter(function (o) { return !T.ok || T.ok(o); });
@@ -341,7 +341,7 @@ var L = null; // phiên học hiện tại
 function startLesson(key) {
   var lv = key.split('-')[0], list = LISTS[lv].filter(function (l) { return l.key === key; })[0];
   var saved = S.data.lesson && S.data.lesson.key === key ? S.data.lesson : null;
-  L = { key: key, list: list, words: list.words.map(function (n) { return BYN[n]; }), step: saved ? saved.step : -1, scores: saved ? saved.scores : {}, start: Date.now() };
+  L = { key: key, list: list, words: list.words.map(function (n) { return BYN[n]; }), step: saved ? Math.min(saved.step, LESSON_PLAN.length - 1) : -1, scores: saved ? saved.scores : {}, start: Date.now() };
   S.data.lesson = { key: key, step: L.step, scores: L.scores }; S.save();
   app.onclick = null;
   if (L.step < 0) renderCards(0); else runStep();
@@ -371,7 +371,7 @@ function runStep() {
   if (L.step >= LESSON_PLAN.length) return finishLesson();
   var p = LESSON_PLAN[L.step], pool = L.words;
   var items = p.t === 'match' ? null : buildItems(p.t, L.words, p.n, pool);
-  var title = 'Bài tập ' + (L.step + 1) + '/10: ' + TYPES[p.t].icon + ' ' + TYPES[p.t].name;
+  var title = 'Bài tập ' + (L.step + 1) + '/' + LESSON_PLAN.length + ': ' + TYPES[p.t].icon + ' ' + TYPES[p.t].name;
   var done = function (score, wrongs) {
     L.scores[L.step] = Math.max(L.scores[L.step] || 0, score); persistLesson();
     var pass = score >= CONFIG.PASS;
@@ -397,7 +397,7 @@ function finishLesson() {
   L.words.forEach(function (o) { if (!S.data.words[o.n]) { S.data.words[o.n] = { b: 1, due: addDays(t, 1), at: t }; newWords++; } });
   day().learned += newWords; S.data.lesson = null; S.save(); updateWho();
   var d = day(), g = S.data.goal;
-  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Hoàn thành ' + L.list.lv + ' · Bài ' + L.list.idx + '!</h1><p>Điểm trung bình 10 bài tập: <b>' + sc + '%</b>' + (newWords ? ' · <b>+' + newWords + '</b> từ mới' : ' (ôn lại bài cũ)') + '</p>' +
+  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Hoàn thành ' + L.list.lv + ' · Bài ' + L.list.idx + '!</h1><p>Điểm trung bình 6 bài tập: <b>' + sc + '%</b>' + (newWords ? ' · <b>+' + newWords + '</b> từ mới' : ' (ôn lại bài cũ)') + '</p>' +
     '<p class="muted">Hôm nay: ' + d.learned + '/' + g + ' từ ' + (d.learned >= g ? '– 🎉 đã đạt mục tiêu!' : '– còn ' + (g - d.learned) + ' từ nữa.') + '</p>' +
     '<div style="text-align:left;margin-top:16px"><h3>✍️ Bài mở rộng (tự luận, không bắt buộc)</h3><p class="muted small">Chọn 3 từ bất kỳ trong bài và viết 3 câu của riêng bạn. Bài viết được lưu ở mục “Bài viết của tôi”.</p>' +
     '<textarea class="in" id="wr" rows="4" placeholder="1. …&#10;2. …&#10;3. …"></textarea><div class="err" id="wrr"></div><button class="btn sm" id="saveWr">Lưu bài viết</button></div>' +
@@ -508,7 +508,7 @@ function runMatch(title, words, n, done) {
 function startReview() {
   var due = shuffle(dueWords()).slice(0, 30).map(function (n) { return BYN[n]; });
   if (!due.length) return toast('Hôm nay không có từ cần ôn.');
-  var types = ['en2vi', 'vi2en', 'ctx', 'spell', 'form', 'listen', 'ctxmean', 'dict'], pool = W.filter(function (o) { return S.data.words[o.n]; });
+  var types = ['en2vi', 'vi2en', 'ctx', 'spell', 'form', 'ctxmean', 'dict'], pool = W.filter(function (o) { return S.data.words[o.n]; });
   if (pool.length < 8) pool = W;
   var items = due.map(function (o, k) { var t = types[k % types.length]; var q = TYPES[t].make(o, pool); q.word = o; q.type = t; return q; });
   var head = function () { return '<div class="exhead"><button class="btn sm" id="quit">✕ Thoát</button><b>🔁 Ôn tập theo lịch (lặp lại ngắt quãng)</b></div>'; };
@@ -549,7 +549,7 @@ function practicePool(p) {
 function startPractice(p) {
   var pool = practicePool(p);
   if (pool.length < 10) { if (p.src === 'learned') { toast('Chưa đủ từ đã học, chuyển sang tất cả từ của cấp độ.'); p = Object.assign({}, p, { src: 'all' }); pool = practicePool(p); } }
-  var groups = { mix: ['en2vi', 'vi2en', 'listen', 'ctx', 'ctxmean', 'scramble', 'spell', 'dict', 'form'], mcq: ['en2vi', 'vi2en', 'listen', 'ctx', 'ctxmean'], typing: ['scramble', 'spell', 'dict', 'form'], context: ['ctx', 'ctxmean', 'form'] };
+  var groups = { mix: ['en2vi', 'vi2en', 'ctx', 'ctxmean', 'scramble', 'spell', 'dict', 'form'], mcq: ['en2vi', 'vi2en', 'ctx', 'ctxmean'], typing: ['scramble', 'spell', 'dict', 'form'], context: ['ctx', 'ctxmean', 'form'] };
   var ts = groups[p.types || 'mix'], words = pick(pool, p.count), items = [];
   words.forEach(function (o, k) {
     var cand = ts.filter(function (t) { return !TYPES[t].ok || TYPES[t].ok(o); }), t = cand[(k + Math.floor(Math.random() * cand.length)) % cand.length];

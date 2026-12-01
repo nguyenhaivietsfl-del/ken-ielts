@@ -169,7 +169,7 @@ function topicLabel(t) { return (t.num ? String(t.num).padStart(2, '0') + ' · '
 /* ===== ĐĂNG NHẬP ===== */
 function renderLogin() {
   var st = student || {};
-  app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto"><h1>Bonjour ! 👋</h1><p class="muted">Học <b>3333 từ vựng tiếng Pháp</b> theo <b>101 chủ đề</b> (A1 → B1) và các từ loại thông dụng. Mục tiêu mỗi ngày: <b>2 chủ đề</b>. Mỗi chủ đề có 10 bài tập, mỗi bài tập phải đạt từ <b>' + CONFIG.PASS + '%</b> trở lên.</p>' +
+  app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto"><h1>Bonjour ! 👋</h1><p class="muted">Học <b>3333 từ vựng tiếng Pháp</b> theo <b>101 chủ đề</b> (A1 → B1) và các từ loại thông dụng. Mục tiêu mỗi ngày: <b>2 chủ đề</b>. Mỗi chủ đề có 6 bài tập, mỗi bài tập phải đạt từ <b>' + CONFIG.PASS + '%</b> trở lên.</p>' +
     '<form id="lf"><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '">' +
     '<label class="f">Mã SV/HS</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><select class="in" name="school">' + CONFIG.SCHOOLS.concat(['Khác']).map(function (s) { return '<option' + (st.school === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
@@ -291,12 +291,13 @@ var TYPES = {
   match: { name: 'Ghép từ với nghĩa', icon: '🔗' }
 };
 var LESSON_PLAN = [
-  { t: 'fr2vi', n: 10 }, { t: 'vi2fr', n: 10 }, { t: 'match', n: 15 }, { t: 'gender', n: 8, alt: 'listen' }, { t: 'ctx', n: 10, alt: 'listen' },
-  { t: 'trans', n: 8 }, { t: 'scramble', n: 8, alt: 'spell' }, { t: 'spell', n: 10 }, { t: 'dict', n: 8 }, { t: 'form', n: 10, alt: 'dict' }
+  { t: 'fr2vi', n: 10 }, { t: 'match', n: 15 }, { t: 'gender', n: 8, alt: 'ctx' },
+  { t: 'ctx', n: 10, alt: 'trans' }, { t: 'vi2fr', n: 10 }, { t: 'form', n: 10, alt: 'spell' }
 ];
 function eligible(type, words) { var T = TYPES[type]; return words.filter(function (o) { return !T.ok || T.ok(o); }); }
 function planFor(words) {
-  return LESSON_PLAN.map(function (p) { var t = p.t; if (t !== 'match' && eligible(t, words).length < 5 && p.alt) t = p.alt; return { t: t, n: p.n }; });
+  var used = [];
+  return LESSON_PLAN.map(function (p) { var t = [p.t, p.alt, 'trans', 'spell', 'scramble', 'fr2vi'].filter(function (c) { return c && used.indexOf(c) < 0 && (c === 'match' || eligible(c, words).length >= 5); })[0] || p.t; used.push(t); return { t: t, n: p.n }; });
 }
 function buildItems(type, words, n, pool) {
   var cand = eligible(type, words); if (cand.length < 3) cand = words;
@@ -307,7 +308,7 @@ function buildItems(type, words, n, pool) {
 var L = null;
 function startLesson(ti) {
   var t = TOPICS[ti], saved = S.data.lesson && S.data.lesson.t === ti ? S.data.lesson : null, words = t.words.map(function (n) { return BYN[n]; });
-  L = { t: ti, topic: t, words: words, plan: planFor(words), step: saved ? saved.step : -1, scores: saved ? saved.scores : {} };
+  L = { t: ti, topic: t, words: words, plan: planFor(words), step: saved ? Math.min(saved.step, 5) : -1, scores: saved ? saved.scores : {} };
   persistLesson(); app.onclick = null;
   if (L.step < 0) renderCards(0); else runStep();
 }
@@ -356,7 +357,7 @@ function finishLesson() {
   var nw = 0; L.words.forEach(function (o) { if (!S.data.words[o.n]) { S.data.words[o.n] = { b: 1, due: addDays(t, 1), at: t }; nw++; } });
   var d = day(); if (first) d.tp++; d.learned += nw; S.data.lesson = null; S.save(); updateWho();
   var g = S.data.goal, nx = nextTopic(TOPICS[L.t].grp);
-  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Félicitations ! Hoàn thành chủ đề</h1><h2>' + esc(topicLabel(L.topic)) + ' – ' + esc(L.topic.vi) + '</h2><p>Điểm trung bình 10 bài tập: <b>' + sc + '%</b>' + (nw ? ' · <b>+' + nw + '</b> từ mới' : ' (ôn lại chủ đề cũ)') + '</p>' +
+  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Félicitations ! Hoàn thành chủ đề</h1><h2>' + esc(topicLabel(L.topic)) + ' – ' + esc(L.topic.vi) + '</h2><p>Điểm trung bình 6 bài tập: <b>' + sc + '%</b>' + (nw ? ' · <b>+' + nw + '</b> từ mới' : ' (ôn lại chủ đề cũ)') + '</p>' +
     '<p class="muted">Hôm nay: ' + d.tp + '/' + g + ' chủ đề ' + (d.tp >= g ? '– 🎉 đã đạt mục tiêu!' : '– còn ' + (g - d.tp) + ' chủ đề nữa.') + '</p>' +
     '<div style="text-align:left;margin-top:16px"><h3>✍️ Bài mở rộng (tự luận, không bắt buộc)</h3><p class="muted small">Viết 3 câu tiếng Pháp của riêng bạn, dùng từ vựng của chủ đề này. Bài viết được lưu ở mục “Từ hay sai & bài viết”.</p>' +
     '<textarea class="in" id="wr" rows="4" placeholder="1. …&#10;2. …&#10;3. …"></textarea><div class="err" id="wrr"></div><button class="btn sm" id="saveWr">Lưu bài viết</button></div>' +
@@ -460,7 +461,7 @@ function runMatch(title, words, n, done) {
 function startReview() {
   var due = shuffle(dueWords()).slice(0, 30).map(function (n) { return BYN[n]; });
   if (!due.length) return toast('Hôm nay không có từ cần ôn.');
-  var types = ['fr2vi', 'vi2fr', 'ctx', 'spell', 'trans', 'listen', 'form', 'dict', 'gender'], pool = W.filter(function (o) { return S.data.words[o.n]; }); if (pool.length < 10) pool = W;
+  var types = ['fr2vi', 'vi2fr', 'ctx', 'spell', 'trans', 'form', 'dict', 'gender'], pool = W.filter(function (o) { return S.data.words[o.n]; }); if (pool.length < 10) pool = W;
   var items = due.map(function (o, k) { var t = types[k % types.length]; if (TYPES[t].ok && !TYPES[t].ok(o)) t = 'fr2vi'; var q = TYPES[t].make(o, pool); q.word = o; q.type = t; return q; });
   runQuiz('Ôn tập', items, { feedback: true, head: function () { return '<div class="exhead"><button class="btn sm" id="quit">✕ Thoát</button><b>🔁 Ôn tập theo lịch (lặp lại ngắt quãng)</b></div>'; }, onAnswer: function (o, ok) {
     var w = S.data.words[o.n]; if (!w) return; w.b = ok ? Math.min(SRS.length - 1, (w.b || 1) + 1) : 1; w.due = addDays(today(), ok ? SRS[w.b] : 1); day().rev++;
@@ -500,7 +501,7 @@ function practicePool(p) {
 function startPractice(p) {
   var pool = practicePool(p);
   if (pool.length < 8 && p.src === 'learned') { toast('Chưa đủ từ đã học, chuyển sang tất cả từ trong phạm vi.'); p = Object.assign({}, p, { src: 'all' }); pool = practicePool(p); }
-  var groups = { mix: ['fr2vi', 'vi2fr', 'listen', 'gender', 'ctx', 'trans', 'scramble', 'spell', 'dict', 'form'], mcq: ['fr2vi', 'vi2fr', 'listen', 'gender', 'ctx', 'trans'], typing: ['scramble', 'spell', 'dict', 'form'], context: ['ctx', 'trans', 'form'] };
+  var groups = { mix: ['fr2vi', 'vi2fr', 'gender', 'ctx', 'trans', 'scramble', 'spell', 'dict', 'form'], mcq: ['fr2vi', 'vi2fr', 'gender', 'ctx', 'trans'], typing: ['scramble', 'spell', 'dict', 'form'], context: ['ctx', 'trans', 'form'] };
   var ts = groups[p.types || 'mix'], words = pick(pool, p.count), dpool = pool.length > 20 ? pool : W;
   var items = words.map(function (o, k) {
     var cand = ts.filter(function (t) { return !TYPES[t].ok || TYPES[t].ok(o); }); if (!cand.length) cand = ['fr2vi', 'trans'];

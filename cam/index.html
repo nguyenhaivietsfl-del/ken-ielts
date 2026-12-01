@@ -189,7 +189,7 @@ function updateWho() {
 function renderLogin() {
   var st = student || {};
   app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto">' +
-    '<h1>KEN CAMBRIDGE VOCAB 👋</h1><p class="muted">Từ vựng các bài <b>Reading</b> trong sách <b>Cambridge IELTS 11, 13, 14, 16, 17, 18</b>. Mỗi passage chia làm <b>2 bài học</b> (mỗi bài khoảng 25 từ, mỗi ngày học 1 bài). Mỗi bài có <b>14 dạng bài tập</b> (mỗi từ được luyện nhiều lần, từ nhận biết đến tự viết), cần đạt <b>' + CONFIG.PASS + '%</b> mới được qua.</p>' +
+    '<h1>KEN CAMBRIDGE VOCAB 👋</h1><p class="muted">Từ vựng các bài <b>Reading</b> trong sách <b>Cambridge IELTS 11, 13, 14, 16, 17, 18</b>. Mỗi passage chia làm <b>2 bài học</b> (mỗi bài khoảng 25 từ, mỗi ngày học 1 bài). Mỗi bài có <b>6 dạng bài tập</b> (mỗi từ được luyện nhiều lần, từ nhận biết đến tự viết), cần đạt <b>' + CONFIG.PASS + '%</b> mới được qua.</p>' +
     '<form id="lf"><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '" autocomplete="name">' +
     '<label class="f">Mã SV/HS</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><select class="in" name="school">' + CONFIG.SCHOOLS.concat(['Khác']).map(function (s) { return '<option' + (st.school === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
@@ -227,7 +227,7 @@ function renderHome() {
   var acc = 0, qq = 0; for (var k in S.data.days) { qq += S.data.days[k].q; acc += S.data.days[k].ok; }
   var html = '<div class="card"><div class="goal"><div class="ring" style="--p:' + pct + '"><div><div><b>' + d.learned + '</b><br><span>/ ' + g + ' từ hôm nay</span></div></div></div>' +
     '<div style="flex:1;min-width:240px"><h2>' + (d.learned >= g ? '🎉 Đã đạt mục tiêu hôm nay!' : 'Mục tiêu hôm nay: ' + g + ' từ mới') + '</h2>' +
-    '<p class="muted" style="margin:0 0 10px">' + (d.learned >= g ? 'Tuyệt vời! Bạn có thể học thêm hoặc ôn lại từ cũ.' : 'Còn <b>' + (g - d.learned) + '</b> từ nữa. Mỗi bài (½ passage) gồm 14 bài tập, mỗi bài tập cần đạt ≥ ' + CONFIG.PASS + '%.') + '</p>' +
+    '<p class="muted" style="margin:0 0 10px">' + (d.learned >= g ? 'Tuyệt vời! Bạn có thể học thêm hoặc ôn lại từ cũ.' : 'Còn <b>' + (g - d.learned) + '</b> từ nữa. Mỗi bài (½ passage) gồm 6 bài tập, mỗi bài tập cần đạt ≥ ' + CONFIG.PASS + '%.') + '</p>' +
     '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + learnedCount() + '</b><span>từ đã học / ' + W.length + '</span></div><div class="stat"><b>' + (qq ? Math.round(acc / qq * 100) : 0) + '%</b><span>trả lời đúng</span></div></div></div></div>' +
     '<div class="row" style="margin-top:14px">' + (S.data.lesson ? '<button class="btn ok" id="goResume">⏯ Học tiếp ' + S.data.lesson.key.replace('-', ' · Bài ') + '</button>' : '') +
     '<button class="btn pri" id="goNext">▶ Học bài tiếp theo</button>' +
@@ -343,11 +343,10 @@ var TYPES = {
     return { prompt: '<div class="q">Từ nào trong bài có nghĩa gần với <span class="big">' + esc(o.syn) + '</span>?</div><p class="hint">Gợi ý nghĩa: ' + esc(o.vi) + '</p>', opts: opts.map(function (x) { return x.w; }), ans: opts.indexOf(o) };
   } }
 };
-/* 14 bài tập cho mỗi bài (½ passage), đi từ nhận biết → hiểu → ngữ cảnh → tự viết; – bài 2 dùng đúng câu hỏi đồng nghĩa của đề Cambridge, làm hết các từ */
+/* 6 bài tập cho mỗi bài (½ passage), đi từ nhận biết → hiểu → ngữ cảnh → tự viết; – bài 2 dùng đúng câu hỏi đồng nghĩa của đề Cambridge, làm hết các từ */
 var LESSON_PLAN = [
-  { t: 'en2vi', n: 30 }, { t: 'syn', n: 60 }, { t: 'match', n: 30 }, { t: 'tf', n: 25 }, { t: 'matchsyn', n: 30 },
-  { t: 'synrev', n: 25 }, { t: 'vi2en', n: 25 }, { t: 'listen', n: 15 }, { t: 'ctxmean', n: 20 }, { t: 'ctx', n: 20 },
-  { t: 'scramble', n: 15 }, { t: 'synwrite', n: 15 }, { t: 'spell', n: 15 }, { t: 'ctxtype', n: 15 }
+  { t: 'en2vi', n: 30 }, { t: 'syn', n: 60 }, { t: 'matchsyn', n: 30 },
+  { t: 'ctx', n: 20 }, { t: 'vi2en', n: 25 }, { t: 'ctxtype', n: 15 }
 ];
 function buildItems(type, words, n, pool) {
   var T = TYPES[type], cand = words.filter(function (o) { return !T.ok || T.ok(o); });
@@ -362,7 +361,7 @@ var L = null; // phiên học hiện tại
 function startLesson(key) {
   var lv = key.split('-')[0], list = LISTS[lv].filter(function (l) { return l.key === key; })[0];
   var saved = S.data.lesson && S.data.lesson.key === key ? S.data.lesson : null;
-  L = { key: key, list: list, words: list.words.map(function (n) { return BYN[n]; }), step: saved ? saved.step : -1, scores: saved ? saved.scores : {}, start: Date.now() };
+  L = { key: key, list: list, words: list.words.map(function (n) { return BYN[n]; }), step: saved ? Math.min(saved.step, LESSON_PLAN.length - 1) : -1, scores: saved ? saved.scores : {}, start: Date.now() };
   S.data.lesson = { key: key, step: L.step, scores: L.scores }; S.save();
   app.onclick = null;
   if (L.step < 0) renderCards(0); else runStep();
@@ -607,7 +606,7 @@ function practicePool(p) {
 function startPractice(p) {
   var pool = practicePool(p);
   if (pool.length < 10) { if (p.src === 'learned') { toast('Chưa đủ từ đã học, chuyển sang tất cả từ của cấp độ.'); p = Object.assign({}, p, { src: 'all' }); pool = practicePool(p); } }
-  var groups = { exam: ['syn', 'en2vi', 'synrev', 'ctx', 'ctxmean', 'tf', 'vi2en', 'spell', 'synwrite', 'ctxtype'], mix: ['en2vi', 'syn', 'tf', 'vi2en', 'synrev', 'listen', 'ctx', 'ctxmean', 'scramble', 'spell', 'synwrite', 'ctxtype', 'form'], mcq: ['en2vi', 'syn', 'tf', 'vi2en', 'synrev', 'listen', 'ctx', 'ctxmean'], typing: ['scramble', 'spell', 'synwrite', 'dict', 'ctxtype', 'form'], context: ['syn', 'ctx', 'ctxmean', 'ctxtype', 'form'] };
+  var groups = { exam: ['syn', 'en2vi', 'synrev', 'ctx', 'ctxmean', 'tf', 'vi2en', 'spell', 'synwrite', 'ctxtype'], mix: ['en2vi', 'syn', 'tf', 'vi2en', 'synrev', 'ctx', 'ctxmean', 'scramble', 'spell', 'synwrite', 'ctxtype', 'form'], mcq: ['en2vi', 'syn', 'tf', 'vi2en', 'synrev', 'ctx', 'ctxmean'], typing: ['scramble', 'spell', 'synwrite', 'dict', 'ctxtype', 'form'], context: ['syn', 'ctx', 'ctxmean', 'ctxtype', 'form'] };
   var ts = groups[p.types || 'mix'], words = pick(pool, p.count), items = [];
   words.forEach(function (o, k) {
     var cand = ts.filter(function (t) { return !TYPES[t].ok || TYPES[t].ok(o); }), t = cand[(k + Math.floor(Math.random() * cand.length)) % cand.length];

@@ -272,7 +272,7 @@ function renderUnit(u) {
   app.onclick = null; window.scrollTo(0, 0);
   var stU = S.data.units[u.key] || {}, allDone = u.lessons.every(lesDone);
   app.innerHTML = '<div class="card" style="--c:var(--g' + u.g + ')"><div class="row"><button class="btn sm" id="back">← Trang chính</button><span class="pill">' + GN[u.g] + '</span></div><h1 style="margin-top:10px">Unit ' + u.u + ': ' + esc(u.title) + '</h1><p class="muted" style="margin-top:-4px">' + esc(u.vi) + '</p>' + planHTML(u) +
-    '<div class="ls" style="margin-top:14px">' + u.lessons.map(function (s, i) { var st = S.data.les[s.key] || {}; return '<button class="lsi' + (st.passed ? ' done' : '') + '" data-i="' + i + '"><span class="ic">' + (s.type === 'v' ? '📘' : '🧩') + '</span><span class="t"><b>' + esc(lessonName(s, i)) + '</b><br><small>' + (s.type === 'v' ? s.words.length + ' từ · 10 bài tập' : s.items.length + ' câu · lý thuyết + 3 phần luyện') + '</small></span><span>' + (st.passed ? '✅ ' + st.best + '%' : '›') + '</span></button>'; }).join('') +
+    '<div class="ls" style="margin-top:14px">' + u.lessons.map(function (s, i) { var st = S.data.les[s.key] || {}; return '<button class="lsi' + (st.passed ? ' done' : '') + '" data-i="' + i + '"><span class="ic">' + (s.type === 'v' ? '📘' : '🧩') + '</span><span class="t"><b>' + esc(lessonName(s, i)) + '</b><br><small>' + (s.type === 'v' ? s.words.length + ' từ · 6 bài tập' : s.items.length + ' câu · lý thuyết + 3 phần luyện') + '</small></span><span>' + (st.passed ? '✅ ' + st.best + '%' : '›') + '</span></button>'; }).join('') +
     '<button class="lsi' + (stU.test >= CONFIG.PASS ? ' done' : '') + '" data-test="1"><span class="ic">📝</span><span class="t"><b>Kiểm tra tổng hợp unit</b><br><small>40 câu trộn tất cả các phần của unit · 20 phút · cần ≥ ' + CONFIG.PASS + '%' + (allDone ? '' : ' · nên làm sau khi học xong các bài') + '</small></span><span>' + (stU.test ? (stU.test >= CONFIG.PASS ? '✅ ' : '') + stU.test + '%' : '›') + '</span></button></div></div>';
   $('#back').onclick = renderHome;
   app.querySelector('.ls').onclick = function (e) { var b = e.target.closest('.lsi'); if (!b) return; if (b.dataset.test) unitTest(u); else startLesson(u.lessons[+b.dataset.i]); };
@@ -315,7 +315,7 @@ var TYPES = {
   kindq: { name: 'Nhận diện nghĩa của cụm (phrasal verb / collocation / idiom…)', icon: '🧷', ok: function (o) { return o.k !== 'topic'; }, make: function (o, pool) { var c = pool.filter(function (x) { return x.k === o.k; }); var opts = shuffle([o].concat(distract(o, c.length > 4 ? c : ALLW.filter(function (x) { return x.k === o.k; }), 3, 'vi'))); return { prompt: '<div class="pill">' + KNAME[o.k] + '</div><div class="q"><span class="big">' + esc(o.w) + '</span></div>' + (o.note && o.k !== 'wf' ? '<div class="muted small">' + esc(o.note) + '</div>' : '') + '<p class="hint">Chọn nghĩa đúng:</p>', opts: opts.map(function (x) { return x.vi; }), ans: opts.indexOf(o) }; } },
   gmc: { name: 'Chọn đáp án đúng', icon: '☑️' }, ggap: { name: 'Điền / chia dạng đúng', icon: '✏️' }
 };
-var VPLAN = [{ t: 'en2vi', n: 20 }, { t: 'defpick', n: 20, alt: 'kindq' }, { t: 'match', n: 20 }, { t: 'vi2en', n: 20 }, { t: 'ctx', n: 20 }, { t: 'ctxmean', n: 12, alt: 'listen' }, { t: 'listen', n: 10 }, { t: 'scramble', n: 10, alt: 'kindq' }, { t: 'spell', n: 12, alt: 'ctx' }, { t: 'form', n: 20 }];
+var VPLAN = [{ t: 'en2vi', n: 20 }, { t: 'defpick', n: 20, alt: 'kindq' }, { t: 'match', n: 20 }, { t: 'ctx', n: 20 }, { t: 'vi2en', n: 20 }, { t: 'form', n: 20 }];
 function makeQ(t, o, pool) { var q = TYPES[t].make(o, pool); q.word = o; q.type = t; return q; }
 function grammarQ(it) {
   if (it.t === 'mc') { var opts = shuffle(it.o); return { type: 'gmc', gram: it, prompt: '<div class="q" style="font-weight:600">' + esc(it.q).replace(/___/g, '<span class="gap" style="display:inline-block;min-width:70px;border-bottom:2.5px solid var(--pri2)">&nbsp;</span>') + '</div>', opts: opts, ans: opts.indexOf(it.a[0]) }; }
@@ -326,12 +326,13 @@ function grammarQ(it) {
 var L = null;
 function lessonPlan(s) {
   if (s.type === 'g') { var mc = s.items.filter(function (x) { return x.t === 'mc'; }), gp = s.items.filter(function (x) { return x.t === 'gap'; }); var p = []; if (mc.length) p.push({ t: 'gmc', label: 'Phần A: Trắc nghiệm' }); if (gp.length) p.push({ t: 'ggap', label: 'Phần B: Điền / chia dạng đúng' }); p.push({ t: 'gmix', label: 'Phần C: Tổng hợp' }); return p; }
-  return VPLAN.map(function (p) { var n = Math.min(4, s.words.length), cnt = function (t) { return t === 'match' || !TYPES[t].ok ? s.words.length : s.words.filter(TYPES[t].ok).length; }; var cands = [p.t, p.alt, 'ctx', 'en2vi', 'vi2en', 'listen'].filter(function (t, i, a) { return t && TYPES[t] && a.indexOf(t) === i; }); var t = cands.filter(function (c) { return cnt(c) >= n; })[0] || 'en2vi'; return { t: t, n: p.n }; });
+  var used = [];
+  return VPLAN.map(function (p) { var n = Math.min(4, s.words.length), cnt = function (t) { return t === 'match' || !TYPES[t].ok ? s.words.length : s.words.filter(TYPES[t].ok).length; }; var cands = [p.t, p.alt, 'ctx', 'ctxmean', 'spell', 'vi2en', 'scramble', 'en2vi'].filter(function (t, i, a) { return t && TYPES[t] && a.indexOf(t) === i && used.indexOf(t) < 0; }); var t = cands.filter(function (c) { return cnt(c) >= n; })[0] || 'en2vi'; used.push(t); return { t: t, n: p.n }; });
 }
 function startLesson(s) {
   var saved = S.data.lesson && S.data.lesson.key === s.key ? S.data.lesson : null;
   startUnitClock(s.unit);
-  L = { s: s, plan: lessonPlan(s), step: saved ? saved.step : -1, scores: saved ? saved.scores : {} };
+  L = { s: s, plan: lessonPlan(s), step: saved ? Math.min(saved.step, 5) : -1, scores: saved ? saved.scores : {} };
   persistLesson(); app.onclick = null;
   if (L.step < 0) { if (s.type === 'v') renderCards(0); else renderTheory(); } else runStep();
 }
@@ -366,7 +367,7 @@ function runStep() {
     title = p.label; var src = p.t === 'gmc' ? s.items.filter(function (x) { return x.t === 'mc'; }) : p.t === 'ggap' ? s.items.filter(function (x) { return x.t === 'gap'; }) : pick(s.items, Math.min(10, s.items.length));
     items = shuffle(src).map(grammarQ);
   } else {
-    title = 'Bài tập ' + (L.step + 1) + '/10: ' + TYPES[p.t].icon + ' ' + TYPES[p.t].name;
+    title = 'Bài tập ' + (L.step + 1) + '/' + L.plan.length + ': ' + TYPES[p.t].icon + ' ' + TYPES[p.t].name;
     var pool = s.words.length >= 6 ? s.words : unitPool(s.unit);
     if (p.t !== 'match') { var cand = s.words.filter(function (o) { return !TYPES[p.t].ok || TYPES[p.t].ok(o); }); items = pick(cand, Math.min(p.n, cand.length)).map(function (o) { return makeQ(p.t, o, pool); }); if (!items.length) items = pick(s.words, Math.min(p.n, s.words.length)).map(function (o) { return makeQ('en2vi', o, pool); }); }
   }

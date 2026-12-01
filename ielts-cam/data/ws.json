@@ -336,6 +336,22 @@
 }
 },
 {
+"id": "CW2102",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 21 Test 2",
+"source": "Cam 21 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The plans below show a college café before it was redesigned and how it looks now. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T2_T1.png"
+},
+"t2": {
+"p": "Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online. Others argue that theatres and cinemas are still important both economically and culturally. Discuss both these views and give your own opinion."
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -609,6 +625,19 @@
 }
 },
 {
+"id": "CW12102",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 21 Test 2",
+"source": "The plans below show a college café before it was redesigned and how i…",
+"minutes": 20,
+"t1": {
+"p": "The plans below show a college café before it was redesigned and how it looks now. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T2_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -858,6 +887,18 @@
 "minutes": 45,
 "t2": {
 "p": "The best way to provide enough homes in large cities is to build tall apartment blocks. To what extent do you agree or disagree with this statement?"
+}
+},
+{
+"id": "CW22102",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 21 Test 2",
+"source": "Some people say that in the digital age, theatres and cinemas are no l…",
+"minutes": 45,
+"t2": {
+"p": "Some people say that in the digital age, theatres and cinemas are no longer important as people can watch all the entertainment they want online. Others argue that theatres and cinemas are still important both economically and culturally. Discuss both these views and give your own opinion."
 }
 },
 {
@@ -1659,6 +1700,44 @@
 ]
 },
 {
+"id": "CS2102",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 21 Test 2",
+"source": "Part 2: Describe a time when you read or heard something that you thought was not true",
+"p1": [
+{
+"topic": "Cities",
+"qs": [
+"How well do you know the capital city of your country?",
+"Do you think cities are exciting places to live?",
+"Why do some people dislike living in a city?",
+"If you could visit any city in the world, where would you go?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you read or heard something that you thought was not true.",
+"You should say:",
+"– where you read/heard this",
+"– what you read/heard",
+"– why you thought it was not true",
+"and explain how you felt about reading/hearing this thing that you thought was not true."
+],
+"round": []
+},
+"p3": [
+"Do you think children are more honest than adults?",
+"Why do adults tell children it's important to be honest?",
+"Do you think there are sometimes good reasons for adults not to tell children the truth?",
+"Are there any claims in advertisements that are sometimes not true?",
+"Why do people still buy things even when they know advertisements aren't completely accurate?",
+"Do you think advertisements that are dishonest should be banned?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -2053,6 +2132,25 @@
 "Have you changed your hairstyle recently?",
 "Would you ever change the colour of your hair?",
 "Do you enjoy going to the hairdresser/barber?"
+]
+}
+]
+},
+{
+"id": "CS12102",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Cities",
+"source": "Cam 21 · Test 2",
+"p1": [
+{
+"topic": "Cities",
+"qs": [
+"How well do you know the capital city of your country?",
+"Do you think cities are exciting places to live?",
+"Why do some people dislike living in a city?",
+"If you could visit any city in the world, where would you go?"
 ]
 }
 ]
@@ -2457,6 +2555,25 @@
 }
 },
 {
+"id": "CS22102",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 21 Test 2",
+"source": "Describe a time when you read or heard something that you thought was not true.",
+"p2": {
+"card": [
+"Describe a time when you read or heard something that you thought was not true.",
+"You should say:",
+"– where you read/heard this",
+"– what you read/heard",
+"– why you thought it was not true",
+"and explain how you felt about reading/hearing this thing that you thought was not true."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -2790,6 +2907,22 @@
 "What are the kinds of tourist attraction that visitors to your country like to see?",
 "Do you think tourist attractions such as museums should be free for local people to visit?",
 "What can make a tourist attraction disappointing for visitors?"
+]
+},
+{
+"id": "CS32102",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Honesty and children, Honesty and advertising",
+"source": "Cam 21 · Test 2",
+"p3": [
+"Do you think children are more honest than adults?",
+"Why do adults tell children it's important to be honest?",
+"Do you think there are sometimes good reasons for adults not to tell children the truth?",
+"Are there any claims in advertisements that are sometimes not true?",
+"Why do people still buy things even when they know advertisements aren't completely accurate?",
+"Do you think advertisements that are dishonest should be banned?"
 ]
 }
 ]

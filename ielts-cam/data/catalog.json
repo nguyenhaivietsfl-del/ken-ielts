@@ -262,5 +262,49 @@
 "duration": 0,
 "count": 40,
 "set": "Cambridge IELTS 17"
+},
+{
+"id": "L1801",
+"type": "Listening",
+"title": "Cambridge IELTS 18 – Test 1 – Listening",
+"source": "Cam 18 · Test 1",
+"minutes": 0,
+"audio": "audio/L1801.mp3",
+"duration": 1758,
+"count": 40,
+"set": "Cambridge IELTS 18"
+},
+{
+"id": "R1801",
+"type": "Reading",
+"title": "Cambridge IELTS 18 – Test 1 – Reading",
+"source": "Cam 18 · Test 1",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 18"
+},
+{
+"id": "L1802",
+"type": "Listening",
+"title": "Cambridge IELTS 18 – Test 2 – Listening",
+"source": "Cam 18 · Test 2",
+"minutes": 0,
+"audio": "audio/L1802.mp3",
+"duration": 1760,
+"count": 40,
+"set": "Cambridge IELTS 18"
+},
+{
+"id": "R1802",
+"type": "Reading",
+"title": "Cambridge IELTS 18 – Test 2 – Reading",
+"source": "Cam 18 · Test 2",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 18"
 }
 ]

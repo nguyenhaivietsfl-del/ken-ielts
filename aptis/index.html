@@ -274,7 +274,7 @@ function renderInfo(edit) {
   var s = student || {}, isOther = s.school && CONFIG.SCHOOLS.indexOf(s.school) < 0;
   app.innerHTML = '<div class="hero"><div><span class="eyebrow">APTIS General · B1 – C1</span><h1 style="margin-top:14px">Luyện thi APTIS<br>theo đúng format thật</h1>' +
     '<p class="lead">25 đề full 5 kỹ năng (Grammar & Vocabulary, Reading, Listening, Speaking, Writing) từ bộ APTIS C1 Practice Tests của lớp KEN. Làm full test, luyện từng kỹ năng hoặc từng dạng bài; chấm ngay, quy đổi điểm 0–50 và CEFR, có giải thích tiếng Việt, audio script, bài mẫu C1; Writing & Speaking được AI chấm.</p>' +
-    '<div class="pills"><span>📝 25 full tests</span><span>🧩 18 dạng bài</span><span>🎧 Nghe tối đa 2 lần</span><span>🤖 AI chấm Nói – Viết</span><span>📱 Dùng tốt trên điện thoại</span></div></div>' +
+    '<div class="pills"><span>📝 25 full tests</span><span>📚 953 từ vựng giáo trình</span><span>🧩 18 dạng bài</span><span>🎧 Nghe tối đa 2 lần</span><span>🤖 AI chấm Nói – Viết</span><span>📱 Dùng tốt trên điện thoại</span></div></div>' +
     '<form class="card" id="infoForm" autocomplete="on"><h2>' + (edit ? 'Sửa thông tin' : 'Thông tin học viên') + '</h2>' +
     '<label>Họ và tên<input name="name" required value="' + esc(s.name || '') + '" placeholder="VD: Nguyễn Văn A"></label>' +
     '<div class="grid2"><label>Mã SV / HS<input name="sid" required value="' + esc(s.sid || '') + '" placeholder="VD: DTZ2356..."></label>' +
@@ -310,7 +310,7 @@ function drawList() {
   LS.set('kap_view', VIEW);
   var H = hist();
   var tabs = [['full', '📝 Đề đầy đủ (Full test)'], ['skill', '🎯 Theo kỹ năng'], ['part', '🧩 Theo dạng bài']];
-  var h = '<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><span class="eyebrow">Xin chào, ' + esc(student.name.split(' ').pop()) + '</span><h2 style="margin-top:10px">Chọn bài để luyện</h2></div></div>' +
+  var h = '<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><span class="eyebrow">Xin chào, ' + esc(student.name.split(' ').pop()) + '</span><h2 style="margin-top:10px">Chọn bài để luyện</h2></div><a class="btn accent" href="tu-vung/">📚 Luyện từ vựng giáo trình (953 từ)</a></div>' +
     '<div class="seg">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (VIEW.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
   if (VIEW.tab === 'skill') h += '<div class="chips"><span class="lab">Kỹ năng:</span>' + ORDER.map(function (k) { return '<button data-skill="' + k + '" class="' + (VIEW.skill === k ? 'on' : '') + '">' + SK[k].icon + ' ' + SK[k].short + '</button>'; }).join('') + '</div>';
   if (VIEW.tab === 'part') {

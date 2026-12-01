@@ -368,6 +368,22 @@
 }
 },
 {
+"id": "CW2104",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 21 Test 4",
+"source": "Cam 21 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The chart and table below show the results of a survey of library users at a university. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T4_T1.png"
+},
+"t2": {
+"p": "Some people argue that primary schools focus too much on formal learning. To what extent do you agree with this opinion? How important do you think it is for children to play as well as learn in the primary school classroom?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -667,6 +683,19 @@
 }
 },
 {
+"id": "CW12104",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 21 Test 4",
+"source": "The chart and table below show the results of a survey of library user…",
+"minutes": 20,
+"t1": {
+"p": "The chart and table below show the results of a survey of library users at a university. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -940,6 +969,18 @@
 "minutes": 45,
 "t2": {
 "p": "All university undergraduate courses should include a period of time spent studying abroad or doing a work placement. Do you think the advantages of this would outweigh the disadvantages?"
+}
+},
+{
+"id": "CW22104",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 21 Test 4",
+"source": "Some people argue that primary schools focus too much on formal learni…",
+"minutes": 45,
+"t2": {
+"p": "Some people argue that primary schools focus too much on formal learning. To what extent do you agree with this opinion? How important do you think it is for children to play as well as learn in the primary school classroom?"
 }
 },
 {
@@ -1817,6 +1858,44 @@
 ]
 },
 {
+"id": "CS2104",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 21 Test 4",
+"source": "Part 2: Describe a person you know who is very competitive",
+"p1": [
+{
+"topic": "Bread",
+"qs": [
+"When do you usually eat bread?",
+"How important is bread in your culture?",
+"Have you tried any kinds of bread from other countries?",
+"Would you be interested in learning how to make bread?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a person you know who is very competitive.",
+"You should say:",
+"– who this person is",
+"– what this person is competitive about",
+"– how successful this person is",
+"and explain why you think this person is so competitive."
+],
+"round": []
+},
+"p3": [
+"What kinds of competitions do people like to enter in your country?",
+"What do you think is the best kind of prize to win in a competition?",
+"Why do people like watching quiz shows and other competitions on TV?",
+"How important is it to be very competitive at sport?",
+"Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
+"Why do some people think that taking part in sport is more important than winning?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -2249,6 +2328,25 @@
 "Are you generally careful about how much money you spend?",
 "Have you ever spent money on something you didn't need?",
 "How important is it to you to save money for the future?"
+]
+}
+]
+},
+{
+"id": "CS12104",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Bread",
+"source": "Cam 21 · Test 4",
+"p1": [
+{
+"topic": "Bread",
+"qs": [
+"When do you usually eat bread?",
+"How important is bread in your culture?",
+"Have you tried any kinds of bread from other countries?",
+"Would you be interested in learning how to make bread?"
 ]
 }
 ]
@@ -2691,6 +2789,25 @@
 }
 },
 {
+"id": "CS22104",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 21 Test 4",
+"source": "Describe a person you know who is very competitive.",
+"p2": {
+"card": [
+"Describe a person you know who is very competitive.",
+"You should say:",
+"– who this person is",
+"– what this person is competitive about",
+"– how successful this person is",
+"and explain why you think this person is so competitive."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -3056,6 +3173,22 @@
 "Do you think that gardening is a hobby mainly for older people?",
 "What are the benefits for people of gardening as a hobby?",
 "Will gardening be a more popular hobby in the future?"
+]
+},
+{
+"id": "CS32104",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Competitions, Being competitive in sports",
+"source": "Cam 21 · Test 4",
+"p3": [
+"What kinds of competitions do people like to enter in your country?",
+"What do you think is the best kind of prize to win in a competition?",
+"Why do people like watching quiz shows and other competitions on TV?",
+"How important is it to be very competitive at sport?",
+"Do you think sportspeople perform better when they play against competitors who are stronger than they are?",
+"Why do some people think that taking part in sport is more important than winning?"
 ]
 }
 ]

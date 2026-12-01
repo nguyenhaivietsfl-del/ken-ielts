@@ -64,6 +64,70 @@
 }
 },
 {
+"id": "CW1601",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 16 Test 1",
+"source": "Cam 16 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T1_T1.png"
+},
+"t2": {
+"p": "In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in. What are the reasons for this? How can people research this?"
+}
+},
+{
+"id": "CW1602",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 16 Test 2",
+"source": "Cam 16 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows the manufacturing process for making sugar from sugar cane. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T2_T1.png"
+},
+"t2": {
+"p": "In their advertising, businesses nowadays usually emphasise that their products are new in some way. Why is this? Do you think it is a positive or negative development?"
+}
+},
+{
+"id": "CW1603",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 16 Test 3",
+"source": "Cam 16 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The plans below show the site of an airport now and how it will look after redevelopment next year. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T3_T1.png"
+},
+"t2": {
+"p": "Many manufactured food and drink products contain high levels of sugar, which causes many health problems. Sugary products should be made more expensive to encourage people to consume less sugar. Do you agree or disagree?"
+}
+},
+{
+"id": "CW1604",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 16 Test 4",
+"source": "Cam 16 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows the process for recycling plastic bottles. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T4_T1.png"
+},
+"t2": {
+"p": "In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -116,6 +180,58 @@
 }
 },
 {
+"id": "CW11601",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 16 Test 1",
+"source": "The charts below show the changes in ownership of electrical appliance…",
+"minutes": 20,
+"t1": {
+"p": "The charts below show the changes in ownership of electrical appliances and amount of time spent doing housework in households in one country between 1920 and 2019. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T1_T1.png"
+}
+},
+{
+"id": "CW11602",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 16 Test 2",
+"source": "The diagram below shows the manufacturing process for making sugar fro…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows the manufacturing process for making sugar from sugar cane. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T2_T1.png"
+}
+},
+{
+"id": "CW11603",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 16 Test 3",
+"source": "The plans below show the site of an airport now and how it will look a…",
+"minutes": 20,
+"t1": {
+"p": "The plans below show the site of an airport now and how it will look after redevelopment next year. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T3_T1.png"
+}
+},
+{
+"id": "CW11604",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 16 Test 4",
+"source": "The diagram below shows the process for recycling plastic bottles. Sum…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows the process for recycling plastic bottles. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C16T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -161,6 +277,54 @@
 "minutes": 45,
 "t2": {
 "p": "In some cultures, children are often told that they can achieve anything if they try hard enough. What are the advantages and disadvantages of giving children this message?"
+}
+},
+{
+"id": "CW21601",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 16 Test 1",
+"source": "In some countries, more and more people are becoming interested in fin…",
+"minutes": 45,
+"t2": {
+"p": "In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in. What are the reasons for this? How can people research this?"
+}
+},
+{
+"id": "CW21602",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 16 Test 2",
+"source": "In their advertising, businesses nowadays usually emphasise that their…",
+"minutes": 45,
+"t2": {
+"p": "In their advertising, businesses nowadays usually emphasise that their products are new in some way. Why is this? Do you think it is a positive or negative development?"
+}
+},
+{
+"id": "CW21603",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 16 Test 3",
+"source": "Many manufactured food and drink products contain high levels of sugar…",
+"minutes": 45,
+"t2": {
+"p": "Many manufactured food and drink products contain high levels of sugar, which causes many health problems. Sugary products should be made more expensive to encourage people to consume less sugar. Do you agree or disagree?"
+}
+},
+{
+"id": "CW21604",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 16 Test 4",
+"source": "In the future all cars, buses and trucks will be driverless. The only …",
+"minutes": 45,
+"t2": {
+"p": "In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?"
 }
 },
 {
@@ -316,6 +480,158 @@
 ]
 },
 {
+"id": "CS1601",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 16 Test 1",
+"source": "Part 2: Describe a tourist attraction you enjoyed visiting",
+"p1": [
+{
+"topic": "People you study/work with",
+"qs": [
+"Who do you spend most time studying/working with? [Why?]",
+"What kinds of things do you study/work on with other people? [Why?]",
+"Are there times when you study/work better by yourself? [Why/Why not?]",
+"Is it important to like the people you study/work with? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a tourist attraction you enjoyed visiting.",
+"You should say:",
+"– what this tourist attraction is",
+"– when and why you visited it",
+"– what you did there",
+"and explain why you enjoyed visiting this tourist attraction."
+],
+"round": []
+},
+"p3": [
+"What are the most popular tourist attractions in your country?",
+"How do the types of tourist attractions that younger people like to visit compare with those that older people like to visit?",
+"Do you agree that some tourist attractions (e.g. national museums/galleries) should be free to visit?",
+"Why is tourism important to a country?",
+"What are the benefits to individuals of visiting another country as tourists?",
+"How necessary is it for tourists to learn the language of the country they're visiting?"
+]
+},
+{
+"id": "CS1602",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 16 Test 2",
+"source": "Part 2: Describe a review you read about a product or service",
+"p1": [
+{
+"topic": "Flowers and plants",
+"qs": [
+"Do you have a favourite flower or plant? [Why/Why not?]",
+"What kinds of flowers and plants grow near where you live? [Why/Why not?]",
+"Is it important to you to have flowers and plants in your home? [Why/Why not?]",
+"Have you ever bought flowers for someone else? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a review you read about a product or service.",
+"You should say:",
+"– where you read the review",
+"– what the product or service was",
+"– what information the review gave about the product or service",
+"and explain what you did as a result of reading this review."
+],
+"round": []
+},
+"p3": [
+"What kinds of things do people write online reviews about in your country?",
+"Why do some people write online reviews?",
+"Do you think that online reviews are good for both shoppers and companies?",
+"What do you think it might be like to work in a customer service job?",
+"Do you agree that customers are more likely to complain nowadays?",
+"How important is it for companies to take all customer complaints seriously?"
+]
+},
+{
+"id": "CS1603",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 16 Test 3",
+"source": "Part 2: Describe a luxury item you would like to own in the future",
+"p1": [
+{
+"topic": "Summer",
+"qs": [
+"Is summer your favourite time of year? [Why/Why not?]",
+"What do you do in summer when the weather's very hot? [Why?]",
+"Do you go on holiday every summer? [Why/Why not?]",
+"Did you enjoy the summer holidays when you were at school? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a luxury item you would like to own in the future.",
+"You should say:",
+"– what item you would like to own",
+"– what this item looks like",
+"– why you would like to own this item",
+"and explain whether you think you will ever own this item."
+],
+"round": []
+},
+"p3": [
+"Which expensive items would many young people (in your country) like to buy?",
+"How do the expensive items that younger people want to buy differ from those that older people want to buy?",
+"Do you think that people are more likely to buy expensive items for their friends or for themselves?",
+"How difficult is it to become very rich in today's world?",
+"Do you agree that money does not necessarily bring happiness?",
+"In what ways might rich people use their money to help society?"
+]
+},
+{
+"id": "CS1604",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 16 Test 4",
+"source": "Part 2: Describe some technology (e.g. an app, phone, software program) that you decided to stop using",
+"p1": [
+{
+"topic": "Fast food",
+"qs": [
+"What kinds of fast food have you tried? [Why/Why not?]",
+"Do you ever use a microwave to cook food quickly? [Why/Why not?]",
+"How popular are fast food restaurants where you live? [Why/Why not?]",
+"When would you go to a fast-food restaurant? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe some technology (e.g. an app, phone, software program) that you decided to stop using.",
+"You should say:",
+"– when and where you got this technology",
+"– why you started using this technology",
+"– why you decided to stop using it",
+"and explain how you feel about the decision you made."
+],
+"round": []
+},
+"p3": [
+"What kinds of computer games do people play in your country?",
+"Why do people enjoy playing computer games?",
+"Do you think that all computer games should have a minimum age for players?",
+"In what ways can technology in the classroom be helpful?",
+"Do you agree that students are often better at using technology than their teachers?",
+"Do you believe that computers will ever replace human teachers?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -387,6 +703,82 @@
 "What type of jewellery do you like best? [Why/Why not?]",
 "When do people like to give jewellery in your country? [Why?]",
 "Have you ever given jewellery to someone as a gift? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11601",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – People you study/work with",
+"source": "Cam 16 · Test 1",
+"p1": [
+{
+"topic": "People you study/work with",
+"qs": [
+"Who do you spend most time studying/working with? [Why?]",
+"What kinds of things do you study/work on with other people? [Why?]",
+"Are there times when you study/work better by yourself? [Why/Why not?]",
+"Is it important to like the people you study/work with? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11602",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Flowers and plants",
+"source": "Cam 16 · Test 2",
+"p1": [
+{
+"topic": "Flowers and plants",
+"qs": [
+"Do you have a favourite flower or plant? [Why/Why not?]",
+"What kinds of flowers and plants grow near where you live? [Why/Why not?]",
+"Is it important to you to have flowers and plants in your home? [Why/Why not?]",
+"Have you ever bought flowers for someone else? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11603",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Summer",
+"source": "Cam 16 · Test 3",
+"p1": [
+{
+"topic": "Summer",
+"qs": [
+"Is summer your favourite time of year? [Why/Why not?]",
+"What do you do in summer when the weather's very hot? [Why?]",
+"Do you go on holiday every summer? [Why/Why not?]",
+"Did you enjoy the summer holidays when you were at school? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11604",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Fast food",
+"source": "Cam 16 · Test 4",
+"p1": [
+{
+"topic": "Fast food",
+"qs": [
+"What kinds of fast food have you tried? [Why/Why not?]",
+"Do you ever use a microwave to cook food quickly? [Why/Why not?]",
+"How popular are fast food restaurants where you live? [Why/Why not?]",
+"When would you go to a fast-food restaurant? [Why/Why not?]"
 ]
 }
 ]
@@ -468,6 +860,82 @@
 }
 },
 {
+"id": "CS21601",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 16 Test 1",
+"source": "Describe a tourist attraction you enjoyed visiting.",
+"p2": {
+"card": [
+"Describe a tourist attraction you enjoyed visiting.",
+"You should say:",
+"– what this tourist attraction is",
+"– when and why you visited it",
+"– what you did there",
+"and explain why you enjoyed visiting this tourist attraction."
+],
+"round": []
+}
+},
+{
+"id": "CS21602",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 16 Test 2",
+"source": "Describe a review you read about a product or service.",
+"p2": {
+"card": [
+"Describe a review you read about a product or service.",
+"You should say:",
+"– where you read the review",
+"– what the product or service was",
+"– what information the review gave about the product or service",
+"and explain what you did as a result of reading this review."
+],
+"round": []
+}
+},
+{
+"id": "CS21603",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 16 Test 3",
+"source": "Describe a luxury item you would like to own in the future.",
+"p2": {
+"card": [
+"Describe a luxury item you would like to own in the future.",
+"You should say:",
+"– what item you would like to own",
+"– what this item looks like",
+"– why you would like to own this item",
+"and explain whether you think you will ever own this item."
+],
+"round": []
+}
+},
+{
+"id": "CS21604",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 16 Test 4",
+"source": "Describe some technology (e.g. an app, phone, software program) that you decided to stop using.",
+"p2": {
+"card": [
+"Describe some technology (e.g. an app, phone, software program) that you decided to stop using.",
+"You should say:",
+"– when and where you got this technology",
+"– why you started using this technology",
+"– why you decided to stop using it",
+"and explain how you feel about the decision you made."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -529,6 +997,70 @@
 "What do you think are the most important scientific discoveries in the last 100 years?",
 "Do you agree or disagree that there are no more major scientific discoveries left to make?",
 "Who should pay for scientific research – governments or private companies?"
+]
+},
+{
+"id": "CS31601",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Different kinds of tourist attractions, The importance of international tourism",
+"source": "Cam 16 · Test 1",
+"p3": [
+"What are the most popular tourist attractions in your country?",
+"How do the types of tourist attractions that younger people like to visit compare with those that older people like to visit?",
+"Do you agree that some tourist attractions (e.g. national museums/galleries) should be free to visit?",
+"Why is tourism important to a country?",
+"What are the benefits to individuals of visiting another country as tourists?",
+"How necessary is it for tourists to learn the language of the country they're visiting?"
+]
+},
+{
+"id": "CS31602",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Online reviews, Customer service",
+"source": "Cam 16 · Test 2",
+"p3": [
+"What kinds of things do people write online reviews about in your country?",
+"Why do some people write online reviews?",
+"Do you think that online reviews are good for both shoppers and companies?",
+"What do you think it might be like to work in a customer service job?",
+"Do you agree that customers are more likely to complain nowadays?",
+"How important is it for companies to take all customer complaints seriously?"
+]
+},
+{
+"id": "CS31603",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Expensive items, Rich people",
+"source": "Cam 16 · Test 3",
+"p3": [
+"Which expensive items would many young people (in your country) like to buy?",
+"How do the expensive items that younger people want to buy differ from those that older people want to buy?",
+"Do you think that people are more likely to buy expensive items for their friends or for themselves?",
+"How difficult is it to become very rich in today's world?",
+"Do you agree that money does not necessarily bring happiness?",
+"In what ways might rich people use their money to help society?"
+]
+},
+{
+"id": "CS31604",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Computer games, Technology in the classroom",
+"source": "Cam 16 · Test 4",
+"p3": [
+"What kinds of computer games do people play in your country?",
+"Why do people enjoy playing computer games?",
+"Do you think that all computer games should have a minimum age for players?",
+"In what ways can technology in the classroom be helpful?",
+"Do you agree that students are often better at using technology than their teachers?",
+"Do you believe that computers will ever replace human teachers?"
 ]
 }
 ]

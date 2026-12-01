@@ -443,6 +443,10 @@ function renderEx(sk, ex, t, review) {
     else if (b.k === 'match') {
       h += b.imgs.map(function (s) { return img(s); }).join('') + '<div class="q"><div class="qt">Notez le numéro du dialogue sous chaque image :</div><div class="mgrid">' + 'ABCDEF'.split('').map(function (L) { var k = code + '.' + L, v = X.ans[k] || ''; return '<label>Image ' + L + '<select data-k="' + k + '"' + (review ? ' disabled' : '') + '><option value="">—</option>' + [1, 2, 3, 4].map(function (n) { return '<option' + (v == n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select>' + (review ? revMark(k) : '') + '</label>'; }).join('') + '</div></div>';
     }
+    else if (b.k === 'grid') {
+      var LL = 'ABCDEFGH';
+      h += '<div class="q"><div class="qt">' + esc(b.q) + '</div><div class="small" style="margin:0 0 8px">' + b.cols.map(function (c) { return esc(c); }).join('<br>') + '</div><div class="mgrid">' + b.rows.map(function (r, i) { var k = code + '.r' + (i + 1), v = X.ans[k] || ''; return '<label>' + esc(r) + '<select data-k="' + k + '"' + (review ? ' disabled' : '') + '><option value="">—</option>' + b.cols.map(function (c, j) { var L = LL.charAt(j); return '<option value="' + L + '"' + (v === L ? ' selected' : '') + '>' + L + '</option>'; }).join('') + '</select>' + (review ? revMark(k) : '') + '</label>'; }).join('') + '</div></div>';
+    }
     else if (b.k === 'yesno') {
       h += b.imgs.map(function (s) { return img(s); }).join('') + '<div class="q">' + [1, 2, 3, 4, 5].map(function (n) { var k = code + '.' + n, v = X.ans[k]; return '<div class="yn"><b>' + n + '</b>' + ['Oui', 'Non'].map(function (o) { return '<label class="opt' + (v === o ? ' sel' : '') + '"><input type="radio" name="' + k + '" value="' + o + '"' + (v === o ? ' checked' : '') + (review ? ' disabled' : '') + '> ' + o + '</label>'; }).join('') + (review ? revMark(k) : '') + '</div>'; }).join('') + '</div>';
     }
@@ -478,6 +482,7 @@ function gradeSec(code) {
     ex.blocks.forEach(function (b) {
       if (b.k === 'q') { var k = c + '.' + b.n; max += b.pts; if (A[k] && X.ans[k] === A[k]) got += b.pts; else wrong.push(k); }
       if (b.k === 'match') { var keyed = 'ABCDEF'.split('').filter(function (L) { return A[c + '.' + L]; }), per = (ex.pts || 8) / keyed.length; keyed.forEach(function (L) { var k = c + '.' + L; max += per; if (String(X.ans[k] || '') === String(A[k])) got += per; else wrong.push(k); }); }
+      if (b.k === 'grid') { var per3 = (ex.pts || b.rows.length) / b.rows.length; b.rows.forEach(function (r, i) { var k = c + '.r' + (i + 1); max += per3; if (A[k] && X.ans[k] === A[k]) got += per3; else wrong.push(k); }); }
       if (b.k === 'yesno') { var per2 = (ex.pts || 5) / 5; [1, 2, 3, 4, 5].forEach(function (n) { var k = c + '.' + n; max += per2; if (A[k] && X.ans[k] === A[k]) got += per2; else wrong.push(k); }); }
     });
   });

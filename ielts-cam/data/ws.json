@@ -320,6 +320,22 @@
 }
 },
 {
+"id": "CW2101",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 21 Test 1",
+"source": "Cam 21 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T1_T1.png"
+},
+"t2": {
+"p": "The best way to provide enough homes in large cities is to build tall apartment blocks. To what extent do you agree or disagree with this statement?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -580,6 +596,19 @@
 }
 },
 {
+"id": "CW12101",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 21 Test 1",
+"source": "The graph below gives information about the number of jobs in four sec…",
+"minutes": 20,
+"t1": {
+"p": "The graph below gives information about the number of jobs in four sectors of the economy in the US between 1960 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C21T1_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -817,6 +846,18 @@
 "minutes": 45,
 "t2": {
 "p": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?"
+}
+},
+{
+"id": "CW22101",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 21 Test 1",
+"source": "The best way to provide enough homes in large cities is to build tall …",
+"minutes": 45,
+"t2": {
+"p": "The best way to provide enough homes in large cities is to build tall apartment blocks. To what extent do you agree or disagree with this statement?"
 }
 },
 {
@@ -1580,6 +1621,44 @@
 ]
 },
 {
+"id": "CS2101",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 21 Test 1",
+"source": "Part 2: Describe a time when you used information for tourists, for example from a guidebook or online",
+"p1": [
+{
+"topic": "Hairstyles",
+"qs": [
+"Where do you go to get a haircut?",
+"Have you changed your hairstyle recently?",
+"Would you ever change the colour of your hair?",
+"Do you enjoy going to the hairdresser/barber?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a time when you used information for tourists, for example from a guidebook or online.",
+"You should say:",
+"– where you got this information",
+"– what place this information was about",
+"– what information you got",
+"and explain whether this information was very helpful for you."
+],
+"round": []
+},
+"p3": [
+"What are the most popular kinds of holidays for people from your country to go on?",
+"Do you think most people prefer to have a holiday abroad rather than in their own country?",
+"Why do some people want to do absolutely nothing when they go away on holiday?",
+"What are the kinds of tourist attraction that visitors to your country like to see?",
+"Do you think tourist attractions such as museums should be free for local people to visit?",
+"What can make a tourist attraction disappointing for visitors?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -1955,6 +2034,25 @@
 "Do you often go to cafés by yourself? [Why/Why not?]",
 "What do you think helps to make a café very popular? [Why?]",
 "Why do some people prefer cafés that are part of large chains, rather than small, local cafés?"
+]
+}
+]
+},
+{
+"id": "CS12101",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Hairstyles",
+"source": "Cam 21 · Test 1",
+"p1": [
+{
+"topic": "Hairstyles",
+"qs": [
+"Where do you go to get a haircut?",
+"Have you changed your hairstyle recently?",
+"Would you ever change the colour of your hair?",
+"Do you enjoy going to the hairdresser/barber?"
 ]
 }
 ]
@@ -2340,6 +2438,25 @@
 }
 },
 {
+"id": "CS22101",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 21 Test 1",
+"source": "Describe a time when you used information for tourists, for example from a guidebook or online.",
+"p2": {
+"card": [
+"Describe a time when you used information for tourists, for example from a guidebook or online.",
+"You should say:",
+"– where you got this information",
+"– what place this information was about",
+"– what information you got",
+"and explain whether this information was very helpful for you."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -2657,6 +2774,22 @@
 "Why do many people equate youth with beauty?",
 "Do you think that being beautiful could affect a person's success in life?",
 "Why might society's ideas about beauty change over time?"
+]
+},
+{
+"id": "CS32101",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Different types of holidays, Tourist attractions",
+"source": "Cam 21 · Test 1",
+"p3": [
+"What are the most popular kinds of holidays for people from your country to go on?",
+"Do you think most people prefer to have a holiday abroad rather than in their own country?",
+"Why do some people want to do absolutely nothing when they go away on holiday?",
+"What are the kinds of tourist attraction that visitors to your country like to see?",
+"Do you think tourist attractions such as museums should be free for local people to visit?",
+"What can make a tourist attraction disappointing for visitors?"
 ]
 }
 ]

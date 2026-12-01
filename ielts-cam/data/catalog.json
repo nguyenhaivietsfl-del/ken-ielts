@@ -438,5 +438,27 @@
 "duration": 0,
 "count": 40,
 "set": "Cambridge IELTS 19"
+},
+{
+"id": "L2101",
+"type": "Listening",
+"title": "Cambridge IELTS 21 – Test 1 – Listening",
+"source": "Cam 21 · Test 1",
+"minutes": 0,
+"audio": "audio/L2101.mp3",
+"duration": 1847,
+"count": 40,
+"set": "Cambridge IELTS 21"
+},
+{
+"id": "R2101",
+"type": "Reading",
+"title": "Cambridge IELTS 21 – Test 1 – Reading",
+"source": "Cam 21 · Test 1",
+"minutes": 60,
+"audio": "",
+"duration": 0,
+"count": 40,
+"set": "Cambridge IELTS 21"
 }
 ]

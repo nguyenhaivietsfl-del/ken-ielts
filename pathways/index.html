@@ -579,7 +579,7 @@ window.KEN_SYNC = { app: 'path',
   function push() {
     if (!URL || busy || !student || !S || student.sid === '__teacher__') return;
     var a = getq(), n = Math.min(a.length, 80); busy = true;
-    var body = JSON.stringify({ action: 'track', app: C.app, student: { name: student.name, sid: student.sid, cls: student.cls, school: student.school || '', teacher: student.teacher || '' }, snap: snap(), events: a.slice(0, n) });
+    var body = JSON.stringify({ action: 'track', app: C.app, student: { name: student.name, sid: student.sid, cls: student.cls, school: student.school || '', teacher: student.teacher || '', stt: student.stt || '', email: student.email || '' }, snap: snap(), events: a.slice(0, n) });
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: body.length < 60000 })
       .then(function (r) { return r.json(); })
       .then(function (j) { busy = false; if (j && j.ok) { setq(getq().slice(n)); if (getq().length) KT.sync(500); } })
@@ -644,5 +644,7 @@ function confetti() { var c = ['#f472b6', '#a78bfa', '#60a5fa', '#34d399', '#fbb
 </script>
 <script src="../shared/teacher-preview.js"></script>
 <footer class="ken-credit" style="text-align:center;font-size:12.5px;line-height:1.5;color:#7a7396;padding:18px 12px 22px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
+<script>window.KEN_ACCT={app:'path',student:'kp_student',keys:['kp_'],skip:[]};</script>
+<script src="../shared/ken-account.js"></script>
 </body>
 </html>

@@ -75,6 +75,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);
 .tag.Listening{background:#fdf0dc;color:#8a5a00}
 .badge{font-size:12.5px;background:var(--okbg);color:var(--ok);padding:3px 10px;border-radius:999px;font-weight:600;align-self:flex-start}
 .tcard .btn{margin-top:auto}
+.prow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}.prow>span{font-size:12.5px;color:#64748b;width:100%}.prow button{flex:1 1 0;min-width:62px;border:1px solid var(--line);background:#f8fafc;border-radius:10px;padding:7px 6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.2}.prow button:hover{background:#eef2ff;border-color:#a5b4fc}.prow button small{display:block;font-weight:500;font-size:11px;color:#64748b}.prow button.done{background:#ecfdf5;border-color:#86efac}.prow button.prog{background:#fff7ed;border-color:#fdba74}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 .loading{text-align:center;color:var(--muted);padding:50px 0}
 .loading::before{content:"";display:block;width:32px;height:32px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin 1s linear infinite}
@@ -512,8 +513,11 @@ function renderInfo() {
   });
 }
 
-var catalog = null, wsItems = null, settings = {}, allTests = [], filt = { type: 'all', q: '', vol: '' };
+var catalog = null, wsItems = null, settings = {}, allTests = [], filt = { type: 'all', q: '', vol: '', part: 'Reading|0', order: 'seq' };
+var LPARTS = null, PARTS = null;
 function loadCatalog() {
+  if (!PARTS) getJSON('data/parts.json').then(function (x) { PARTS = x || []; if (document.getElementById('tests') && filt.type === 'parts') drawTests(); }).catch(function () { PARTS = []; });
+  if (!LPARTS) getJSON('data/lparts.json').then(function (x) { LPARTS = x || {}; if (document.getElementById('tests')) drawTests(); }).catch(function () { LPARTS = {}; });
   return Promise.all([catalog ? Promise.resolve(catalog) : getJSON('data/catalog.json'), api('list'), wsItems ? Promise.resolve(wsItems) : getJSON('data/ws.json').catch(function () { return []; })]).then(function (r) {
     catalog = r[0]; settings = r[1].settings || {}; wsItems = r[2] || [];
     var on = function (id) { var s = settings[id]; return !s || s.active !== false; };
@@ -523,10 +527,12 @@ function loadCatalog() {
 function renderList() {
   setTesting(false); updateWho();
   app.innerHTML = '<div class="list-head"><div><span class="eyebrow">Xin chào, ' + esc(student.name.split(' ').pop()) + '</span><h2 style="margin-top:10px">Chọn đề để luyện</h2></div>' +
-    '<div class="seg" id="seg"><button data-f="all">Tất cả</button><button data-f="Reading">📖 Reading</button><button data-f="Listening">🎧 Listening</button><button data-f="Writing">✍️ Writing</button><button data-f="Speaking">🎤 Speaking</button></div></div>' +
+    '<div class="seg" id="seg"><button data-f="all">Tất cả</button><button data-f="Reading">📖 Reading</button><button data-f="Listening">🎧 Listening</button><button data-f="Writing">✍️ Writing</button><button data-f="Speaking">🎤 Speaking</button><button data-f="parts">🎯 Luyện theo Part / Passage</button></div></div>' +
+    '<div class="seg psub" id="psub" style="margin-top:10px"></div>' +
     '<div class="toolbar"><input id="q" placeholder="🔍 Tìm đề (VD: Test 12, VOL 8…)" value="' + esc(filt.q) + '"><select id="vol"><option value="">Tất cả bộ đề</option></select></div>' +
     '<div id="tests"><div class="loading">Đang tải đề…</div></div>';
   document.getElementById('seg').onclick = function (e) { var b = e.target.closest('button'); if (b) { filt.type = b.getAttribute('data-f'); drawTests(); } };
+  document.getElementById('psub').onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) { filt.part = b.getAttribute('data-p'); drawTests(); } var o = e.target.closest('[data-o]'); if (o) { filt.order = o.getAttribute('data-o'); drawTests(); } };
   document.getElementById('q').oninput = function () { filt.q = this.value; drawTests(); };
   document.getElementById('vol').onchange = function () { filt.vol = this.value; drawTests(); };
   loadCatalog().then(function () {
@@ -538,6 +544,8 @@ function renderList() {
 function volOf(t) { if (t.set) return t.set; var m = String(t.source || '').match(/VOL \d+/); return m ? m[0] : (t.source || 'Khác'); }
 function drawTests() {
   [].forEach.call(document.querySelectorAll('#seg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-f') === filt.type); });
+  var ps = document.getElementById('psub'); if (ps) ps.style.display = filt.type === 'parts' ? '' : 'none';
+  if (filt.type === 'parts') return drawParts();
   var hist = LS.get('ken_hist', {}), q = filt.q.trim().toLowerCase();
   var list = allTests.filter(function (t) {
     return (filt.type === 'all' || t.type === filt.type) && (!filt.vol || volOf(t) === filt.vol) && (!q || (t.title + ' ' + t.source).toLowerCase().indexOf(q) > -1);
@@ -558,7 +566,84 @@ function drawTests() {
         '<button class="btn ' + (inProg ? 'accent' : 'primary') + '" data-start="' + esc(t.id) + '">' + (inProg ? 'Làm tiếp ▶' : (h ? 'Làm lại' : 'Bắt đầu làm bài')) + '</button></div>';
     }).join('') + '</div>' + (ws ? '</details>' : '');
   }).join('');
-  box.onclick = function (e) { var b = e.target.closest('[data-start]'); if (b) startTest(b.getAttribute('data-start')); };
+  box.onclick = function (e) { var pb = e.target.closest('[data-part]'); if (pb) { var a = pb.getAttribute('data-part').split('|'); return startPart(a[0], +a[1]); } var b = e.target.closest('[data-start]'); if (b) startTest(b.getAttribute('data-start')); };
+}
+
+/* ===== LUYỆN THEO PHẦN: Listening Part 1–4 · Reading Passage 1–3 ===== */
+var PART_NUMS = { Reading: [[1, 13], [14, 26], [27, 40]], Listening: [[1, 10], [11, 20], [21, 30], [31, 40]] };
+function hashStr(x) { var h = 2166136261; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function drawParts() {
+  var ps = document.getElementById('psub'), box = document.getElementById('tests');
+  var opts = [['Reading|0', '📖 Passage 1'], ['Reading|1', '📖 Passage 2'], ['Reading|2', '📖 Passage 3'], ['Listening|0', '🎧 Part 1'], ['Listening|1', '🎧 Part 2'], ['Listening|2', '🎧 Part 3'], ['Listening|3', '🎧 Part 4']];
+  ps.innerHTML = opts.map(function (o) { return '<button data-p="' + o[0] + '" class="' + (filt.part === o[0] ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') +
+    '<button data-o="' + (filt.order === 'seq' ? 'mix' : 'seq') + '" title="Đổi thứ tự">' + (filt.order === 'seq' ? '🔢 Theo thứ tự' : '🔀 Trộn ngẫu nhiên') + '</button>';
+  if (!PARTS || !LPARTS) { box.innerHTML = '<div class="loading">Đang tải…</div>'; return; }
+  var a = filt.part.split('|'), type = a[0], k = +a[1], isR = type === 'Reading', hist = LS.get('ken_hist', {}), q = filt.q.trim().toLowerCase();
+  var ids = {}; allTests.forEach(function (t) { ids[t.id] = t; });
+  var list = PARTS.filter(function (x) { return x.type === type && x.k === k && ids[x.id] && (isR || (LPARTS[x.id] && LPARTS[x.id].length === 5)) && (!filt.vol || volOf(ids[x.id]) === filt.vol); });
+  list.forEach(function (x, i) { x.no = i + 1; });
+  if (q) list = list.filter(function (x) { return (x.topic + ' ' + x.src + ' bài ' + x.no).toLowerCase().indexOf(q) > -1; });
+  if (filt.order === 'mix') { var seed = (student && student.sid) || ''; list = list.slice().sort(function (x, y) { return hashStr(seed + x.id) - hashStr(seed + y.id); }); }
+  var label = (isR ? 'Passage ' : 'Part ') + (k + 1);
+  if (!list.length) { box.innerHTML = '<div class="empty">Chưa có bài phù hợp.</div>'; return; }
+  box.innerHTML = '<h3 class="vol-h">' + (isR ? '📖 ' : '🎧 ') + label + ' <small>(' + list.length + ' bài)</small></h3><div class="tests">' + list.map(function (x) {
+    var pid = x.id + '-P' + (k + 1), h = hist[pid], ip = LS.get('ken_sess_' + pid, null), lp = LPARTS[x.id];
+    var time = isR ? '20 phút' : fmtTime(lp[k + 1] - lp[k]) + ' nghe';
+    return '<div class="tcard ' + type + '"><span class="tag ' + type + '">' + (isR ? '📖 ' : '🎧 ') + label + ' · Bài ' + (x.no < 10 ? '0' : '') + x.no + '</span>' +
+      '<h3>' + esc(x.topic || (label + ' – bài ' + x.no)) + '</h3><div class="meta"><span>' + esc(x.src) + '</span><span>📝 ' + x.n + ' câu</span><span>⏱ ' + time + '</span></div>' +
+      (h ? '<span class="badge">Lần gần nhất: ' + h.score + '/' + h.total + ' · Band ' + bandText(h.band) + '</span>' : '') +
+      '<button class="btn ' + (ip ? 'accent' : 'primary') + '" data-part="' + esc(x.id) + '|' + k + '">' + (ip ? 'Làm tiếp ▶' : h ? 'Làm lại' : 'Bắt đầu') + '</button></div>';
+  }).join('') + '</div>';
+  box.onclick = function (e) { var pb = e.target.closest('[data-part]'); if (pb) { var a2 = pb.getAttribute('data-part').split('|'); startPart(a2[0], +a2[1]); } };
+}
+function partRow(t, hist) {
+  if (t.custom || !/^[LR]\d+$/.test(t.id) || IS_PROD(t)) return '';
+  var isR = t.type === 'Reading', n = isR ? 3 : 4, lp = (LPARTS || {})[t.id];
+  if (!isR && !(lp && lp.length === 5 && lp.every(function (x) { return x != null; }))) return '';
+  var b = '';
+  for (var k = 0; k < n; k++) {
+    var pid = t.id + '-P' + (k + 1), h = hist[pid], ip = LS.get('ken_sess_' + pid, null), r = PART_NUMS[t.type][k];
+    var sub = h ? h.score + '/' + h.total : ip ? 'làm tiếp' : isR ? '20 phút' : fmtTime(lp[k + 1] - lp[k]);
+    b += '<button class="' + (h ? 'done' : ip ? 'prog' : '') + '" data-part="' + esc(t.id) + '|' + k + '" title="Câu ' + r[0] + '–' + r[1] + '">' + (isR ? 'Passage ' : 'Part ') + (k + 1) + '<small>' + sub + '</small></button>';
+  }
+  return '<div class="prow"><span>🎯 Luyện từng phần:</span>' + b + '</div>';
+}
+function partOf(t, k) {
+  var p = t.parts[k], c = {}; for (var x in t) c[x] = t[x];
+  var isR = t.type === 'Reading';
+  c.baseId = t.id; c.id = t.id + '-P' + (k + 1); c.parts = [p]; c.partNo = k;
+  c.partTitle = (isR ? 'Passage ' : 'Part ') + (k + 1);
+  var px = (PARTS || []).filter(function (x) { return x.id === t.id && x.k === k; })[0];
+  c.title = c.partTitle + (px && px.topic ? ': ' + px.topic : ' · ' + t.title); c.range = [p.nums[0], p.nums[p.nums.length - 1]]; c.count = p.nums.length;
+  if (isR) c.minutes = 20; else { var b = LPARTS[t.id]; c.seg = [b[k], b[k + 1]]; c.duration = Math.round(c.seg[1] - c.seg[0]); }
+  return c;
+}
+function startPart(id, k) {
+  var card = allTests.filter(function (x) { return x.id === id; })[0] || { id: id, type: id.charAt(0) === 'L' ? 'Listening' : 'Reading' };
+  var pid = id + '-P' + (k + 1), key = 'ken_sess_' + pid, old = LS.get(key, null), isR = card.type === 'Reading';
+  var go = function () {
+    overlay(true, 'Đang mở đề…');
+    getJSON('data/tests/' + id + '.json').then(function (t) {
+      overlay(false);
+      if (!t.parts[k]) throw new Error('Đề này không có phần ' + (k + 1));
+      current = partOf(t, k);
+      sess = LS.get(key, null);
+      var limit = isR ? 20 * 60 : 0;
+      if (sess && sess.end && sess.end < Date.now()) { LS.del(key); sess = null; }
+      if (!sess) sess = { answers: {}, viol: [], start: isR ? Date.now() : 0, end: limit ? Date.now() + limit * 1000 : 0, audioDone: false };
+      LS.set(key, sess);
+      curPart = 0;
+      renderTest();
+      if (isR) goFull();
+    }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
+  };
+  if (old) return go();
+  var r = PART_NUMS[card.type][k], lp = (LPARTS || {})[id];
+  modal('Luyện theo phần', '<b>' + esc(card.title || '') + ' · ' + (isR ? 'Passage ' : 'Part ') + (k + 1) + '</b> (câu ' + r[0] + '–' + r[1] + ')<br>' +
+    (isR ? '⏱ Thời gian <b>20 phút</b>, nộp bài lúc nào cũng được. Hết giờ bài tự nộp.<br>✍️ Điền đáp án bằng <b>chữ thường</b>.'
+      : '🎧 Chỉ phát đoạn nghe của <b>Part ' + (k + 1) + '</b>' + (lp ? ' (khoảng ' + fmtTime(lp[k + 1] - lp[k]) + ')' : '') + ', <b>một lần</b>, không tua, không dừng. Đeo tai nghe trước khi bắt đầu.<br>✍️ Điền đáp án bằng <b>CHỮ IN HOA</b>.') +
+    '<br>🚫 Không chuyển tab, mở ứng dụng khác hay chia đôi màn hình. Mọi lần vi phạm đều được ghi lại.<br>📊 Chấm điểm phần này và quy đổi band ước tính.',
+    'Bắt đầu', 'Để sau').then(function (ok) { if (ok) go(); });
 }
 
 function startTest(id) {
@@ -817,7 +902,7 @@ function audioPanel() {
     '<label class="vol">🔊<input type="range" id="aVol" min="0" max="1" step="0.05" value="1"></label>' +
     '<div class="a-bar"><i id="aBar"></i></div></div></div>';
 }
-function audioDur() { return (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (current.duration || 0); }
+function audioDur() { if (current && current.seg) return current.seg[1] - current.seg[0]; return (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (current.duration || 0); }
 function setupAudio() {
   if (audioEl) { audioEl.pause(); audioEl.src = ''; }
   var url = current.audio || '';
@@ -832,6 +917,7 @@ function setupAudio() {
   var ci = 0, probing = cands.length > 1;
   audioEl = new Audio(); audioEl.preload = 'auto';
   audioEl.addEventListener('error', function (e) {
+    if (!audioEl) { e.stopImmediatePropagation(); return; }
     if (probing) { e.stopImmediatePropagation(); return; }
     if (ci < cands.length - 1) { ci++; audioEl.src = cands[ci]; audioEl.load(); e.stopImmediatePropagation(); }
   });
@@ -848,7 +934,7 @@ function setupAudio() {
     else if (!sess.audioDone) { btn.disabled = false; btn.textContent = '▶ Tiếp tục nghe'; st.innerHTML = 'Đã tạm ngắt<small>Bấm để nghe tiếp từ đúng thời điểm hiện tại</small>'; }
   };
   audioEl.addEventListener('loadedmetadata', ready);
-  audioEl.addEventListener('error', function () { failMsg(); btn.disabled = false; btn.textContent = '↻ Thử tải lại'; });
+  audioEl.addEventListener('error', function () { if (!audioEl) return; failMsg(); btn.disabled = false; btn.textContent = '↻ Thử tải lại'; });
   setTimeout(function () { if (btn.disabled && !sess.start && current.duration && !audioEl.error) ready(); }, 4000);
   if (sess.audioDone) { btn.classList.add('hidden'); st.innerHTML = '✅ Audio đã phát xong<small>Hãy kiểm tra lại đáp án</small>'; document.getElementById('aBar').style.width = '100%'; }
   var failMsg = function () {
@@ -860,7 +946,8 @@ function setupAudio() {
     var first = !sess.start;
     var off = first ? 0 : (Date.now() - sess.start) / 1000;
     if (!first && off >= audioDur()) { audioEnded(); return; }
-    try { if (off > 0) audioEl.currentTime = off; } catch (e) {}
+    var base = current.seg ? current.seg[0] : 0;
+    try { if (off + base > 0) audioEl.currentTime = base + off; } catch (e) {}
     btn.disabled = true; st.innerHTML = 'Đang mở audio…<small>Vui lòng chờ</small>';
     audioEl.play().then(function () {
       btn.classList.add('hidden'); btn.disabled = false;
@@ -883,7 +970,7 @@ function setupAudio() {
   });
   audioEl.addEventListener('seeking', function () {
     if (!sess.start || sess.audioDone) return;
-    var should = (Date.now() - sess.start) / 1000;
+    var should = (Date.now() - sess.start) / 1000 + (current.seg ? current.seg[0] : 0);
     if (Math.abs(audioEl.currentTime - should) > 3) audioEl.currentTime = should;
   });
   audioEl.addEventListener('ended', audioEnded);
@@ -902,7 +989,7 @@ function audioEnded() {
 function lockLeft() {
   if (!sess.start) return Infinity;
   var el = (Date.now() - sess.start) / 1000;
-  if (current.type === 'Reading') return (current.minutes || 60) * 60 * CONFIG.READING_LOCK_RATIO - el;
+  if (current.type === 'Reading') return current.baseId ? 0 : (current.minutes || 60) * 60 * CONFIG.READING_LOCK_RATIO - el;
   return sess.audioDone ? 0 : (sess.dur || audioDur()) - el;
 }
 function tick() {
@@ -986,7 +1073,10 @@ function doSubmit(auto, reason) {
     if (audioEl) { audioEl.pause(); }
     overlay(true, reason ? reason + ' Đang nộp bài…' : 'Đang nộp bài…');
     var dur = Math.round((Math.min(Date.now(), sess.end || Date.now()) - (sess.start || Date.now())) / 1000);
-    api('submit', { id: current.id, title: current.title, student: student, answers: sess.answers, duration: dur, viol: sess.viol || [] }).then(function (r) {
+    var pay = { id: current.baseId || current.id, title: current.title, student: student, answers: sess.answers, duration: dur, viol: sess.viol || [] };
+    if (current.baseId) { pay.from = current.range[0]; pay.to = current.range[1]; pay.partTitle = current.partTitle; pay.answers = {}; current.parts[0].nums.forEach(function (n) { if (sess.answers[n] != null) pay.answers[n] = sess.answers[n]; }); }
+    api('submit', pay).then(function (r) {
+      if (current.baseId) { if (r.review) r.review = r.review.filter(function (x) { return x.n >= current.range[0] && x.n <= current.range[1]; }); if (r.total !== current.count) { r.total = current.count; r.band = bandScore(current.type, r.score, r.total); } }
       submitting = false; overlay(false); monitor(false);
       if (audioEl) { audioEl.src = ''; audioEl = null; }
       LS.del('ken_sess_' + current.id);

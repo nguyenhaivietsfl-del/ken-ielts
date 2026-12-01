@@ -1,0 +1,135 @@
+[
+{
+"id": "CW1501",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 15 Test 1",
+"source": "Cam 15 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T1_T1.png"
+},
+"t2": {
+"p": "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?"
+}
+},
+{
+"id": "CW11501",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 15 Test 1",
+"source": "The chart below shows the results of a survey about people's coffee an…",
+"minutes": 20,
+"t1": {
+"p": "The chart below shows the results of a survey about people's coffee and tea buying and drinking habits in five Australian cities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C15T1_T1.png"
+}
+},
+{
+"id": "CW21501",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 15 Test 1",
+"source": "In some countries, owning a home rather than renting one is very impor…",
+"minutes": 45,
+"t2": {
+"p": "In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?"
+}
+},
+{
+"id": "CS1501",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 15 Test 1",
+"source": "Part 2: Describe a hotel that you know",
+"p1": [
+{
+"topic": "Email",
+"qs": [
+"What kinds of emails do you receive about your work or studies?",
+"Do you prefer to email, phone or text your friends? [Why?]",
+"Do you reply to emails and messages as soon as you receive them? [Why/Why not?]",
+"Are you happy to receive emails that are advertising things? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a hotel that you know.",
+"You should say:",
+"– where this hotel is",
+"– what this hotel looks like",
+"– what facilities this hotel has",
+"and explain whether you think this is a nice hotel to stay in."
+],
+"round": []
+},
+"p3": [
+"What things are important when people are choosing a hotel?",
+"Why do some people not like staying in hotels?",
+"Do you think staying in a luxury hotel is a waste of money?",
+"Do you think hotel work is a good career for life?",
+"How does working in a big hotel compare with working in a small hotel?",
+"What skills are needed to be a successful hotel manager?"
+]
+},
+{
+"id": "CS11501",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Email",
+"source": "Cam 15 · Test 1",
+"p1": [
+{
+"topic": "Email",
+"qs": [
+"What kinds of emails do you receive about your work or studies?",
+"Do you prefer to email, phone or text your friends? [Why?]",
+"Do you reply to emails and messages as soon as you receive them? [Why/Why not?]",
+"Are you happy to receive emails that are advertising things? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS21501",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 15 Test 1",
+"source": "Describe a hotel that you know.",
+"p2": {
+"card": [
+"Describe a hotel that you know.",
+"You should say:",
+"– where this hotel is",
+"– what this hotel looks like",
+"– what facilities this hotel has",
+"and explain whether you think this is a nice hotel to stay in."
+],
+"round": []
+}
+},
+{
+"id": "CS31501",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Staying in hotels, Working in a hotel",
+"source": "Cam 15 · Test 1",
+"p3": [
+"What things are important when people are choosing a hotel?",
+"Why do some people not like staying in hotels?",
+"Do you think staying in a luxury hotel is a waste of money?",
+"Do you think hotel work is a good career for life?",
+"How does working in a big hotel compare with working in a small hotel?",
+"What skills are needed to be a successful hotel manager?"
+]
+}
+]

@@ -265,6 +265,7 @@ var CONFIG = {
   SCHOOLS: ['Ngoại Ngữ – ĐHTN', 'KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'Lớp luyện tập'],
   READING_LOCK_RATIO: 50 / 60, // Reading 60 phút: chỉ được nộp sớm sau 50 phút
   LISTEN_EXTRA_SEC: 120,       // Listening: thêm 2 phút kiểm tra sau khi audio kết thúc
+  PART_EXTRA_SEC: 150,         // Luyện từng Part nghe: thêm 2,5 phút sau khi audio kết thúc
   MAX_VIOLATIONS: 5,           // số lần thoát tab/chia màn hình thì tự nộp bài (0 = chỉ ghi nhận)
   DEMO_PASSWORD: 'ken2026'
 };
@@ -588,7 +589,7 @@ function drawParts() {
   if (!list.length) { box.innerHTML = '<div class="empty">Chưa có bài phù hợp.</div>'; return; }
   box.innerHTML = '<h3 class="vol-h">' + (isR ? '📖 ' : '🎧 ') + label + ' <small>(' + list.length + ' bài)</small></h3><div class="tests">' + list.map(function (x) {
     var pid = x.id + '-P' + (k + 1), h = hist[pid], ip = LS.get('ken_sess_' + pid, null), lp = LPARTS[x.id];
-    var time = isR ? '20 phút' : fmtTime(lp[k + 1] - lp[k]) + ' nghe';
+    var time = isR ? (k === 2 ? '30 phút' : '20 phút') : fmtTime(lp[k + 1] - lp[k]) + ' nghe';
     return '<div class="tcard ' + type + '"><span class="tag ' + type + '">' + (isR ? '📖 ' : '🎧 ') + label + ' · Bài ' + (x.no < 10 ? '0' : '') + x.no + '</span>' +
       '<h3>' + esc(x.topic || (label + ' – bài ' + x.no)) + '</h3><div class="meta"><span>' + esc(x.src) + '</span><span>📝 ' + x.n + ' câu</span><span>⏱ ' + time + '</span></div>' +
       (h ? '<span class="badge">Lần gần nhất: ' + h.score + '/' + h.total + ' · Band ' + bandText(h.band) + '</span>' : '') +
@@ -615,7 +616,7 @@ function partOf(t, k) {
   c.partTitle = (isR ? 'Passage ' : 'Part ') + (k + 1);
   var px = (PARTS || []).filter(function (x) { return x.id === t.id && x.k === k; })[0];
   c.title = c.partTitle + (px && px.topic ? ': ' + px.topic : ' · ' + t.title); c.range = [p.nums[0], p.nums[p.nums.length - 1]]; c.count = p.nums.length;
-  if (isR) c.minutes = 20; else { var b = LPARTS[t.id]; c.seg = [b[k], b[k + 1]]; c.duration = Math.round(c.seg[1] - c.seg[0]); }
+  if (isR) c.minutes = k === 2 ? 30 : 20; else { var b = LPARTS[t.id]; c.seg = [b[k], b[k + 1]]; c.duration = Math.round(c.seg[1] - c.seg[0]); }
   return c;
 }
 function startPart(id, k) {
@@ -628,7 +629,7 @@ function startPart(id, k) {
       if (!t.parts[k]) throw new Error('Đề này không có phần ' + (k + 1));
       current = partOf(t, k);
       sess = LS.get(key, null);
-      var limit = isR ? 20 * 60 : 0;
+      var limit = isR ? current.minutes * 60 : 0;
       if (sess && sess.end && sess.end < Date.now()) { LS.del(key); sess = null; }
       if (!sess) sess = { answers: {}, viol: [], start: isR ? Date.now() : 0, end: limit ? Date.now() + limit * 1000 : 0, audioDone: false };
       LS.set(key, sess);
@@ -638,9 +639,9 @@ function startPart(id, k) {
     }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
   };
   if (old) return go();
-  var r = PART_NUMS[card.type][k], lp = (LPARTS || {})[id];
+  var px0 = (PARTS || []).filter(function (x) { return x.id === id && x.k === k; })[0], r = (px0 && px0.range) || PART_NUMS[card.type][k], lp = (LPARTS || {})[id];
   modal('Luyện theo phần', '<b>' + esc(card.title || '') + ' · ' + (isR ? 'Passage ' : 'Part ') + (k + 1) + '</b> (câu ' + r[0] + '–' + r[1] + ')<br>' +
-    (isR ? '⏱ Thời gian <b>20 phút</b>, nộp bài lúc nào cũng được. Hết giờ bài tự nộp.<br>✍️ Điền đáp án bằng <b>chữ thường</b>.'
+    (isR ? '⏱ Thời gian <b>' + (k === 2 ? 30 : 20) + ' phút</b>, nộp bài lúc nào cũng được. Hết giờ bài tự nộp.<br>✍️ Điền đáp án bằng <b>chữ thường</b>.'
       : '🎧 Chỉ phát đoạn nghe của <b>Part ' + (k + 1) + '</b>' + (lp ? ' (khoảng ' + fmtTime(lp[k + 1] - lp[k]) + ')' : '') + ', <b>một lần</b>, không tua, không dừng. Đeo tai nghe trước khi bắt đầu.<br>✍️ Điền đáp án bằng <b>CHỮ IN HOA</b>.') +
     '<br>🚫 Không chuyển tab, mở ứng dụng khác hay chia đôi màn hình. Mọi lần vi phạm đều được ghi lại.<br>📊 Chấm điểm phần này và quy đổi band ước tính.',
     'Bắt đầu', 'Để sau').then(function (ok) { if (ok) go(); });
@@ -953,7 +954,7 @@ function setupAudio() {
       btn.classList.add('hidden'); btn.disabled = false;
       if (first) {
         var d = audioDur();
-        sess.start = Date.now(); sess.end = Date.now() + (d + CONFIG.LISTEN_EXTRA_SEC) * 1000; sess.dur = d;
+        sess.start = Date.now(); sess.end = Date.now() + (d + (current.baseId ? CONFIG.PART_EXTRA_SEC : CONFIG.LISTEN_EXTRA_SEC)) * 1000; sess.dur = d;
         LS.set('ken_sess_' + current.id, sess);
         goFull();
       }
@@ -979,7 +980,7 @@ function setupAudio() {
 function audioEnded() {
   if (sess.audioDone) return;
   sess.audioDone = true; LS.set('ken_sess_' + current.id, sess);
-  var st = document.getElementById('aState'); if (st) st.innerHTML = '✅ Audio đã kết thúc<small>Bạn có ' + Math.round(CONFIG.LISTEN_EXTRA_SEC / 60) + ' phút để kiểm tra và nộp bài</small>';
+  var st = document.getElementById('aState'); if (st) st.innerHTML = '✅ Audio đã kết thúc<small>Bạn có ' + String(Math.round((current.baseId ? CONFIG.PART_EXTRA_SEC : CONFIG.LISTEN_EXTRA_SEC) / 30) / 2).replace('.', ',') + ' phút để kiểm tra và nộp bài</small>';
   var b = document.getElementById('aPlay'); if (b) b.classList.add('hidden');
   var bar = document.getElementById('aBar'); if (bar) bar.style.width = '100%';
   if (audioEl) audioEl.pause();

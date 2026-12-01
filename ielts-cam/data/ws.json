@@ -288,6 +288,38 @@
 }
 },
 {
+"id": "CW1903",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 19 Test 3",
+"source": "Cam 19 · Test 3",
+"minutes": 60,
+"t1": {
+"p": "The diagram below shows how a biofuel called ethanol is produced. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T3_T1.png"
+},
+"t2": {
+"p": "It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree with this statement?"
+}
+},
+{
+"id": "CW1904",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 19 Test 4",
+"source": "Cam 19 · Test 4",
+"minutes": 60,
+"t1": {
+"p": "The charts below give information on the location and types of dance classes young people in a town in Australia are currently attending. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T4_T1.png"
+},
+"t2": {
+"p": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -522,6 +554,32 @@
 }
 },
 {
+"id": "CW11903",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 19 Test 3",
+"source": "The diagram below shows how a biofuel called ethanol is produced. Summ…",
+"minutes": 20,
+"t1": {
+"p": "The diagram below shows how a biofuel called ethanol is produced. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T3_T1.png"
+}
+},
+{
+"id": "CW11904",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 19 Test 4",
+"source": "The charts below give information on the location and types of dance c…",
+"minutes": 20,
+"t1": {
+"p": "The charts below give information on the location and types of dance classes young people in a town in Australia are currently attending. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C19T4_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -735,6 +793,30 @@
 "minutes": 45,
 "t2": {
 "p": "The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?"
+}
+},
+{
+"id": "CW21903",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 19 Test 3",
+"source": "It is important for everyone, including young people, to save money fo…",
+"minutes": 45,
+"t2": {
+"p": "It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree with this statement?"
+}
+},
+{
+"id": "CW21904",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 19 Test 4",
+"source": "In many countries nowadays, consumers can go to a supermarket and buy …",
+"minutes": 45,
+"t2": {
+"p": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?"
 }
 },
 {
@@ -1422,6 +1504,82 @@
 ]
 },
 {
+"id": "CS1903",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 19 Test 3",
+"source": "Part 2: Describe a car journey you made that took longer than expected",
+"p1": [
+{
+"topic": "Holidays",
+"qs": [
+"Do you prefer spending holidays with friends or with family? [Why?]",
+"What kind of holiday accommodation do you like to stay in? [Why?]",
+"What plans do you have for your next holiday?",
+"Is your city or region a good place for other people to visit on holiday? [Why/Why not?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a car journey you made that took longer than expected.",
+"You should say:",
+"– where you were going",
+"– who you were with",
+"– how you felt during the journey",
+"and explain why this car journey took longer than expected."
+],
+"round": []
+},
+"p3": [
+"How interested are young people in your country in learning to drive?",
+"What are the differences between driving in the countryside and driving in the city?",
+"Do you consider most drivers where you live to be good drivers?",
+"How popular are electric cars in your country?",
+"In what ways could more people be persuaded to buy electric cars?",
+"Do you think all cars will be electric one day?"
+]
+},
+{
+"id": "CS1904",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 19 Test 4",
+"source": "Part 2: Describe a place you visited that has beautiful views",
+"p1": [
+{
+"topic": "Cafés",
+"qs": [
+"Do you have a favourite café? [Why/Why not?]",
+"Do you often go to cafés by yourself? [Why/Why not?]",
+"What do you think helps to make a café very popular? [Why?]",
+"Why do some people prefer cafés that are part of large chains, rather than small, local cafés?"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a place you visited that has beautiful views.",
+"You should say:",
+"– where this place is",
+"– when and why you visited it",
+"– what views you can see from this place",
+"and explain why you think these views are so beautiful."
+],
+"round": []
+},
+"p3": [
+"Do you agree that most beauty products are a waste of money?",
+"How does the beauty industry advertise its products so successfully?",
+"What do you think of the view that beauty products should not be advertised to children?",
+"Why do many people equate youth with beauty?",
+"Do you think that being beautiful could affect a person's success in life?",
+"Why might society's ideas about beauty change over time?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -1759,6 +1917,44 @@
 "Why do you think some people enjoy travelling by plane?",
 "Would you like to live near an airport? [Why/Why not?]",
 "In the future, do you think that you will travel by plane more often? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11903",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Holidays",
+"source": "Cam 19 · Test 3",
+"p1": [
+{
+"topic": "Holidays",
+"qs": [
+"Do you prefer spending holidays with friends or with family? [Why?]",
+"What kind of holiday accommodation do you like to stay in? [Why?]",
+"What plans do you have for your next holiday?",
+"Is your city or region a good place for other people to visit on holiday? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11904",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Cafés",
+"source": "Cam 19 · Test 4",
+"p1": [
+{
+"topic": "Cafés",
+"qs": [
+"Do you have a favourite café? [Why/Why not?]",
+"Do you often go to cafés by yourself? [Why/Why not?]",
+"What do you think helps to make a café very popular? [Why?]",
+"Why do some people prefer cafés that are part of large chains, rather than small, local cafés?"
 ]
 }
 ]
@@ -2106,6 +2302,44 @@
 }
 },
 {
+"id": "CS21903",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 19 Test 3",
+"source": "Describe a car journey you made that took longer than expected.",
+"p2": {
+"card": [
+"Describe a car journey you made that took longer than expected.",
+"You should say:",
+"– where you were going",
+"– who you were with",
+"– how you felt during the journey",
+"and explain why this car journey took longer than expected."
+],
+"round": []
+}
+},
+{
+"id": "CS21904",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 19 Test 4",
+"source": "Describe a place you visited that has beautiful views.",
+"p2": {
+"card": [
+"Describe a place you visited that has beautiful views.",
+"You should say:",
+"– where this place is",
+"– when and why you visited it",
+"– what views you can see from this place",
+"and explain why you think these views are so beautiful."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -2391,6 +2625,38 @@
 "Do you think that some sportspeople (e.g., top footballers) are paid too much money?",
 "Should everyone on a team get the same prize money when they win?",
 "Do you agree with the view that, in sport, taking part is more important than winning?"
+]
+},
+{
+"id": "CS31903",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Driving a car, Electric cars",
+"source": "Cam 19 · Test 3",
+"p3": [
+"How interested are young people in your country in learning to drive?",
+"What are the differences between driving in the countryside and driving in the city?",
+"Do you consider most drivers where you live to be good drivers?",
+"How popular are electric cars in your country?",
+"In what ways could more people be persuaded to buy electric cars?",
+"Do you think all cars will be electric one day?"
+]
+},
+{
+"id": "CS31904",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – The beauty industry, Beauty and culture",
+"source": "Cam 19 · Test 4",
+"p3": [
+"Do you agree that most beauty products are a waste of money?",
+"How does the beauty industry advertise its products so successfully?",
+"What do you think of the view that beauty products should not be advertised to children?",
+"Why do many people equate youth with beauty?",
+"Do you think that being beautiful could affect a person's success in life?",
+"Why might society's ideas about beauty change over time?"
 ]
 }
 ]

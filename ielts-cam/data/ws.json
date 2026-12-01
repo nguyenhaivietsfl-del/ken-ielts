@@ -128,6 +128,38 @@
 }
 },
 {
+"id": "CW1701",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 17 Test 1",
+"source": "Cam 17 · Test 1",
+"minutes": 60,
+"t1": {
+"p": "The maps below show an industrial area in the town of Norbiton, and planned future development of the site. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T1_T1.png"
+},
+"t2": {
+"p": "It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?"
+}
+},
+{
+"id": "CW1702",
+"type": "Writing",
+"mode": "full",
+"set": "Writing – Đề đầy đủ (Task 1 + Task 2)",
+"title": "Writing – Cam 17 Test 2",
+"source": "Cam 17 · Test 2",
+"minutes": 60,
+"t1": {
+"p": "The table and charts below give information on the police budget for 2017 and 2018 in one area of Britain. The table shows where the money came from and the charts show how it was distributed. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T2_T1.png"
+},
+"t2": {
+"p": "Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?"
+}
+},
+{
 "id": "CW11501",
 "type": "Writing",
 "mode": "task1",
@@ -232,6 +264,32 @@
 }
 },
 {
+"id": "CW11701",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 17 Test 1",
+"source": "The maps below show an industrial area in the town of Norbiton, and pl…",
+"minutes": 20,
+"t1": {
+"p": "The maps below show an industrial area in the town of Norbiton, and planned future development of the site. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T1_T1.png"
+}
+},
+{
+"id": "CW11702",
+"type": "Writing",
+"mode": "task1",
+"set": "Writing Task 1",
+"title": "Task 1 – Cam 17 Test 2",
+"source": "The table and charts below give information on the police budget for 2…",
+"minutes": 20,
+"t1": {
+"p": "The table and charts below give information on the police budget for 2017 and 2018 in one area of Britain. The table shows where the money came from and the charts show how it was distributed. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+"img": "img/w/C17T2_T1.png"
+}
+},
+{
 "id": "CW21501",
 "type": "Writing",
 "mode": "task2",
@@ -325,6 +383,30 @@
 "minutes": 45,
 "t2": {
 "p": "In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?"
+}
+},
+{
+"id": "CW21701",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 17 Test 1",
+"source": "It is important for people to take risks, both in their professional l…",
+"minutes": 45,
+"t2": {
+"p": "It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?"
+}
+},
+{
+"id": "CW21702",
+"type": "Writing",
+"mode": "task2",
+"set": "Writing Task 2",
+"title": "Task 2 – Cam 17 Test 2",
+"source": "Some children spend hours every day on their smartphones. Why is this …",
+"minutes": 45,
+"t2": {
+"p": "Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?"
 }
 },
 {
@@ -632,6 +714,82 @@
 ]
 },
 {
+"id": "CS1701",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 17 Test 1",
+"source": "Part 2: Describe the neighbourhood you lived in when you were a child",
+"p1": [
+{
+"topic": "History",
+"qs": [
+"What did you study in history lessons when you were at school?",
+"Did you enjoy studying history at school? [Why/Why not?]",
+"How often do you watch TV programmes about history now? [Why/Why not?]",
+"What period in history would you like to learn more about? [Why?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe the neighbourhood you lived in when you were a child.",
+"You should say:",
+"– where in your town/city the neighbourhood was",
+"– what kind of people lived there",
+"– what it was like to live in this neighbourhood",
+"and explain whether you would like to live in this neighbourhood in the future."
+],
+"round": []
+},
+"p3": [
+"What sort of things can neighbours do to help each other?",
+"How well do people generally know their neighbours in your country?",
+"How important do you think it is to have good neighbours?",
+"Which facilities are most important to people living in cities?",
+"How does shopping in small local shops differ from shopping in large city centre shops?",
+"Do you think that children should always go to the school nearest to where they live?"
+]
+},
+{
+"id": "CS1702",
+"type": "Speaking",
+"mode": "full",
+"set": "Speaking – Đề đầy đủ",
+"title": "Speaking – Cam 17 Test 2",
+"source": "Part 2: Describe a big city you would like to visit",
+"p1": [
+{
+"topic": "Reading",
+"qs": [
+"Did you have a favourite book when you were a child? [Why/Why not?]",
+"How much reading do you do for your work/studies? [Why/Why not?]",
+"What kinds of books do you read for pleasure? [Why/Why not?]",
+"Do you prefer to read a newspaper or a magazine online, or to buy a copy? [Why?]"
+]
+}
+],
+"p2": {
+"card": [
+"Describe a big city you would like to visit.",
+"You should say:",
+"– which big city you would like to visit",
+"– how you would travel there",
+"– what you would do there",
+"and explain why you would like to visit this big city."
+],
+"round": []
+},
+"p3": [
+"What are the most interesting things to do while visiting cities on holiday?",
+"Why can it be expensive to visit cities on holiday?",
+"Do you think it is better to visit cities alone or in a group with friends?",
+"Why have cities increased in size in recent years?",
+"What are the challenges created by ever-growing cities?",
+"In what ways do you think cities of the future will be different to cities today?"
+]
+},
+{
 "id": "CS11501",
 "type": "Speaking",
 "mode": "p1",
@@ -779,6 +937,44 @@
 "Do you ever use a microwave to cook food quickly? [Why/Why not?]",
 "How popular are fast food restaurants where you live? [Why/Why not?]",
 "When would you go to a fast-food restaurant? [Why/Why not?]"
+]
+}
+]
+},
+{
+"id": "CS11701",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – History",
+"source": "Cam 17 · Test 1",
+"p1": [
+{
+"topic": "History",
+"qs": [
+"What did you study in history lessons when you were at school?",
+"Did you enjoy studying history at school? [Why/Why not?]",
+"How often do you watch TV programmes about history now? [Why/Why not?]",
+"What period in history would you like to learn more about? [Why?]"
+]
+}
+]
+},
+{
+"id": "CS11702",
+"type": "Speaking",
+"mode": "p1",
+"set": "Speaking Part 1",
+"title": "Part 1 – Reading",
+"source": "Cam 17 · Test 2",
+"p1": [
+{
+"topic": "Reading",
+"qs": [
+"Did you have a favourite book when you were a child? [Why/Why not?]",
+"How much reading do you do for your work/studies? [Why/Why not?]",
+"What kinds of books do you read for pleasure? [Why/Why not?]",
+"Do you prefer to read a newspaper or a magazine online, or to buy a copy? [Why?]"
 ]
 }
 ]
@@ -936,6 +1132,44 @@
 }
 },
 {
+"id": "CS21701",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 17 Test 1",
+"source": "Describe the neighbourhood you lived in when you were a child.",
+"p2": {
+"card": [
+"Describe the neighbourhood you lived in when you were a child.",
+"You should say:",
+"– where in your town/city the neighbourhood was",
+"– what kind of people lived there",
+"– what it was like to live in this neighbourhood",
+"and explain whether you would like to live in this neighbourhood in the future."
+],
+"round": []
+}
+},
+{
+"id": "CS21702",
+"type": "Speaking",
+"mode": "p2",
+"set": "Speaking Part 2 – Cue cards",
+"title": "Part 2 – Cam 17 Test 2",
+"source": "Describe a big city you would like to visit.",
+"p2": {
+"card": [
+"Describe a big city you would like to visit.",
+"You should say:",
+"– which big city you would like to visit",
+"– how you would travel there",
+"– what you would do there",
+"and explain why you would like to visit this big city."
+],
+"round": []
+}
+},
+{
 "id": "CS31501",
 "type": "Speaking",
 "mode": "p3",
@@ -1061,6 +1295,38 @@
 "In what ways can technology in the classroom be helpful?",
 "Do you agree that students are often better at using technology than their teachers?",
 "Do you believe that computers will ever replace human teachers?"
+]
+},
+{
+"id": "CS31701",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Neighbours, Facilities in cities",
+"source": "Cam 17 · Test 1",
+"p3": [
+"What sort of things can neighbours do to help each other?",
+"How well do people generally know their neighbours in your country?",
+"How important do you think it is to have good neighbours?",
+"Which facilities are most important to people living in cities?",
+"How does shopping in small local shops differ from shopping in large city centre shops?",
+"Do you think that children should always go to the school nearest to where they live?"
+]
+},
+{
+"id": "CS31702",
+"type": "Speaking",
+"mode": "p3",
+"set": "Speaking Part 3 – Thảo luận",
+"title": "Part 3 – Visiting cities on holiday, The growth of cities",
+"source": "Cam 17 · Test 2",
+"p3": [
+"What are the most interesting things to do while visiting cities on holiday?",
+"Why can it be expensive to visit cities on holiday?",
+"Do you think it is better to visit cities alone or in a group with friends?",
+"Why have cities increased in size in recent years?",
+"What are the challenges created by ever-growing cities?",
+"In what ways do you think cities of the future will be different to cities today?"
 ]
 }
 ]

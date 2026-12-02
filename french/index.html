@@ -95,8 +95,19 @@ var GNAME = { A1: 'A1 – Cơ bản', A2: 'A2 – Sơ cấp', B1: 'B1 – Trung 
 var SRS = [0, 1, 2, 4, 7, 15, 30, 60];
 
 /* ===== DỮ LIỆU ===== */
-var TOPICS = (window.FR && FR.topics) || [];
-var W = ((window.FR && FR.words) || []).map(function (r) { return { n: r[0], w: r[1], ipa: r[2], pos: r[3], vi: r[4], ex: r[5], exvi: r[6], form: r[7], t: r[8] }; });
+/* Mỗi chủ đề được chia thành các bài ~15 từ (chủ đề 30 từ = 2 bài = 2 ngày) */
+var TOPICS0 = (window.FR && FR.topics) || [], TOPICS = [], OLD2NEW = {}, WT = {};
+TOPICS0.forEach(function (t, oi) {
+  var n = t.words.length, k = n <= 20 ? 1 : Math.round(n / 15), sz = Math.ceil(n / k);
+  OLD2NEW[oi] = [];
+  for (var j = 0; j < k; j++) {
+    var nt = {}; for (var x in t) nt[x] = t[x];
+    nt.words = t.words.slice(j * sz, (j + 1) * sz); nt.part = k > 1 ? (j + 1) + '/' + k : ''; nt.oi = oi;
+    nt.words.forEach(function (w) { WT[w] = TOPICS.length; });
+    OLD2NEW[oi].push(TOPICS.length); TOPICS.push(nt);
+  }
+});
+var W = ((window.FR && FR.words) || []).map(function (r) { return { n: r[0], w: r[1], ipa: r[2], pos: r[3], vi: r[4], ex: r[5], exvi: r[6], form: r[7], t: WT[r[0]] != null ? WT[r[0]] : OLD2NEW[r[8]][0] }; });
 var BYN = {}; W.forEach(function (o) { BYN[o.n] = o; o.grp = TOPICS[o.t].grp; });
 
 /* ===== TIỆN ÍCH ===== */
@@ -148,8 +159,13 @@ function say(text, rate) {
 var student = LSget('kf_student', null), S = null;
 function loadState() {
   var key = 'kf_' + (student.sid || 'guest').toLowerCase();
-  var d = LSget(key, null) || { goal: 2, rate: 0.85, topics: {}, words: {}, days: {}, lesson: null, writings: [] };
+  var d = LSget(key, null) || { v2: 1, goal: 1, rate: 0.85, topics: {}, words: {}, days: {}, lesson: null, writings: [] }, mig = !d.v2;
+  if (mig) {   /* chuyển tiến độ cũ (1 chủ đề = 1 bài) sang cách chia mới (1 chủ đề = 2 bài) */
+    var nt = {}; for (var i in d.topics) (OLD2NEW[i] || []).forEach(function (j) { nt[j] = d.topics[i]; });
+    d.topics = nt; d.lesson = null; if (d.goal >= 2) d.goal = 1; d.v2 = 1;
+  }
   S = { key: key, data: d, save: function () { LSset(key, d); } };
+  if (mig) S.save();
 }
 function day(k) { k = k || today(); var d = S.data.days[k]; if (!d) d = S.data.days[k] = { tp: 0, learned: 0, q: 0, ok: 0, rev: 0 }; return d; }
 function learnedCount(g) { var c = 0; for (var k in S.data.words) if (!g || (BYN[k] && BYN[k].grp === g)) c++; return c; }
@@ -164,12 +180,12 @@ function recordAnswer(n, ok) { var d = day(); d.q++; if (ok) d.ok++; var w = S.d
 function updateWho() { $('#who').innerHTML = student ? esc(student.name) + '<br><span style="opacity:.85">' + esc(student.cls) + ' · 🔥 ' + streak() + ' ngày</span>' : ''; }
 function topicDone(i) { return (S.data.topics[i] || {}).passed; }
 function nextTopic(g) { for (var i = 0; i < TOPICS.length; i++) if ((!g || TOPICS[i].grp === g) && !topicDone(i)) return i; return -1; }
-function topicLabel(t) { return (t.num ? String(t.num).padStart(2, '0') + ' · ' : '') + t.name; }
+function topicLabel(t) { return (t.num ? String(t.num).padStart(2, '0') + ' · ' : '') + t.name + (t.part ? ' (bài ' + t.part + ')' : ''); }
 
 /* ===== ĐĂNG NHẬP ===== */
 function renderLogin() {
   var st = student || {};
-  app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto"><h1>Bonjour ! 👋</h1><p class="muted">Học <b>3333 từ vựng tiếng Pháp</b> theo <b>101 chủ đề</b> (A1 → B1) và các từ loại thông dụng. Mục tiêu mỗi ngày: <b>2 chủ đề</b>. Mỗi chủ đề có 6 bài tập, mỗi bài tập phải đạt từ <b>' + CONFIG.PASS + '%</b> trở lên.</p>' +
+  app.innerHTML = '<div class="card" style="max-width:520px;margin:4vh auto"><h1>Bonjour ! 👋</h1><p class="muted">Học <b>3333 từ vựng tiếng Pháp</b> theo <b>101 chủ đề</b> (A1 → B1) và các từ loại thông dụng. Mỗi chủ đề (khoảng 30 từ) được chia thành <b>2 bài</b>, mỗi bài khoảng 15 từ. Mục tiêu mỗi ngày: <b>1 bài</b> – 2 ngày học xong 1 chủ đề. Mỗi bài có 6 bài tập, mỗi bài tập phải đạt từ <b>' + CONFIG.PASS + '%</b> trở lên.</p>' +
     '<form id="lf"><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '">' +
     '<label class="f">Mã SV/HS</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><select class="in" name="school">' + CONFIG.SCHOOLS.concat(['Khác']).map(function (s) { return '<option' + (st.school === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
@@ -195,7 +211,7 @@ function heatmap() {
   for (var i = 0; i < dow; i++) cells += '<i style="visibility:hidden"></i>';
   for (var k = start; k <= t; k = addDays(k, 1)) {
     var d = S.data.days[k], g = S.data.goal, v = d ? d.tp + (d.rev ? 0.5 : 0) : 0, cl = !d || (!d.tp && !d.rev) ? '' : d.tp >= g * 1.5 ? 'l4' : d.tp >= g ? 'l3' : d.tp >= 1 ? 'l2' : 'l1';
-    cells += '<i class="' + cl + (k === t ? ' today' : '') + '" title="' + k + ': ' + (d ? d.tp + ' chủ đề, ' + d.learned + ' từ mới, ' + d.rev + ' lượt ôn' : 'chưa học') + '"></i>';
+    cells += '<i class="' + cl + (k === t ? ' today' : '') + '" title="' + k + ': ' + (d ? d.tp + ' bài, ' + d.learned + ' từ mới, ' + d.rev + ' lượt ôn' : 'chưa học') + '"></i>';
   }
   return '<div class="heat">' + cells + '</div><div class="legend">Ít <i style="background:#e8edf4"></i><i style="background:#b7e4c7"></i><i style="background:#74c69d"></i><i style="background:#2d9d63"></i><i style="background:#1b6e44"></i> Nhiều · ô viền xanh = hôm nay · ô đậm = đạt mục tiêu</div>';
 }
@@ -204,12 +220,12 @@ function renderHome() {
   app.onclick = null; updateWho(); window.scrollTo(0, 0);
   var d = day(), g = S.data.goal, pct = Math.min(100, Math.round(d.tp / g * 100)), due = dueWords().length, done = TOPICS.filter(function (t, i) { return topicDone(i); }).length;
   var acc = 0, qq = 0; for (var k in S.data.days) { qq += S.data.days[k].q; acc += S.data.days[k].ok; }
-  var html = '<div class="card"><div class="goal"><div class="ring" style="--p:' + pct + '"><div><div><b>' + d.tp + '/' + g + '</b><br><span>chủ đề hôm nay</span></div></div></div>' +
-    '<div style="flex:1;min-width:240px"><h2>' + (d.tp >= g ? '🎉 Bravo ! Đã đạt mục tiêu hôm nay' : 'Mục tiêu hôm nay: ' + g + ' chủ đề') + '</h2>' +
-    '<p class="muted" style="margin:0 0 10px">Hôm nay: <b>' + d.learned + '</b> từ mới · ' + d.rev + ' lượt ôn. ' + (d.tp >= g ? 'Bạn có thể học thêm hoặc ôn tập.' : 'Còn <b>' + (g - d.tp) + '</b> chủ đề nữa.') + '</p>' +
-    '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + done + '/' + TOPICS.length + '</b><span>chủ đề · ' + learnedCount() + ' từ</span></div><div class="stat"><b>' + (qq ? Math.round(acc / qq * 100) : 0) + '%</b><span>trả lời đúng</span></div></div></div></div>' +
+  var html = '<div class="card"><div class="goal"><div class="ring" style="--p:' + pct + '"><div><div><b>' + d.tp + '/' + g + '</b><br><span>bài hôm nay</span></div></div></div>' +
+    '<div style="flex:1;min-width:240px"><h2>' + (d.tp >= g ? '🎉 Bravo ! Đã đạt mục tiêu hôm nay' : 'Mục tiêu hôm nay: ' + g + ' bài (~' + g * 15 + ' từ)') + '</h2>' +
+    '<p class="muted" style="margin:0 0 10px">Hôm nay: <b>' + d.learned + '</b> từ mới · ' + d.rev + ' lượt ôn. ' + (d.tp >= g ? 'Bạn có thể học thêm hoặc ôn tập.' : 'Còn <b>' + (g - d.tp) + '</b> bài nữa.') + '</p>' +
+    '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + done + '/' + TOPICS.length + '</b><span>bài · ' + learnedCount() + ' từ</span></div><div class="stat"><b>' + (qq ? Math.round(acc / qq * 100) : 0) + '%</b><span>trả lời đúng</span></div></div></div></div>' +
     '<div class="row" style="margin-top:14px">' + (S.data.lesson ? '<button class="btn ok" id="goResume">⏯ Học tiếp: ' + esc(topicLabel(TOPICS[S.data.lesson.t])) + '</button>' : '') +
-    '<button class="btn pri" id="goNext">▶ Học chủ đề tiếp theo</button><button class="btn' + (due ? ' ok' : '') + '" id="goReview" ' + (due ? '' : 'disabled') + '>🔁 Ôn tập hôm nay (' + due + ' từ)</button>' +
+    '<button class="btn pri" id="goNext">▶ Học bài tiếp theo</button><button class="btn' + (due ? ' ok' : '') + '" id="goReview" ' + (due ? '' : 'disabled') + '>🔁 Ôn tập hôm nay (' + due + ' từ)</button>' +
     '<button class="btn" id="goPractice">🎯 Luyện tập / Kiểm tra</button><button class="btn" id="goHard">⚠️ Từ hay sai</button><button class="btn" id="report">📋 Báo cáo cho GV</button></div></div>';
   html += '<div class="card"><h3>📅 Lịch học 16 tuần gần đây</h3>' + heatmap() + '</div>';
   html += '<div class="card" id="tpCard"></div>';
@@ -232,7 +248,7 @@ function drawTopics() {
     '<div class="topics">' + TOPICS.map(function (t, i) {
       if (t.grp !== curTab) return '';
       var st = S.data.topics[i] || {};
-      return '<button class="tp' + (st.passed ? ' done' : '') + (i === nx ? ' cur' : '') + '" data-t="' + i + '" style="--c:var(--' + t.grp + ')"><span class="n">' + (t.num ? 'Chủ đề ' + t.num : 'Phần ' + (t.name.match(/\((\d+)\)/) || [0, ''])[1]) + (st.passed ? ' ✓ ' + st.best + '%' : '') + '</span><b>' + esc(t.name) + '</b><small>' + esc(t.vi) + ' · ' + t.words.length + ' từ</small></button>';
+      return '<button class="tp' + (st.passed ? ' done' : '') + (i === nx ? ' cur' : '') + '" data-t="' + i + '" style="--c:var(--' + t.grp + ')"><span class="n">' + (t.num ? 'Chủ đề ' + t.num : 'Phần ' + (t.name.match(/\((\d+)\)/) || [0, ''])[1]) + (t.part ? ' · bài ' + t.part : '') + (st.passed ? ' ✓ ' + st.best + '%' : '') + '</span><b>' + esc(t.name) + '</b><small>' + esc(t.vi) + ' · ' + t.words.length + ' từ</small></button>';
     }).join('') + '</div>';
   box.onclick = function (e) {
     var b = e.target.closest('[data-g]'); if (b) { curTab = b.dataset.g; drawTopics(); return; }
@@ -357,8 +373,8 @@ function finishLesson() {
   var nw = 0; L.words.forEach(function (o) { if (!S.data.words[o.n]) { S.data.words[o.n] = { b: 1, due: addDays(t, 1), at: t }; nw++; } });
   var d = day(); if (first) d.tp++; d.learned += nw; S.data.lesson = null; S.save(); updateWho();
   var g = S.data.goal, nx = nextTopic(TOPICS[L.t].grp);
-  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Félicitations ! Hoàn thành chủ đề</h1><h2>' + esc(topicLabel(L.topic)) + ' – ' + esc(L.topic.vi) + '</h2><p>Điểm trung bình 6 bài tập: <b>' + sc + '%</b>' + (nw ? ' · <b>+' + nw + '</b> từ mới' : ' (ôn lại chủ đề cũ)') + '</p>' +
-    '<p class="muted">Hôm nay: ' + d.tp + '/' + g + ' chủ đề ' + (d.tp >= g ? '– 🎉 đã đạt mục tiêu!' : '– còn ' + (g - d.tp) + ' chủ đề nữa.') + '</p>' +
+  app.innerHTML = '<div class="card center"><div style="font-size:60px">🏆</div><h1>Félicitations ! Hoàn thành bài học</h1><h2>' + esc(topicLabel(L.topic)) + ' – ' + esc(L.topic.vi) + '</h2><p>Điểm trung bình 6 bài tập: <b>' + sc + '%</b>' + (nw ? ' · <b>+' + nw + '</b> từ mới' : ' (ôn lại chủ đề cũ)') + '</p>' +
+    '<p class="muted">Hôm nay: ' + d.tp + '/' + g + ' bài ' + (d.tp >= g ? '– 🎉 đã đạt mục tiêu!' : '– còn ' + (g - d.tp) + ' bài nữa.') + '</p>' +
     '<div style="text-align:left;margin-top:16px"><h3>✍️ Bài mở rộng (tự luận, không bắt buộc)</h3><p class="muted small">Viết 3 câu tiếng Pháp của riêng bạn, dùng từ vựng của chủ đề này. Bài viết được lưu ở mục “Từ hay sai & bài viết”.</p>' +
     '<textarea class="in" id="wr" rows="4" placeholder="1. …&#10;2. …&#10;3. …"></textarea><div class="err" id="wrr"></div><button class="btn sm" id="saveWr">Lưu bài viết</button></div>' +
     '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="home2">← Trang chính</button>' + (nx >= 0 ? '<button class="btn pri" id="nextL">Chủ đề tiếp theo →</button>' : '') + '</div></div>';
@@ -532,11 +548,11 @@ function renderHard() {
 /* ===== BÁO CÁO & CÀI ĐẶT ===== */
 function reportLines() {
   var lines = ['KEN FRANÇAIS – BÁO CÁO TIẾN ĐỘ', 'Học viên: ' + student.name + ' (' + student.sid + ') – ' + student.cls + ' – ' + student.school, 'Ngày: ' + today(),
-    'Mục tiêu: ' + S.data.goal + ' chủ đề/ngày · Chuỗi ngày đạt mục tiêu: ' + streak() + ' · Tổng: ' + TOPICS.filter(function (t, i) { return topicDone(i); }).length + '/' + TOPICS.length + ' chủ đề, ' + learnedCount() + '/' + W.length + ' từ'];
+    'Mục tiêu: ' + S.data.goal + ' bài/ngày · Chuỗi ngày đạt mục tiêu: ' + streak() + ' · Tổng: ' + TOPICS.filter(function (t, i) { return topicDone(i); }).length + '/' + TOPICS.length + ' chủ đề, ' + learnedCount() + '/' + W.length + ' từ'];
   GROUPS.forEach(function (g) { var ts = TOPICS.map(function (t, i) { return i; }).filter(function (i) { return TOPICS[i].grp === g; }); lines.push(GNAME[g] + ': ' + ts.filter(topicDone).length + '/' + ts.length + ' chủ đề · ' + learnedCount(g) + ' từ'); });
   var vv = 0; for (var kk = 6; kk >= 0; kk--) { var dd = S.data.days[addDays(today(), -kk)]; if (dd && dd.viol) vv += dd.viol; } lines.push('⚠️ Vi phạm rời tab/chuyển ứng dụng khi đang học: ' + vv + ' lần trong 7 ngày (tổng ' + (S.data.violTotal || 0) + ' lần)');
   lines.push('7 ngày gần nhất:');
-  for (var k = 6; k >= 0; k--) { var d = addDays(today(), -k), x = S.data.days[d]; lines.push('  ' + d + ': ' + (x ? x.tp + ' chủ đề, ' + x.learned + ' từ mới, ' + x.rev + ' lượt ôn, đúng ' + (x.q ? Math.round(x.ok / x.q * 100) : 0) + '%' : 'không học')); }
+  for (var k = 6; k >= 0; k--) { var d = addDays(today(), -k), x = S.data.days[d]; lines.push('  ' + d + ': ' + (x ? x.tp + ' bài, ' + x.learned + ' từ mới, ' + x.rev + ' lượt ôn, đúng ' + (x.q ? Math.round(x.ok / x.q * 100) : 0) + '%' : 'không học')); }
   var tests = (S.data.tests || []).filter(function (t) { return t.test; }).slice(0, 5);
   if (tests.length) lines.push('Kiểm tra gần đây: ' + tests.map(function (t) { return t.d + ' ' + t.scope.replace('📝 Kiểm tra ', '') + ' ' + t.score + '%'; }).join('; '));
   return lines;
@@ -548,7 +564,7 @@ function copyReport() {
 }
 $('#menuBtn').onclick = function () {
   if (!student) return;
-  modal('⚙️ Cài đặt', '<label class="f">Mục tiêu mỗi ngày</label><div class="seg" id="gs">' + CONFIG.GOALS.map(function (g) { return '<button data-v="' + g + '" class="' + (S.data.goal === g ? 'on' : '') + '">' + g + ' chủ đề</button>'; }).join('') + '</div>' +
+  modal('⚙️ Cài đặt', '<label class="f">Mục tiêu mỗi ngày</label><div class="seg" id="gs">' + CONFIG.GOALS.map(function (g) { return '<button data-v="' + g + '" class="' + (S.data.goal === g ? 'on' : '') + '">' + g + ' bài</button>'; }).join('') + '</div>' +
     '<label class="f">Tốc độ đọc</label><div class="seg" id="rs">' + [[0.65, 'Chậm'], [0.85, 'Vừa'], [1, 'Nhanh']].map(function (r) { return '<button data-v="' + r[0] + '" class="' + (S.data.rate === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div>' +
     '<div class="row" style="margin-top:16px"><button class="btn sm" id="chg">👤 Đổi học viên</button><button class="btn sm" id="rst" style="color:var(--bad)">Xóa tiến độ</button></div><p class="hint">Tiến độ được lưu trên trình duyệt của máy này, theo mã SV/HS.</p>', 'Xong').then(function () { renderHome(); });
   $('#gs').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; S.data.goal = +b.dataset.v; S.save(); this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
@@ -583,9 +599,9 @@ else if (student) { loadState(); renderHome(); } else renderLogin();
   });
 })();
 window.KEN_SYNC = { app: 'french',
-  progress: function () { return TOPICS.filter(function (t, i) { return topicDone(i); }).length + '/' + TOPICS.length + ' chủ đề · ' + learnedCount() + ' từ'; },
+  progress: function () { return TOPICS.filter(function (t, i) { return topicDone(i); }).length + '/' + TOPICS.length + ' bài · ' + learnedCount() + ' từ'; },
   level: function () { var t = nextTopic(); return t >= 0 ? 'Đang học: ' + topicLabel(TOPICS[t]) : 'Hoàn thành'; },
-  todayStr: function () { var d = day(); return (d.tp || 0) + '/' + S.data.goal + ' chủ đề hôm nay'; },
+  todayStr: function () { var d = day(); return (d.tp || 0) + '/' + S.data.goal + ' bài hôm nay'; },
   lessonTitle: function () { return topicLabel(L.topic) + ' – ' + L.topic.vi; } };
 /* ===== ĐỒNG BỘ KẾT QUẢ LÊN GOOGLE SHEET → KHU VỰC GIÁO VIÊN ===== */
 (function () {

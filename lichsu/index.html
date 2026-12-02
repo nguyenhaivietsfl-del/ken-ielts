@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KEN LỊCH SỬ 12 – Học sâu nhớ lâu · Luyện thi TN THPT · Nguyen Hai Viet</title>
+<title>KEN LỊCH SỬ 10–11–12 – Học sâu nhớ lâu · Luyện thi TN THPT · Nguyen Hai Viet</title>
 <meta name="theme-color" content="#9b1c1c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
 <style>
@@ -94,25 +94,34 @@ table.tl{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;backgro
 </style>
 </head>
 <body>
-<header class="top"><div class="brand" id="home">📜 KEN LỊCH SỬ 12<small>Học sâu · Nhớ lâu · Luyện thi TN THPT 2026</small></div><div class="sp"></div><div class="who" id="who"></div><a class="ib" href="../giaovien/?app=lichsu" title="Khu vực giáo viên">👩‍🏫</a><button class="ib" id="menuBtn" title="Cài đặt">⚙️</button></header>
+<header class="top"><div class="brand" id="home">📜 KEN LỊCH SỬ<small>Lớp 10 · 11 · 12 – Học sâu, nhớ lâu, luyện thi TN THPT</small></div><div class="sp"></div><div class="who" id="who"></div><a class="ib" href="../giaovien/?app=lichsu" title="Khu vực giáo viên">👩‍🏫</a><button class="ib" id="menuBtn" title="Cài đặt">⚙️</button></header>
 <div class="ken-by" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:linear-gradient(90deg,#fffbeb,#fef3c7,#fff7ed);border-bottom:1px solid #f3e1b5;text-align:center"><span style="font-size:22px;line-height:1">🎓</span><span style="line-height:1.35"><span style="font-size:12.5px;letter-spacing:.04em;color:#7a6a55">WEBSITE ĐƯỢC THIẾT KẾ VÀ XÂY DỰNG BỞI</span><br><b style="font-size:18px;background:linear-gradient(90deg,#9b1c1c,#c2410c,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent">Nguyen Hai Viet, M.A.</b><span style="display:block;font-size:12.5px;color:#7a6a55">Lecturer · School of Foreign Languages · Thai Nguyen University</span></span></div>
 <main id="app"><div class="card center muted">Đang tải dữ liệu…</div></main>
 <script src="../shared/ken-config.js"></script>
+<script src="data/ls10.js"></script>
+<script src="data/ls11.js"></script>
 <script src="data/ls12.js"></script>
 <script>
 'use strict';
-var DATA = window.LS12, LES = DATA.lessons, QS = DATA.q, QBY = {};
-QS.forEach(function (q) { QBY[q.id] = q; });
+var GRADES = [10, 11, 12], GD = {}, QS = [], QBY = {}, UBY = {}, CG = 12, DATA, LES, UNITS;
+function uid(g, n, i) { return (g === 12 ? '' : g + ':') + n + '-' + i; }
 var CONFIG = { SCHOOLS: ['THPT', 'KEN CLASSES', 'Lớp luyện thi TN THPT'], SRS: [1, 2, 4, 7, 15, 30, 60], RANKS: [[0, 'Học trò'], [300, 'Tú tài'], [900, 'Cử nhân'], [2000, 'Tiến sĩ'], [3500, 'Thám hoa'], [5500, 'Bảng nhãn'], [8000, 'Trạng nguyên']] };
 /* ===== Danh sách ngày học: mỗi bài chia thành nhiều ngày + 1 ngày ôn tập ===== */
-var UNITS = [];
-LES.forEach(function (L) {
-  L.days.forEach(function (d, i) { UNITS.push({ id: L.n + '-' + i, l: L.n, i: i, t: d.t, kind: 'learn' }); });
-  UNITS.push({ id: L.n + '-R', l: L.n, i: L.days.length, t: 'Ôn tập tổng hợp & kiểm tra Bài ' + L.n, kind: 'rev' });
+GRADES.forEach(function (g) {
+  var D = window['LS' + g], us = [];
+  D.q.forEach(function (q) { q.g = g; QS.push(q); QBY[q.id] = q; });
+  D.lessons.forEach(function (L) {
+    L.days.forEach(function (d, i) { us.push({ id: uid(g, L.n, i), g: g, l: L.n, i: i, t: d.t, kind: 'learn' }); });
+    us.push({ id: uid(g, L.n, 'R'), g: g, l: L.n, i: L.days.length, t: 'Ôn tập tổng hợp & kiểm tra Bài ' + L.n, kind: 'rev' });
+  });
+  us.forEach(function (u) { UBY[u.id] = u; });
+  GD[g] = { D: D, LES: D.lessons, UNITS: us };
 });
-var UBY = {}; UNITS.forEach(function (u, k) { u.k = k; UBY[u.id] = u; });
+function setGrade(g) { CG = g; DATA = GD[g].D; LES = GD[g].LES; UNITS = GD[g].UNITS; }
+setGrade(12);
+function allUnits() { return GD[10].UNITS.concat(GD[11].UNITS, GD[12].UNITS); }
 function lesson(n) { return LES[n - 1]; }
-function topicOf(n) { for (var i = 0; i < DATA.topics.length; i++) if (DATA.topics[i].l.indexOf(n) >= 0) return i; return 0; }
+function topicOf(n, g) { var T = GD[g || CG].D.topics; for (var i = 0; i < T.length; i++) if (T[i].l.indexOf(n) >= 0) return i; return 0; }
 
 /* ===== Tiện ích ===== */
 var app = document.getElementById('app');
@@ -168,6 +177,7 @@ function loadState() {
   var key = 'kls_' + (student.sid || 'guest').toLowerCase();
   var d = LSget(key, null) || { v: 1, goal: 1, units: {}, srs: {}, days: {}, xp: 0, exams: [], wrong: {} };
   S = { key: key, data: d, save: function () { LSset(key, d); } };
+  setGrade(d.grade || 12);
 }
 function day(k) { k = k || today(); var d = S.data.days[k]; if (!d) d = S.data.days[k] = { u: 0, q: 0, ok: 0, rev: 0, xp: 0 }; return d; }
 function streak() {
@@ -195,7 +205,7 @@ function updateWho() { $('#who').innerHTML = student && S ? esc(student.name) + 
 /* ===== Đăng nhập ===== */
 function renderLogin() {
   var st = student || {};
-  app.innerHTML = '<div class="card" style="max-width:540px;margin:3vh auto"><h1>📜 Xin chào!</h1><p class="muted">Ôn tập <b>Lịch sử 12 (Kết nối tri thức)</b> theo cấu trúc đề thi <b>tốt nghiệp THPT 2026</b>: <b>6 chủ đề – 17 bài</b>, mỗi bài được chia thành <b>nhiều ngày học</b> ngắn gọn, có <b>ôn tập ngắt quãng</b> để em <b>học sâu – nhớ lâu</b>.</p>' +
+  app.innerHTML = '<div class="card" style="max-width:540px;margin:3vh auto"><h1>📜 Xin chào!</h1><p class="muted">Học và ôn <b>Lịch sử 10, 11, 12 (Kết nối tri thức)</b> theo cấu trúc đề thi <b>tốt nghiệp THPT 2026</b>: <b>44 bài</b>, mỗi bài được chia thành <b>nhiều ngày học</b> ngắn gọn, có <b>ôn tập ngắt quãng</b> để em <b>học sâu – nhớ lâu</b>.</p>' +
     '<form id="lf"><label class="f">Họ và tên</label><input class="in" name="name" required value="' + esc(st.name || '') + '">' +
     '<label class="f">Mã học sinh (hoặc số điện thoại)</label><input class="in" name="sid" required value="' + esc(st.sid || '') + '">' +
     '<label class="f">Trường</label><input class="in" name="school" required list="kenSch" placeholder="VD: THPT …" value="' + esc(st.school || '') + '"><datalist id="kenSch">' + CONFIG.SCHOOLS.map(function (s) { return '<option value="' + esc(s) + '">'; }).join('') + '</datalist>' +
@@ -225,12 +235,13 @@ function renderHome() {
   if (!student) return renderLogin();
   if (!S) loadState();
   window.scrollTo(0, 0); updateWho(); stopTimer();
-  var nu = nextUnit(), due = dueList(), dt = day(), done = UNITS.filter(function (u) { return unitDone(u.id); }).length, xp = S.data.xp || 0, nr = nextRank(xp);
+  var nu = nextUnit(), due = dueList(), dt = day(), AU = allUnits(), done = AU.filter(function (u) { return unitDone(u.id); }).length, xp = S.data.xp || 0, nr = nextRank(xp);
   var html = '<div class="card hero"><h1 class="serif">Chào ' + esc(student.name.split(' ').slice(-1)[0]) + '! 👋</h1><div class="muted small">Danh hiệu: <b style="color:#fff">' + rank(xp) + '</b>' + (nr ? ' · còn ' + (nr[0] - xp) + ' ⭐ để lên <b style="color:#fff">' + nr[1] + '</b>' : ' – cao nhất!') + '</div>' +
-    '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + done + '/' + UNITS.length + '</b><span>ngày học xong</span></div><div class="stat"><b>' + dt.u + '/' + S.data.goal + '</b><span>mục tiêu hôm nay</span></div><div class="stat"><b>⭐ ' + xp + '</b><span>điểm kinh nghiệm</span></div></div>' + weekStrip() + '</div>';
-  html += '<div class="card"><h2>📅 Nhiệm vụ hôm nay</h2>';
-  if (nu) { var L = lesson(nu.l); html += '<div class="todo" data-u="' + nu.id + '"><div class="ic">' + (nu.kind === 'rev' ? '🏆' : '📖') + '</div><div class="tx"><b>' + (dt.u >= S.data.goal ? 'Học thêm: ' : 'Bài mới: ') + 'Bài ' + nu.l + ' · ' + (nu.kind === 'rev' ? 'Ôn tập tổng hợp' : 'Ngày ' + (nu.i + 1) + '/' + L.days.length) + '</b><span>' + esc(nu.t) + '</span></div><div class="go">Học ›</div></div>'; }
-  else html += '<div class="todo"><div class="ic">🎉</div><div class="tx"><b>Em đã học xong cả 17 bài!</b><span>Hãy luyện đề thi thử và ôn tập ngắt quãng mỗi ngày.</span></div></div>';
+    '<div class="stats"><div class="stat"><b>🔥 ' + streak() + '</b><span>ngày liên tiếp</span></div><div class="stat"><b>' + done + '/' + AU.length + '</b><span>ngày học xong</span></div><div class="stat"><b>' + dt.u + '/' + S.data.goal + '</b><span>mục tiêu hôm nay</span></div><div class="stat"><b>⭐ ' + xp + '</b><span>điểm kinh nghiệm</span></div></div>' + weekStrip() + '</div>';
+  html += '<div class="card" style="padding:10px"><div class="row" style="justify-content:space-between"><b>📚 Chọn lớp:</b><div class="row" style="gap:6px">' + GRADES.map(function (g) { var us = GD[g].UNITS, dn = us.filter(function (u) { return unitDone(u.id); }).length; return '<button class="btn' + (g === CG ? ' pri' : '') + '" data-g="' + g + '" style="padding:8px 12px">Sử ' + g + ' <small style="opacity:.8">' + dn + '/' + us.length + '</small></button>'; }).join('') + '</div></div></div>';
+  html += '<div class="card"><h2>📅 Nhiệm vụ hôm nay – Lịch sử ' + CG + '</h2>';
+  if (nu) { var L = lesson(nu.l); html += '<div class="todo" data-u="' + nu.id + '"><div class="ic">' + (nu.kind === 'rev' ? '🏆' : '📖') + '</div><div class="tx"><b>' + (dt.u >= S.data.goal ? 'Học thêm: ' : 'Bài mới: ') + 'Sử ' + CG + ' · Bài ' + nu.l + ' · ' + (nu.kind === 'rev' ? 'Ôn tập tổng hợp' : 'Ngày ' + (nu.i + 1) + '/' + L.days.length) + '</b><span>' + esc(nu.t) + '</span></div><div class="go">Học ›</div></div>'; }
+  else html += '<div class="todo"><div class="ic">🎉</div><div class="tx"><b>Em đã học xong toàn bộ Lịch sử ' + CG + '!</b><span>Hãy luyện đề thi thử và ôn tập ngắt quãng mỗi ngày.</span></div></div>';
   html += '<div class="todo" id="goRev"><div class="ic" style="background:#dbeafe">🔁</div><div class="tx"><b>Ôn tập ngắt quãng: ' + due.length + ' câu đến hạn</b><span>' + (due.length ? 'Ôn đúng lúc sắp quên – nhớ lâu gấp nhiều lần' : 'Chưa có câu nào đến hạn – học bài mới để tạo lịch ôn') + '</span></div><div class="go">' + (due.length ? 'Ôn ›' : '') + '</div></div>';
   html += '<div class="todo" id="goExam"><div class="ic" style="background:#fee2e2">📝</div><div class="tx"><b>Đề thi thử TN THPT 2026</b><span>24 câu nhiều lựa chọn + 4 câu Đúng/Sai · 50 phút · chấm điểm như đề thật</span></div><div class="go">Thi ›</div></div></div>';
   html += '<div class="card"><h2>🧩 Góc luyện tập</h2><div class="grid2">' +
@@ -238,13 +249,13 @@ function renderHome() {
     '<div class="tool" data-tool="match"><div class="e">🔗</div><b>Ghép nối</b><span>Mốc thời gian – sự kiện</span></div>' +
     '<div class="tool" data-tool="quick"><div class="e">⚡</div><b>Thử thách 60 giây</b><span>Trả lời nhanh, ghi điểm</span></div>' +
     '<div class="tool" data-tool="wrong"><div class="e">📕</div><b>Sổ tay câu sai</b><span>' + Object.keys(S.data.wrong || {}).length + ' câu cần chú ý</span></div></div></div>';
-  html += '<div class="card"><h2>🗺️ Lộ trình 6 chủ đề – 17 bài</h2><div class="tabs"><div class="tab' + (curTopic < 0 ? ' on' : '') + '" data-t="-1">Tất cả</div>' + DATA.topics.map(function (t, i) { return '<div class="tab' + (curTopic === i ? ' on' : '') + '" data-t="' + i + '">' + esc(t.c) + '</div>'; }).join('') + '</div>';
+  html += '<div class="card"><h2>🗺️ Lộ trình Lịch sử ' + CG + ': ' + DATA.topics.length + ' chủ đề – ' + LES.length + ' bài</h2><div class="tabs"><div class="tab' + (curTopic < 0 ? ' on' : '') + '" data-t="-1">Tất cả</div>' + DATA.topics.map(function (t, i) { return '<div class="tab' + (curTopic === i ? ' on' : '') + '" data-t="' + i + '">' + esc(t.c) + '</div>'; }).join('') + '</div>';
   DATA.topics.forEach(function (T, ti) {
     if (curTopic >= 0 && curTopic !== ti) return;
     html += '<div class="card topic" style="margin:10px 0 0;padding:12px"><h3>' + esc(T.c) + '. ' + esc(T.t) + '</h3>';
     T.l.forEach(function (n) {
       var L = lesson(n), p = lessonProgress(n), open = nu && nu.l === n;
-      html += '<details class="les"' + (open ? ' open' : '') + '><summary><div class="num">' + n + '</div><div class="lt">' + esc(L.t) + '<small>' + (L.days.length + 1) + ' ngày học · ' + QS.filter(function (q) { return q.l === n; }).length + ' câu hỏi</small><div class="bar"><i style="width:' + Math.round(p[0] / p[1] * 100) + '%"></i></div></div><div class="small">' + p[0] + '/' + p[1] + '</div></summary><div class="days">';
+      html += '<details class="les"' + (open ? ' open' : '') + '><summary><div class="num">' + n + '</div><div class="lt">' + esc(L.t) + '<small>' + (L.days.length + 1) + ' ngày học · ' + QS.filter(function (q) { return q.l === n && q.g === CG; }).length + ' câu hỏi</small><div class="bar"><i style="width:' + Math.round(p[0] / p[1] * 100) + '%"></i></div></div><div class="small">' + p[0] + '/' + p[1] + '</div></summary><div class="days">';
       UNITS.filter(function (u) { return u.l === n; }).forEach(function (u) {
         var r = S.data.units[u.id], dn = unitDone(u.id), st = dn ? '★★★'.slice(0, starsOf(r.best)) + '☆☆☆'.slice(0, 3 - starsOf(r.best)) + ' ' + r.best + '%' : '';
         html += '<div class="day' + (dn ? ' done' : '') + (nu && nu.id === u.id ? ' next' : '') + '" data-u="' + u.id + '"><span class="dn">' + (u.kind === 'rev' ? '🏆 Ôn' : 'Ngày ' + (u.i + 1)) + '</span><span class="dt">' + esc(u.t) + '</span><span class="st">' + st + '</span></div>';
@@ -257,6 +268,7 @@ function renderHome() {
   html += '<div class="card small muted"><b>💡 Cách học hiệu quả:</b> mỗi ngày học <b>' + S.data.goal + ' ngày học</b> (khoảng 20–25 phút): đọc kiến thức → ghi nhớ mốc thời gian → luyện Phần I (nhiều lựa chọn) → luyện Phần II (Đúng/Sai). Câu làm sai sẽ tự quay lại trong mục <b>Ôn tập ngắt quãng</b> sau 1, 2, 4, 7, 15… ngày. Cuối mỗi bài có <b>ngày ôn tập tổng hợp</b> với trò chơi dòng thời gian, ghép nối và bài kiểm tra mini.</div>';
   app.innerHTML = html;
   app.onclick = function (e) {
+    var gb = e.target.closest('[data-g]'); if (gb) { setGrade(+gb.getAttribute('data-g')); S.data.grade = CG; S.save(); curTopic = -1; renderHome(); return; }
     var t = e.target.closest('[data-t]'); if (t) { curTopic = +t.getAttribute('data-t'); renderHome(); return; }
     var u = e.target.closest('[data-u]'); if (u) { startUnit(u.getAttribute('data-u')); return; }
     var tl = e.target.closest('[data-tool]'); if (tl) { tool(tl.getAttribute('data-tool')); return; }
@@ -266,7 +278,7 @@ function renderHome() {
 }
 
 /* ===== Chọn câu hỏi ===== */
-function qOf(n, t) { return QS.filter(function (q) { return q.l === n && q.t === t; }); }
+function qOf(n, t, g) { g = g || CG; return QS.filter(function (q) { return q.l === n && q.t === t && q.g === g; }); }
 function pickFor(u, t, k) {
   var pool = qOf(u.l, t), mine = pool.filter(function (q) { return q.dy === u.i; }), rest = pool.filter(function (q) { return q.dy !== u.i; });
   var used = (S.data.units[u.id] && S.data.units[u.id].used) || [];
@@ -279,7 +291,7 @@ function pickFor(u, t, k) {
 /* ===== Phiên học ===== */
 var SES = null;
 function startUnit(id) {
-  var u = UBY[id], L = lesson(u.l), steps = [];
+  var u = UBY[id]; setGrade(u.g); var L = lesson(u.l), steps = [];
   if (u.kind === 'learn') {
     var D = L.days[u.i];
     steps.push({ type: 'read', name: '📖 Kiến thức', D: D });
@@ -306,7 +318,7 @@ function pickEvents(ev, n) {
 }
 function header() {
   var u = SES.u, L = lesson(u.l);
-  return '<div class="row" style="justify-content:space-between;margin-bottom:4px"><button class="btn" id="quit" style="padding:6px 12px">✕ Thoát</button><span class="pill">Bài ' + u.l + ' · ' + (u.kind === 'rev' ? 'Ôn tập' : 'Ngày ' + (u.i + 1) + '/' + L.days.length) + '</span></div>' +
+  return '<div class="row" style="justify-content:space-between;margin-bottom:4px"><button class="btn" id="quit" style="padding:6px 12px">✕ Thoát</button><span class="pill">Sử ' + u.g + ' · Bài ' + u.l + ' · ' + (u.kind === 'rev' ? 'Ôn tập' : 'Ngày ' + (u.i + 1) + '/' + L.days.length) + '</span></div>' +
     '<div class="steps">' + SES.steps.map(function (s, i) { return '<i class="' + (i < SES.i ? 'ok' : i === SES.i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
     '<div class="small muted" style="margin-bottom:8px">Bước ' + (SES.i + 1) + '/' + SES.steps.length + ': <b>' + SES.steps[SES.i].name + '</b></div>';
 }
@@ -463,7 +475,7 @@ function finishUnit() {
   var r = S.data.units[u.id] || { n: 0, best: 0 }, first = !r.n; r.n++; r.best = Math.max(r.best, sc); r.last = today(); r.used = SES.answered.slice(-40); S.data.units[u.id] = r;
   var d = day(); d.u++; addXP(first ? 50 : 20); S.save(); updateWho();
   var s = starsOf(sc), nu = nextUnit();
-  if (window.KT) KT.ev('lesson', 'Bài ' + u.l + ' · ' + (u.kind === 'rev' ? 'Ôn tập' : 'Ngày ' + (u.i + 1)) + ' – ' + u.t, sc, { steps: SES.scores, wrong: SES.wrongs.slice(0, 30), nWrong: SES.wrongs.length });
+  if (window.KT) KT.ev('lesson', 'Sử ' + u.g + ' · Bài ' + u.l + ' · ' + (u.kind === 'rev' ? 'Ôn tập' : 'Ngày ' + (u.i + 1)) + ' – ' + u.t, sc, { steps: SES.scores, wrong: SES.wrongs.slice(0, 30), nWrong: SES.wrongs.length });
   app.innerHTML = '<div class="card res"><div class="stars" style="color:var(--gold)">' + ['☆☆☆', '★☆☆', '★★☆', '★★★'][s] + '</div><div class="big">' + sc + '%</div><h2>' + (sc >= 90 ? 'Xuất sắc! 🏆' : sc >= 70 ? 'Làm tốt lắm! 👏' : sc >= 50 ? 'Khá rồi, cố thêm chút nữa! 💪' : 'Đừng nản – học lại để nhớ sâu hơn nhé! 📚') + '</h2><p class="muted">Bài ' + u.l + ' · ' + esc(u.t) + '</p>' +
     '<div style="text-align:left;margin:12px 0">' + SES.scores.map(function (x) { return '<div class="row" style="justify-content:space-between;border-bottom:1px dashed #eadfc8;padding:6px 0"><span>' + x.name + '</span><b>' + x.s + '%</b></div>'; }).join('') + '</div>' +
     '<p class="small muted">+' + (first ? 50 : 20) + ' ⭐ hoàn thành ngày học · Câu sai đã được thêm vào lịch ôn tập ngắt quãng.</p>' +
@@ -481,7 +493,7 @@ function startReview() {
     if (i >= due.length) { S.save(); updateWho(); if (window.KT) KT.ev('review', 'Ôn tập ngắt quãng', Math.round(ok / due.length * 100), { n: due.length });
       app.innerHTML = '<div class="card res"><div class="big">' + ok + '/' + due.length + '</div><h2>Hoàn thành lượt ôn tập 🔁</h2><p class="muted">Câu đúng sẽ được hẹn ôn lại sau khoảng thời gian dài hơn; câu sai sẽ quay lại vào ngày mai.</p><div class="row" style="justify-content:center">' + (dueList().length ? '<button class="btn pri" id="more">Ôn tiếp (' + dueList().length + ' câu)</button>' : '') + '<button class="btn" id="hm">Trang chính</button></div></div>';
       $('#hm').onclick = renderHome; if ($('#more')) $('#more').onclick = startReview; return; }
-    var q = due[i], top = '<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn" id="back" style="padding:6px 12px">✕ Dừng</button><span class="pill b">🔁 Ôn tập · Bài ' + q.l + '</span></div>';
+    var q = due[i], top = '<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn" id="back" style="padding:6px 12px">✕ Dừng</button><span class="pill b">🔁 Ôn tập · Sử ' + q.g + ' · Bài ' + q.l + '</span></div>';
     if (q.t === 'm') {
       delete q._ord;
       app.innerHTML = top + '<div class="card q">' + mcqView(q, i, due.length) + '<div id="fb"></div></div>';
@@ -508,23 +520,28 @@ function stopTimer() { if (TIMER) { clearInterval(TIMER); TIMER = null; } }
 function learnedLessons() { var a = []; LES.forEach(function (L) { if (lessonProgress(L.n)[0] > 0) a.push(L.n); }); return a; }
 function examSetup() {
   var ll = learnedLessons();
-  var h = '<div class="row" style="margin-bottom:8px"><button class="btn" id="back">‹ Trang chính</button></div><div class="card"><h2>📝 Đề thi thử tốt nghiệp THPT 2026 – Lịch sử</h2><p class="muted small">Cấu trúc giống đề thi thật: <b>Phần I</b> – 24 câu trắc nghiệm nhiều lựa chọn (0,25 điểm/câu = 6 điểm); <b>Phần II</b> – 4 câu Đúng/Sai, mỗi câu 4 ý (tối đa 1 điểm/câu = 4 điểm). Thời gian <b>50 phút</b>. Đề được trộn ngẫu nhiên từ ngân hàng ' + QS.length + ' câu hỏi.</p>' +
-    '<label class="f">Phạm vi kiến thức</label><select class="in" id="scope"><option value="all">Toàn bộ chương trình Lịch sử 12 (17 bài)</option>' + (ll.length ? '<option value="learned">Chỉ các bài em đã học (' + ll.length + ' bài)</option>' : '') + DATA.topics.map(function (t, i) { return '<option value="t' + i + '">' + esc(t.c + ': ' + t.t) + '</option>'; }).join('') + '</select>' +
+  var h = '<div class="row" style="margin-bottom:8px"><button class="btn" id="back">‹ Trang chính</button></div><div class="card"><h2>📝 Đề thi thử tốt nghiệp THPT 2026 – Lịch sử</h2><p class="muted small">Cấu trúc giống đề thi thật: <b>Phần I</b> – 24 câu trắc nghiệm nhiều lựa chọn (0,25 điểm/câu = 6 điểm); <b>Phần II</b> – 4 câu Đúng/Sai, mỗi câu 4 ý (tối đa 1 điểm/câu = 4 điểm). Thời gian <b>50 phút</b>. Đề được trộn ngẫu nhiên từ ngân hàng ' + QS.length + ' câu hỏi Lịch sử 10, 11, 12.</p>' +
+    '<label class="f">Phạm vi kiến thức</label><select class="in" id="scope"><option value="mix">Tổng hợp Lịch sử 10 – 11 – 12 (trọng tâm lớp 12, như đề TN THPT)</option><option value="all">Toàn bộ Lịch sử ' + CG + ' (' + LES.length + ' bài)</option>' + (ll.length ? '<option value="learned">Chỉ các bài Sử ' + CG + ' em đã học (' + ll.length + ' bài)</option>' : '') + DATA.topics.map(function (t, i) { return '<option value="t' + i + '">Sử ' + CG + ' – ' + esc(t.c + ': ' + t.t) + '</option>'; }).join('') + '</select>' +
     '<label class="f">Chế độ</label><select class="in" id="mode"><option value="exam">Thi thật – có giờ, nộp bài mới xem đáp án</option><option value="free">Luyện tập – không giới hạn thời gian</option></select>' +
     '<button class="btn pri big" id="go">Bắt đầu làm bài</button></div>';
   if (S.data.exams && S.data.exams.length) h += '<div class="card"><h3>📊 Lịch sử làm đề</h3>' + S.data.exams.slice(-10).reverse().map(function (x) { return '<div class="row" style="justify-content:space-between;border-bottom:1px dashed #eadfc8;padding:6px 0"><span class="small">' + x.d + ' · ' + esc(x.sc) + '</span><b>' + String(x.p).replace('.', ',') + ' điểm</b></div>'; }).join('') + '</div>';
   app.innerHTML = h; window.scrollTo(0, 0);
   $('#back').onclick = renderHome;
-  $('#go').onclick = function () { var sc = $('#scope').value, ls; if (sc === 'all') ls = LES.map(function (L) { return L.n; }); else if (sc === 'learned') ls = ll; else ls = DATA.topics[+sc.slice(1)].l; buildExam(ls, $('#mode').value, $('#scope').selectedOptions[0].textContent); };
+  $('#go').onclick = function () { var sc = $('#scope').value, ls; if (sc === 'mix') ls = 'mix'; else if (sc === 'all') ls = LES.map(function (L) { return L.n; }); else if (sc === 'learned') ls = ll; else ls = DATA.topics[+sc.slice(1)].l; buildExam(ls, $('#mode').value, $('#scope').selectedOptions[0].textContent); };
 }
 function buildExam(ls, mode, scopeName) {
   /* phân bổ đều theo bài */
-  function spread(t, n) {
-    var by = ls.map(function (l) { return shuffle(qOf(l, t)); }), out = [], k = 0, guard = 0;
+  function spread(t, n, g, lss) {
+    var by = (lss ? shuffle(lss) : ls).map(function (l) { return shuffle(qOf(l, t, g)); }).filter(function (a) { return a.length; }), out = [], k = 0, guard = 0;
     while (out.length < n && guard++ < 999) { var a = by[k % by.length]; if (a.length) out.push(a.shift()); k++; if (by.every(function (x) { return !x.length; })) break; }
     return out;
   }
-  var m = spread('m', 24).sort(function (a, b) { return a.l - b.l; }), d = spread('d', 4).sort(function (a, b) { return a.l - b.l; });
+  var m, d, srt = function (a, b) { return a.g - b.g || a.l - b.l; };
+  if (ls === 'mix') {
+    var L12 = GD[12].LES.map(function (L) { return L.n; }), L10 = GD[10].LES.map(function (L) { return L.n; }), L11 = GD[11].LES.map(function (L) { return L.n; });
+    m = spread('m', 3, 10, L10).concat(spread('m', 3, 11, L11), spread('m', 18, 12, L12)).sort(srt);
+    d = shuffle(spread('d', 1, 10, L10).concat(spread('d', 1, 11, L11))).slice(0, 1).concat(spread('d', 3, 12, L12)).sort(srt);
+  } else { m = spread('m', 24, CG).sort(srt); d = spread('d', 4, CG).sort(srt); }
   m.forEach(function (q) { q._ord = shuffle([0, 1, 2, 3]); }); d.forEach(function (q) { delete q._dso; });
   EX = { m: m, d: d, am: m.map(function () { return null; }), ad: d.map(function () { return [null, null, null, null]; }), cur: 0, mode: mode, scope: scopeName, end: Date.now() + 50 * 60000, done: false };
   if (mode === 'exam') { stopTimer(); TIMER = setInterval(tick, 1000); }
@@ -537,11 +554,11 @@ function drawExam() {
     EX.d.map(function (x, i) { var j = EX.m.length + i, a = EX.ad[i], cls = EX.done ? (dsScore(x, a) === 4 ? 'ok' : 'bad') : a.indexOf(null) < 0 ? 'a' : ''; return '<button data-j="' + j + '" class="' + cls + (j === c ? ' cur' : '') + '" style="font-size:12px">II.' + (i + 1) + '</button>'; }).join('') + '</div>';
   var body = '';
   if (isM) {
-    body = '<div class="small muted">PHẦN I · Câu ' + (c + 1) + '/24 · Bài ' + q.l + '</div>' + (q.c && q.c.length ? '<div class="ctx">' + ctxHtml(q.c) + '</div>' : '') + '<div class="stem">' + esc(q.s) + '</div>' +
+    body = '<div class="small muted">PHẦN I · Câu ' + (c + 1) + '/24 · Sử ' + q.g + ' · Bài ' + q.l + '</div>' + (q.c && q.c.length ? '<div class="ctx">' + ctxHtml(q.c) + '</div>' : '') + '<div class="stem">' + esc(q.s) + '</div>' +
       q._ord.map(function (o, k) { var cls = EX.am[c] === o ? 'sel' : ''; if (EX.done) cls = o === q.a ? 'ok' : EX.am[c] === o ? 'bad' : ''; return '<button class="opt ' + cls + '" data-o="' + o + '"><span class="L">' + 'ABCD'[k] + '</span><span>' + esc(q.o[o]) + '</span></button>'; }).join('');
   } else {
     var di = c - EX.m.length;
-    body = '<div class="small muted">PHẦN II · Câu ' + (di + 1) + '/4 · Bài ' + q.l + '</div>' + dsView(q, di, 4, EX.ad[di]).replace(/^<div class="small muted">.*?<\/div>/, '');
+    body = '<div class="small muted">PHẦN II · Câu ' + (di + 1) + '/4 · Sử ' + q.g + ' · Bài ' + q.l + '</div>' + dsView(q, di, 4, EX.ad[di]).replace(/^<div class="small muted">.*?<\/div>/, '');
   }
   app.innerHTML = (EX.mode === 'exam' && !EX.done ? '<div class="timer">⏱ <span id="tm">50:00</span><span class="sp"></span><span class="small" style="font-weight:600">Đã làm ' + (EX.am.filter(function (x) { return x != null; }).length + EX.ad.filter(function (a) { return a.indexOf(null) < 0; }).length) + '/' + n + '</span></div>' : '') +
     '<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn" id="back" style="padding:6px 12px">‹ ' + (EX.done ? 'Kết quả' : 'Thoát') + '</button>' + (EX.done ? '' : '<button class="btn gold" id="sub">Nộp bài</button>') + '</div>' +
@@ -562,8 +579,8 @@ function drawExam() {
 function gradeExam() {
   stopTimer(); EX.done = true;
   var p1 = 0, p2 = 0, byT = {}, wr = [];
-  EX.m.forEach(function (q, i) { var ok = EX.am[i] === q.a; if (ok) p1 += 0.25; record(ok); srsUpdate(q.id, ok); var t = topicOf(q.l); byT[t] = byT[t] || [0, 0]; byT[t][1]++; if (ok) byT[t][0]++; else wr.push(q.s.slice(0, 140) + ' ✓ ' + q.o[q.a].slice(0, 70)); });
-  EX.d.forEach(function (q, i) { var c = dsScore(q, EX.ad[i]); p2 += DSPTS[c]; srsUpdate(q.id, c === 4); var t = topicOf(q.l); byT[t] = byT[t] || [0, 0]; byT[t][1] += 4; byT[t][0] += c; if (c < 4) wr.push('[Đ/S] ' + q.o[0].slice(0, 90) + ' … ' + c + '/4'); });
+  EX.m.forEach(function (q, i) { var ok = EX.am[i] === q.a; if (ok) p1 += 0.25; record(ok); srsUpdate(q.id, ok); var t = q.g + '|' + topicOf(q.l, q.g); byT[t] = byT[t] || [0, 0]; byT[t][1]++; if (ok) byT[t][0]++; else wr.push(q.s.slice(0, 140) + ' ✓ ' + q.o[q.a].slice(0, 70)); });
+  EX.d.forEach(function (q, i) { var c = dsScore(q, EX.ad[i]); p2 += DSPTS[c]; srsUpdate(q.id, c === 4); var t = q.g + '|' + topicOf(q.l, q.g); byT[t] = byT[t] || [0, 0]; byT[t][1] += 4; byT[t][0] += c; if (c < 4) wr.push('[Đ/S] ' + q.o[0].slice(0, 90) + ' … ' + c + '/4'); });
   EX.p1 = Math.round(p1 * 100) / 100; EX.p2 = Math.round(p2 * 100) / 100; EX.total = Math.round((p1 + p2) * 100) / 100; EX.byT = byT;
   S.data.exams = S.data.exams || []; S.data.exams.push({ d: today(), p: EX.total, p1: EX.p1, p2: EX.p2, sc: EX.scope }); addXP(Math.round(EX.total * 20)); S.save(); updateWho();
   if (window.KT) KT.ev('exam', 'Đề thi thử TN THPT – ' + EX.scope, Math.round(EX.total * 10), { p1: EX.p1, p2: EX.p2, total: EX.total, wrong: wr.slice(0, 30), nWrong: wr.length });
@@ -574,7 +591,7 @@ function examResult() {
   var t = EX.total, msg = t >= 9 ? 'Xuất sắc! Em đang ở nhóm điểm cao 🏆' : t >= 8 ? 'Rất tốt! Giữ vững phong độ nhé 👏' : t >= 6.5 ? 'Khá tốt – ôn thêm phần Đúng/Sai để bứt phá 💪' : t >= 5 ? 'Đạt – cần củng cố kiến thức nền tảng 📚' : 'Cần cố gắng nhiều hơn – hãy học đều theo lộ trình mỗi ngày 🌱';
   app.innerHTML = '<div class="card res"><div class="small muted">' + esc(EX.scope) + '</div><div class="big">' + String(t).replace('.', ',') + '</div><div class="muted">điểm / 10</div><h2>' + msg + '</h2>' +
     '<div class="grid2" style="margin:10px 0"><div class="card" style="margin:0"><b>Phần I</b><br>' + EX.am.filter(function (x, i) { return x === EX.m[i].a; }).length + '/24 câu<br><b style="color:var(--red)">' + String(EX.p1).replace('.', ',') + ' / 6 điểm</b></div><div class="card" style="margin:0"><b>Phần II</b><br>' + EX.d.map(function (q, i) { return dsScore(q, EX.ad[i]) + '/4'; }).join(' · ') + '<br><b style="color:var(--red)">' + String(EX.p2).replace('.', ',') + ' / 4 điểm</b></div></div>' +
-    '<div style="text-align:left"><b>📊 Tỉ lệ đúng theo chủ đề</b>' + Object.keys(EX.byT).map(function (k) { var v = EX.byT[k], p = Math.round(v[0] / v[1] * 100); return '<div style="margin-top:6px"><div class="row small" style="justify-content:space-between"><span>' + esc(DATA.topics[k].c + ' – ' + DATA.topics[k].t) + '</span><b>' + p + '%</b></div><div class="bar"><i style="width:' + p + '%"></i></div></div>'; }).join('') + '</div>' +
+    '<div style="text-align:left"><b>📊 Tỉ lệ đúng theo chủ đề</b>' + Object.keys(EX.byT).sort().map(function (k) { var v = EX.byT[k], p = Math.round(v[0] / v[1] * 100), gk = +k.split('|')[0], T = GD[gk].D.topics[+k.split('|')[1]]; return '<div style="margin-top:6px"><div class="row small" style="justify-content:space-between"><span>Sử ' + gk + ' · ' + esc(T.c + ' – ' + T.t) + '</span><b>' + p + '%</b></div><div class="bar"><i style="width:' + p + '%"></i></div></div>'; }).join('') + '</div>' +
     '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="rv">Xem lại bài làm & đáp án</button><button class="btn" id="nw">Làm đề mới</button><button class="btn" id="hm">Trang chính</button></div></div>';
   $('#rv').onclick = function () { EX.cur = 0; drawExam(); }; $('#nw').onclick = examSetup; $('#hm').onclick = function () { EX = null; renderHome(); };
 }
@@ -588,7 +605,7 @@ function tool(t) {
   else if (t === 'wrong') wrongBook();
 }
 function quick() {
-  var pool = QS.filter(function (q) { return q.t === 'm' && q.s.length < 170 && !(q.c && q.c.length); }), sc = 0, n = 0, end = Date.now() + 60000, best = S.data.quickBest || 0;
+  var pool = QS.filter(function (q) { return q.g === CG && q.t === 'm' && q.s.length < 170 && !(q.c && q.c.length); }), sc = 0, n = 0, end = Date.now() + 60000, best = S.data.quickBest || 0;
   function show() {
     var left = Math.max(0, end - Date.now()); if (!left) return fin();
     var q = pool[Math.floor(Math.random() * pool.length)]; delete q._ord;
@@ -602,7 +619,7 @@ function quick() {
 function wrongBook() {
   var ids = Object.keys(S.data.wrong || {}).filter(function (k) { return QBY[k]; }).sort(function (a, b) { return S.data.wrong[b] - S.data.wrong[a]; });
   window.scrollTo(0, 0);
-  app.innerHTML = '<div class="row" style="margin-bottom:8px"><button class="btn" id="back">‹ Trang chính</button>' + (ids.length ? '<button class="btn pri" id="pr">Luyện lại ' + Math.min(ids.length, 15) + ' câu</button>' : '') + '</div><div class="card"><h2>📕 Sổ tay câu sai</h2>' + (ids.length ? ids.slice(0, 60).map(function (k) { var q = QBY[k]; return '<div style="border-bottom:1px dashed #eadfc8;padding:8px 0"><span class="pill r">Sai ' + S.data.wrong[k] + ' lần</span> <span class="pill">Bài ' + q.l + '</span><div style="margin-top:4px;font-weight:600">' + esc(q.s || 'Câu Đúng/Sai') + '</div><div class="small" style="color:var(--ok)">' + (q.t === 'm' ? '✓ ' + esc(q.o[q.a]) : q.o.map(function (s, i) { return 'abcd'[i] + ') ' + (q.a.charAt(i) === '1' ? 'Đúng' : 'Sai'); }).join(' · ')) + '</div></div>'; }).join('') : '<p class="muted">Chưa có câu sai nào. Tuyệt vời! 🎉</p>') + '</div>';
+  app.innerHTML = '<div class="row" style="margin-bottom:8px"><button class="btn" id="back">‹ Trang chính</button>' + (ids.length ? '<button class="btn pri" id="pr">Luyện lại ' + Math.min(ids.length, 15) + ' câu</button>' : '') + '</div><div class="card"><h2>📕 Sổ tay câu sai</h2>' + (ids.length ? ids.slice(0, 60).map(function (k) { var q = QBY[k]; return '<div style="border-bottom:1px dashed #eadfc8;padding:8px 0"><span class="pill r">Sai ' + S.data.wrong[k] + ' lần</span> <span class="pill">Sử ' + q.g + ' · Bài ' + q.l + '</span><div style="margin-top:4px;font-weight:600">' + esc(q.s || 'Câu Đúng/Sai') + '</div><div class="small" style="color:var(--ok)">' + (q.t === 'm' ? '✓ ' + esc(q.o[q.a]) : q.o.map(function (s, i) { return 'abcd'[i] + ') ' + (q.a.charAt(i) === '1' ? 'Đúng' : 'Sai'); }).join(' · ')) + '</div></div>'; }).join('') : '<p class="muted">Chưa có câu sai nào. Tuyệt vời! 🎉</p>') + '</div>';
   $('#back').onclick = renderHome;
   if ($('#pr')) $('#pr').onclick = function () { ids.slice(0, 15).forEach(function (k) { S.data.srs[k] = S.data.srs[k] || { b: 0 }; S.data.srs[k].due = today(); }); startReview(); };
 }
@@ -630,8 +647,8 @@ window.KEN_SYNC = { app: 'lichsu' };
   function setq(a) { try { localStorage.setItem(qk(), JSON.stringify(a.slice(-400))); } catch (e) {} }
   function snap() {
     var q7 = 0, ok7 = 0, a7 = 0; for (var k = 6; k >= 0; k--) { var x = S.data.days[addDays(today(), -k)]; if (x) { q7 += x.q || 0; ok7 += x.ok || 0; if (x.q) a7++; } }
-    var done = UNITS.filter(function (u) { return unitDone(u.id); }).length, nu = nextUnit(), ex = (S.data.exams || []).slice(-1)[0];
-    return { streak: streak(), acc7: q7 ? Math.round(ok7 / q7 * 100) : '', q7: q7, days7: a7, progress: done + '/' + UNITS.length + ' ngày học · ⭐' + (S.data.xp || 0), level: nu ? 'Đang học: Bài ' + nu.l + ' – ' + nu.t : 'Hoàn thành lộ trình', today: day().u + '/' + S.data.goal + ' ngày học hôm nay', report: ex ? 'Đề thi thử gần nhất: ' + ex.p + ' điểm (' + ex.d + ')' : '' };
+    var AU = allUnits(), done = AU.filter(function (u) { return unitDone(u.id); }).length, nu = nextUnit(), ex = (S.data.exams || []).slice(-1)[0];
+    return { streak: streak(), acc7: q7 ? Math.round(ok7 / q7 * 100) : '', q7: q7, days7: a7, progress: done + '/' + AU.length + ' ngày học · ⭐' + (S.data.xp || 0), level: nu ? 'Đang học: Sử ' + nu.g + ' · Bài ' + nu.l + ' – ' + nu.t : 'Hoàn thành lộ trình', today: day().u + '/' + S.data.goal + ' ngày học hôm nay', report: ex ? 'Đề thi thử gần nhất: ' + ex.p + ' điểm (' + ex.d + ')' : '' };
   }
   function push() {
     if (!URL || busy || !student || !S || student.sid === '__teacher__') return;
@@ -652,7 +669,7 @@ renderHome();
 KT.sync(2500);
 </script>
 <script src="../shared/teacher-preview.js"></script>
-<footer style="text-align:center;font-size:12.5px;line-height:1.6;color:#7a6a55;padding:18px 12px 24px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Nội dung biên soạn theo SGK Lịch sử 12 – Kết nối tri thức với cuộc sống và bộ câu hỏi ôn thi TN THPT của các trường THPT (Nam Định)<br><span style="opacity:.85">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
+<footer style="text-align:center;font-size:12.5px;line-height:1.6;color:#7a6a55;padding:18px 12px 24px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br>Nội dung biên soạn theo SGK, KHBD Lịch sử 10, 11, 12 – Kết nối tri thức với cuộc sống, bộ câu hỏi Đúng/Sai và câu hỏi ôn thi TN THPT của các trường THPT<br><span style="opacity:.85">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
 <script>window.KEN_ACCT={app:'lichsu',student:'kls_student',keys:['kls_'],skip:[]};</script>
 <script src="../shared/ken-account.js"></script>
 </body>

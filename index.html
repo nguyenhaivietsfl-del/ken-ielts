@@ -127,6 +127,7 @@ input.ans.filled{background:#dcebee}
 .ans-box label{display:inline-flex;align-items:center;gap:4px;margin:4px 8px 4px 0;font-weight:600}
 .flash{animation:flash 1.4s}
 mark.hl{background:#ffe066;color:inherit;border-radius:2px;padding:0 1px;cursor:pointer}
+.hlz,.hlz *{-webkit-user-select:text;user-select:text}
 .hl-bar{position:fixed;z-index:60;display:flex;gap:4px;background:var(--ink);border-radius:12px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .hl-bar button{border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:#fff;white-space:nowrap}
 .hl-bar button.y{background:#ffe066;color:#3a2a00}
@@ -175,6 +176,9 @@ mark.hl{background:#ffe066;color:inherit;border-radius:2px;padding:0 1px;cursor:
 .info-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:14px}
 .info-grid span:nth-child(odd){color:var(--muted)}
 .review{margin-top:22px}
+.review-page .card{margin-bottom:14px}.rv-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}.rv-legend span{padding:3px 10px;border-radius:20px;background:#f3f4f6}.rv-legend .rv-ok{background:#dcfce7;color:#166534}.rv-legend .rv-bad{background:#fee2e2;color:#991b1b}
+.rv-ans{display:inline-block;padding:2px 8px;border-radius:8px;font-weight:700;margin:2px 2px;line-height:1.5}.rv-ans.ok{background:#dcfce7;color:#166534;border:1.5px solid #86efac}.rv-ans.bad{background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5}.rv-ans .rv-n{display:inline-block;min-width:22px;margin-right:6px;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.08);text-align:center}.rv-key{color:#166534;background:#fff;border-radius:6px;padding:0 5px;margin-left:4px}
+.rv-pass,.rv-script{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fffdf5}.rv-pass summary,.rv-script summary{cursor:pointer;font-weight:700}.rv-art,.rv-tape{margin-top:8px;line-height:1.7;font-size:15.5px}
 .rv-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .rv{display:grid;grid-template-columns:30px 1fr 22px;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;font-size:14px}
 .rv.ok{background:var(--okbg)}
@@ -564,10 +568,10 @@ function drawTests() {
       return '<div class="tcard ' + t.type + '"><span class="tag ' + t.type + '">' + ({ Reading: '📖 ', Listening: '🎧 ', Writing: '✍️ ', Speaking: '🎤 ' }[t.type] || '') + t.type + '</span>' +
         '<h3>' + esc(t.title) + '</h3><div class="meta"><span>' + esc(t.source || '') + '</span>' + (IS_PROD(t) ? '' : '<span>📝 ' + t.count + ' câu</span>') + '<span>⏱ ' + time + '</span></div>' +
         (h && h.done ? '<span class="badge">✅ Đã nộp – chờ giáo viên chấm</span>' : h ? '<span class="badge">Lần gần nhất: ' + h.score + '/' + h.total + ' · Band ' + bandText(h.band) + '</span>' : '') +
-        '<button class="btn ' + (inProg ? 'accent' : 'primary') + '" data-start="' + esc(t.id) + '">' + (inProg ? 'Làm tiếp ▶' : (h ? 'Làm lại' : 'Bắt đầu làm bài')) + '</button></div>';
+        '<button class="btn ' + (inProg ? 'accent' : 'primary') + '" data-start="' + esc(t.id) + '">' + (inProg ? 'Làm tiếp ▶' : (h ? 'Làm lại' : 'Bắt đầu làm bài')) + '</button>' + (h && h.review ? '<button class="btn" style="margin-top:6px" data-rv="' + esc(t.id) + '">📖 Xem lại bài làm</button>' : '') + '</div>';
     }).join('') + '</div>' + (ws ? '</details>' : '');
   }).join('');
-  box.onclick = function (e) { var pb = e.target.closest('[data-part]'); if (pb) { var a = pb.getAttribute('data-part').split('|'); return startPart(a[0], +a[1]); } var b = e.target.closest('[data-start]'); if (b) startTest(b.getAttribute('data-start')); };
+  box.onclick = function (e) { var rv = e.target.closest('[data-rv]'); if (rv) return openReview(rv.getAttribute('data-rv')); var pb = e.target.closest('[data-part]'); if (pb) { var a = pb.getAttribute('data-part').split('|'); return startPart(a[0], +a[1]); } var b = e.target.closest('[data-start]'); if (b) startTest(b.getAttribute('data-start')); };
 }
 
 /* ===== LUYỆN THEO PHẦN: Listening Part 1–4 · Reading Passage 1–3 ===== */
@@ -593,9 +597,9 @@ function drawParts() {
     return '<div class="tcard ' + type + '"><span class="tag ' + type + '">' + (isR ? '📖 ' : '🎧 ') + label + ' · Bài ' + (x.no < 10 ? '0' : '') + x.no + '</span>' +
       '<h3>' + esc(x.topic || (label + ' – bài ' + x.no)) + '</h3><div class="meta"><span>' + esc(x.src) + '</span><span>📝 ' + x.n + ' câu</span><span>⏱ ' + time + '</span></div>' +
       (h ? '<span class="badge">Lần gần nhất: ' + h.score + '/' + h.total + ' · Band ' + bandText(h.band) + '</span>' : '') +
-      '<button class="btn ' + (ip ? 'accent' : 'primary') + '" data-part="' + esc(x.id) + '|' + k + '">' + (ip ? 'Làm tiếp ▶' : h ? 'Làm lại' : 'Bắt đầu') + '</button></div>';
+      '<button class="btn ' + (ip ? 'accent' : 'primary') + '" data-part="' + esc(x.id) + '|' + k + '">' + (ip ? 'Làm tiếp ▶' : h ? 'Làm lại' : 'Bắt đầu') + '</button>' + (h && h.review ? '<button class="btn" style="margin-top:6px" data-rv="' + esc(pid) + '">📖 Xem lại bài làm</button>' : '') + '</div>';
   }).join('') + '</div>';
-  box.onclick = function (e) { var pb = e.target.closest('[data-part]'); if (pb) { var a2 = pb.getAttribute('data-part').split('|'); startPart(a2[0], +a2[1]); } };
+  box.onclick = function (e) { var rv = e.target.closest('[data-rv]'); if (rv) return openReview(rv.getAttribute('data-rv')); var pb = e.target.closest('[data-part]'); if (pb) { var a2 = pb.getAttribute('data-part').split('|'); startPart(a2[0], +a2[1]); } };
 }
 function partRow(t, hist) {
   if (t.custom || !/^[LR]\d+$/.test(t.id) || IS_PROD(t)) return '';
@@ -718,7 +722,7 @@ function renderTest() {
   setTesting(true);
   var t = current, isR = t.type === 'Reading';
   var allNums = []; t.parts.forEach(function (p) { allNums = allNums.concat(p.nums); });
-  var rule = isR ? '✍️ Reading: điền đáp án bằng <b>chữ thường</b> (true / false / not given, a, b, c…)' : '✍️ Listening: điền đáp án bằng <b>CHỮ IN HOA</b> · 🎧 Audio chỉ phát 1 lần';
+  var rule = (isR ? '✍️ Reading: điền đáp án bằng <b>chữ thường</b> (true / false / not given, a, b, c…)' : '✍️ Listening: điền đáp án bằng <b>CHỮ IN HOA</b> · 🎧 Audio chỉ phát 1 lần') + ' · 🖍 Bôi đen chữ (ở bài đọc hoặc câu hỏi) để <b>tô vàng</b>';
   app.innerHTML = '<div class="test ' + (isR ? 'is-reading' : 'is-listening') + '" id="testRoot">' +
     '<div class="test-bar"><div class="tb-title"><b>' + esc(t.title) + '</b><small>' + esc(student.name) + ' · ' + esc(student.sid) + ' · ' + esc(t.source || '') + '</small></div>' +
     '<span class="viol-chip hidden" id="violChip"></span><div class="timer" id="timer">--:--</div><button class="btn" id="submitBtn">Nộp bài</button></div>' +
@@ -727,13 +731,13 @@ function renderTest() {
     '<div class="test-body" id="tbody" data-show="passage">' +
     (isR ? '<section class="pane passage" id="ppane"></section><div class="divider" id="divider"></div><section class="pane questions" id="qpane"></section>'
       : '<section class="pane questions" id="qpane"><div class="qwrap">' + audioPanel() + t.parts.map(function (p, i) {
-        return '<section class="listen-part" id="lp' + i + '"><h3>' + esc(p.title || ('Part ' + (i + 1))) + ' · Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1] + '</h3>' + partHTML(p, false) + '</section>';
+        return '<section class="listen-part hlz" data-hlk="l' + i + '" id="lp' + i + '"><h3>' + esc(p.title || ('Part ' + (i + 1))) + ' · Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1] + '</h3>' + partHTML(p, false) + '</section>';
       }).join('') + '</div></section>') +
     '</div><div class="bottom"><div class="ptabs" id="ptabs">' + t.parts.map(function (p, i) {
       return '<button data-part="' + i + '">' + esc(p.title || ('Part ' + (i + 1))) + ' <small>(' + p.nums[0] + '–' + p.nums[p.nums.length - 1] + ')</small></button>';
     }).join('') + '</div><nav class="qnav" id="qnav"></nav></div></div>';
 
-  if (isR) showPart(curPart); else { drawNav(); }
+  if (isR) showPart(curPart); else { restoreQhl(); drawNav(); }
   var root = document.getElementById('testRoot');
   var key = 'ken_sess_' + t.id;
   var caseFix = function (el) {
@@ -781,7 +785,8 @@ function showPart(i) {
   var saved = (sess.hl || {})[i];
   document.getElementById('ppane').innerHTML = '<article id="art">' + (saved || ('<div class="part-banner"><b>' + esc(p.title || ('Part ' + (i + 1))) + '</b> · ' + esc(p.intro || ('Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1])) + '</div><p class="hl-tip">🖍 Bôi đen chữ trong bài đọc rồi bấm <b>Tô vàng</b> để đánh dấu; bấm vào chỗ đã tô để xóa.</p>' + p.passage)) + '</article>';
   hideHl();
-  document.getElementById('qpane').innerHTML = '<div class="qwrap">' + partHTML(p, true) + '</div>';
+  document.getElementById('qpane').innerHTML = '<div class="qwrap hlz" data-hlk="q' + i + '">' + partHTML(p, true) + '</div>';
+  restoreQhl();
   [].forEach.call(document.querySelectorAll('#qpane input.ans'), function (el) { var v = sess.answers[el.getAttribute('data-n')]; if (v) { el.value = v; el.classList.add('filled'); } });
   document.getElementById('ppane').scrollTop = 0; document.getElementById('qpane').scrollTop = 0;
   drawNav();
@@ -834,7 +839,7 @@ function hlEl() {
     hlBar.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var a = b.getAttribute('data-a');
-      if (a === 'add') addHl(); else if (a === 'del' && hlMark) unwrap(hlMark); else if (a === 'clear') [].slice.call(document.querySelectorAll('#art mark.hl')).forEach(unwrap);
+      if (a === 'add') addHl(); else if (a === 'del' && hlMark) unwrap(hlMark); else if (a === 'clear') [].slice.call((hlZone || document).querySelectorAll('mark.hl')).forEach(unwrap);
       saveHl(); hideHl();
     });
     document.body.appendChild(hlBar);
@@ -846,7 +851,7 @@ function showHlAt(rect, mode) {
   var bar = hlEl(); bar.classList.remove('hidden');
   bar.children[0].style.display = mode === 'add' ? '' : 'none';
   bar.children[1].style.display = mode === 'del' ? '' : 'none';
-  bar.children[2].style.display = document.querySelector('#art mark.hl') ? '' : 'none';
+  bar.children[2].style.display = (hlZone || document).querySelector('mark.hl') ? '' : 'none';
   var touch = matchMedia('(pointer: coarse)').matches;
   var top = touch ? rect.bottom + 12 : rect.top - bar.offsetHeight - 8;
   if (top < 60) top = rect.bottom + 12;
@@ -854,11 +859,15 @@ function showHlAt(rect, mode) {
   var left = Math.max(8, Math.min(innerWidth - bar.offsetWidth - 8, rect.left + rect.width / 2 - bar.offsetWidth / 2));
   bar.style.top = top + 'px'; bar.style.left = left + 'px';
 }
+var hlZone = null;
+function zoneOf(node) { var el = node && (node.nodeType === 3 ? node.parentNode : node); return el && el.closest ? el.closest('#art, .hlz') : null; }
 function selInArt() {
-  var s = window.getSelection(), art = document.getElementById('art');
-  if (!s || s.isCollapsed || !s.rangeCount || !art) return null;
-  var r = s.getRangeAt(0);
-  return art.contains(r.commonAncestorContainer) && String(s).trim() ? r : null;
+  var s = window.getSelection();
+  if (!s || s.isCollapsed || !s.rangeCount) return null;
+  var r = s.getRangeAt(0), z = zoneOf(r.commonAncestorContainer);
+  if (!z || !String(s).trim()) return null;
+  var a = document.activeElement; if (a && a.tagName === 'INPUT' && z.contains(a) && a.selectionStart !== a.selectionEnd) return null;
+  hlZone = z; return r;
 }
 function addHl() {
   var r = selInArt(); if (!r) return;
@@ -867,7 +876,7 @@ function addHl() {
   nodes.forEach(function (node) {
     var s = node === r.startContainer ? r.startOffset : 0, e = node === r.endContainer ? r.endOffset : node.nodeValue.length;
     if (e <= s) return;
-    if (node.parentNode.closest && node.parentNode.closest('mark.hl')) return;
+    if (node.parentNode.closest && (node.parentNode.closest('mark.hl') || node.parentNode.closest('input,button,select,textarea'))) return;
     var mid = node.splitText(s); mid.splitText(e - s);
     var m = document.createElement('mark'); m.className = 'hl';
     mid.parentNode.replaceChild(m, mid); m.appendChild(mid);
@@ -876,10 +885,18 @@ function addHl() {
 }
 function unwrap(m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); }
 function saveHl() {
-  var art = document.getElementById('art'); if (!art || !sess) return;
-  sess.hl = sess.hl || {};
-  if (art.querySelector('mark.hl')) sess.hl[curPart] = art.innerHTML; else delete sess.hl[curPart];
+  if (!sess || !current) return;
+  if (document.body.classList.contains('reviewing')) return;
+  var art = document.getElementById('art');
+  if (art) { sess.hl = sess.hl || {}; if (art.querySelector('mark.hl')) sess.hl[curPart] = art.innerHTML; else delete sess.hl[curPart]; }
+  sess.qhl = sess.qhl || {};
+  [].forEach.call(document.querySelectorAll('.hlz[data-hlk]'), function (z) { var k = z.getAttribute('data-hlk'); if (z.querySelector('mark.hl')) sess.qhl[k] = z.innerHTML; else delete sess.qhl[k]; });
   LS.set('ken_sess_' + current.id, sess);
+}
+function restoreQhl() {
+  if (!sess || !sess.qhl) return;
+  [].forEach.call(document.querySelectorAll('.hlz[data-hlk]'), function (z) { var h = sess.qhl[z.getAttribute('data-hlk')]; if (h) z.innerHTML = h; });
+  [].forEach.call(document.querySelectorAll('input.ans'), function (el) { var v = sess.answers[el.getAttribute('data-n')]; el.value = v || ''; el.classList.toggle('filled', !!(v && String(v).trim())); });
 }
 var hlTimer = null;
 document.addEventListener('selectionchange', function () {
@@ -890,7 +907,7 @@ document.addEventListener('selectionchange', function () {
   }, 250);
 });
 document.addEventListener('click', function (e) {
-  var m = e.target.closest && e.target.closest('#art mark.hl');
+  var m = e.target.closest && e.target.closest('#art mark.hl, .hlz mark.hl'); if (m) hlZone = zoneOf(m);
   if (m && !selInArt()) { hlMark = m; showHlAt(m.getBoundingClientRect(), 'del'); hlMark = m; return; }
   if (!e.target.closest || !e.target.closest('.hl-bar')) { if (!selInArt()) hideHl(); }
 });
@@ -1081,7 +1098,7 @@ function doSubmit(auto, reason) {
       submitting = false; overlay(false); monitor(false);
       if (audioEl) { audioEl.src = ''; audioEl = null; }
       LS.del('ken_sess_' + current.id);
-      var h = LS.get('ken_hist', {}); h[current.id] = { score: r.score, total: r.total, band: r.band }; LS.set('ken_hist', h);
+      var h = LS.get('ken_hist', {}); h[current.id] = { score: r.score, total: r.total, band: r.band, review: r.review || null, answers: sess.answers, at: Date.now(), dur: dur, base: current.baseId || null, k: current.baseId ? current.partNo : null }; LS.set('ken_hist', h);
       renderResult(r, dur);
     }).catch(function (e) {
       submitting = false; overlay(false);
@@ -1098,7 +1115,7 @@ function renderResult(r, dur) {
     '<div class="band">Band ước tính <b>' + bandText(r.band) + '</b></div><p>' + msg + '</p></div></div>' +
     '<div class="info-grid"><span>Học viên</span><span>' + esc(student.name) + ' (' + esc(student.sid) + ')</span><span>Lớp</span><span>' + esc(student.cls) + ' · ' + esc(student.school) + '</span>' +
     '<span>Thời gian làm</span><span>' + fmtTime(dur) + '</span><span>Vi phạm</span><span>' + (nv ? '<b style="color:var(--bad)">' + nv + ' lần</b>' : 'Không') + '</span></div>' +
-    '<div class="row" style="margin-top:18px"><button class="btn primary" id="backList">← Về danh sách đề</button></div></div>';
+    '<div class="row" style="margin-top:18px;gap:8px;flex-wrap:wrap"><button class="btn primary" id="backList">← Về danh sách đề</button>' + (r.review ? '<button class="btn accent" id="openRv">📖 Xem lại bài làm chi tiết' + (current.type === 'Listening' ? ' + Tapescript' : '') + '</button>' : '') + '</div></div>';
   if (r.review) {
     html += '<div class="card review"><h2>Xem lại đáp án</h2><div class="rv-grid">' + r.review.map(function (x) {
       return '<div class="rv ' + (x.ok ? 'ok' : 'bad') + '"><span class="n">' + x.n + '</span><span>' + (esc(x.your) || '<i>bỏ trống</i>') +
@@ -1108,6 +1125,52 @@ function renderResult(r, dur) {
   app.innerHTML = html + '</section>';
   window.scrollTo(0, 0);
   document.getElementById('backList').onclick = renderList;
+  var orv = document.getElementById('openRv'); if (orv) orv.onclick = function () { openReview(current.id); };
+}
+
+/* ================= XEM LẠI BÀI LÀM SAU KHI NỘP ================= */
+function openReview(id) {
+  var rec = LS.get('ken_hist', {})[id];
+  if (!rec || !rec.review) return modal('Chưa có dữ liệu xem lại', 'Bài này được nộp trước khi có chức năng xem lại. Hãy làm lại đề, sau khi nộp em sẽ xem lại được.', 'Đóng', false);
+  var m = id.match(/^(.*)-P(\d)$/), base = rec.base || (m ? m[1] : id), k = rec.base != null || m ? (rec.k != null ? rec.k : +m[2] - 1) : null;
+  var card = allTests.filter(function (x) { return x.id === base; })[0] || {};
+  overlay(true, 'Đang mở bài làm…');
+  (card.custom ? api('get', { id: base }).then(function (r) { return r.test; }) : getJSON('data/tests/' + base + '.json')).then(function (t) {
+    overlay(false);
+    renderReview(k != null && k >= 0 ? partOf(t, k) : t, rec);
+  }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
+}
+function renderReview(t, rec) {
+  setTesting(false); document.body.classList.add('reviewing');
+  var isR = t.type === 'Reading', RV = {}; (rec.review || []).forEach(function (x) { RV[x.n] = x; });
+  var nOk = (rec.review || []).filter(function (x) { return x.ok; }).length;
+  var html = '<section class="review-page"><div class="card"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><div><span class="eyebrow">' + esc(t.type) + ' · Xem lại bài làm</span><h2 style="margin-top:8px">' + esc(t.title) + '</h2>' +
+    '<div class="muted small">' + esc(t.source || '') + (rec.at ? ' · Nộp lúc ' + new Date(rec.at).toLocaleString('vi-VN') : '') + '</div></div>' +
+    '<div class="band">' + rec.score + '/' + rec.total + ' câu · Band <b>' + bandText(rec.band) + '</b></div></div>' +
+    '<div class="rv-legend"><span class="rv-ok">✔ Đúng (' + nOk + ')</span><span class="rv-bad">✘ Sai / bỏ trống (' + (rec.total - nOk) + ')</span><span>🖍 Có thể bôi đen để tô vàng khi xem lại</span></div>' +
+    '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" id="rvBack">← Về danh sách đề</button>' + (isR ? '' : '') + '</div></div>';
+  if (!isR && t.audio) {
+    var seg = t.seg ? '#t=' + Math.floor(t.seg[0]) + ',' + Math.ceil(t.seg[1]) : '';
+    html += '<div class="card rv-audio"><b>🎧 Nghe lại bài (tua thoải mái)</b><audio controls preload="none" src="' + esc(t.audio) + seg + '" style="width:100%;margin-top:8px"></audio></div>';
+  }
+  t.parts.forEach(function (p, i) {
+    var qh = injectInputs(p.questions, p.nums).html;
+    html += '<div class="card rv-part"><h3>' + esc(p.title || ((isR ? 'Passage ' : 'Part ') + (i + 1))) + ' · Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1] + '</h3>';
+    if (isR && p.passage) html += '<details class="rv-pass"' + (t.parts.length === 1 ? ' open' : '') + '><summary>📖 Bài đọc</summary><article class="hlz rv-art">' + p.passage + '</article></details>';
+    html += '<div class="qwrap hlz rv-q" data-part="' + i + '">' + qh + '</div>';
+    var sc = p.script || p.tapescript || p.transcript || (t.scripts && t.scripts[i]);
+    if (!isR) html += '<details class="rv-script"' + (sc ? '' : '') + '><summary>📄 Tapescript ' + esc(p.title || ('Part ' + (i + 1))) + '</summary>' + (sc ? '<div class="hlz rv-tape">' + (/<\w/.test(sc) ? sc : esc(sc).replace(/\n/g, '<br>')) + '</div>' : '<p class="muted">Tapescript của phần này đang được cập nhật.</p>') + '</details>';
+    html += '</div>';
+  });
+  app.innerHTML = html + '</section>';
+  [].forEach.call(app.querySelectorAll('.rv-q input.ans'), function (el) {
+    var n = el.getAttribute('data-n'), x = RV[n] || { your: (rec.answers || {})[n] || '', ok: false, key: '?' };
+    var s = document.createElement('span'); s.className = 'rv-ans ' + (x.ok ? 'ok' : 'bad');
+    s.innerHTML = '<b class="rv-n">' + n + '</b>' + (x.your ? esc(x.your) : '<i>bỏ trống</i>') + (x.ok ? ' ✔' : ' ✘ <span class="rv-key">→ ' + esc(x.key) + '</span>');
+    el.parentNode.replaceChild(s, el);
+  });
+  window.scrollTo(0, 0);
+  document.getElementById('rvBack').onclick = function () { document.body.classList.remove('reviewing'); renderList(); };
 }
 
 /* ================= WRITING & SPEAKING (IELTS) ================= */

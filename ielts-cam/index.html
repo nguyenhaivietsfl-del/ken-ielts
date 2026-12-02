@@ -1153,6 +1153,8 @@ function openReview(id) {
   var card = allTests.filter(function (x) { return x.id === base; })[0] || {};
   overlay(true, 'Đang mở bài làm…');
   (card.custom ? api('get', { id: base }).then(function (r) { return r.test; }) : getJSON('data/tests/' + base + '.json')).then(function (t) {
+    return getJSON('data/scripts/' + base + '.json').then(function (sc) { (t.parts || []).forEach(function (p, i) { if (!p.script && sc && sc[i]) p.script = sc[i]; }); return t; }, function () { return t; });
+  }).then(function (t) {
     overlay(false);
     renderReview(k != null && k >= 0 ? partOf(t, k) : t, rec);
   }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
@@ -1176,7 +1178,7 @@ function renderReview(t, rec) {
     if (isR && p.passage) html += '<details class="rv-pass"' + (t.parts.length === 1 ? ' open' : '') + '><summary>📖 Bài đọc</summary><article class="hlz rv-art">' + p.passage + '</article></details>';
     html += '<div class="qwrap hlz rv-q" data-part="' + i + '">' + qh + '</div>';
     var sc = p.script || p.tapescript || p.transcript || (t.scripts && t.scripts[i]);
-    if (!isR) html += '<details class="rv-script"' + (sc ? '' : '') + '><summary>📄 Tapescript ' + esc(p.title || ('Part ' + (i + 1))) + '</summary>' + (sc ? '<div class="hlz rv-tape">' + (/<\w/.test(sc) ? sc : esc(sc).replace(/\n/g, '<br>')) + '</div>' : '<p class="muted">Tapescript của phần này đang được cập nhật.</p>') + '</details>';
+    if (!isR) html += '<details class="rv-script"' + (sc ? '' : '') + '><summary>📄 Tapescript ' + esc(p.title || ('Part ' + (i + 1))) + '</summary>' + (sc ? '<div class="hlz rv-tape">' + (/<\w/.test(sc) ? sc : esc(sc).replace(/^([A-Z][A-Z .'’]{1,24}):/gm, '<b>$1:</b>').replace(/\n/g, '<br>')) + '</div>' : '<p class="muted">Tapescript của phần này đang được cập nhật.</p>') + '</details>';
     html += '</div>';
   });
   app.innerHTML = html + '</section>';

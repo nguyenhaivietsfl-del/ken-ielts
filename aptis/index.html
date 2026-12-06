@@ -98,7 +98,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);
 .passage{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.7}
 .pcard{background:#fffdf7;border:1px solid #efe6cf;border-radius:14px;padding:12px 15px;margin-bottom:10px}
 .pcard b.pl{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font-family:'Be Vietnam Pro';font-size:14px;margin-right:8px}
-.two{display:grid;gap:16px}@media(min-width:900px){.two{grid-template-columns:1.1fr 1fr;align-items:start}.two>.stick{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto}}
+.two{display:grid;gap:14px}
+.two>.pane{min-width:0}
+.pane .ph{position:sticky;top:-1px;z-index:2;background:inherit;font:700 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--brand2);padding:6px 2px;margin:-2px 0 6px}
+@media(min-width:700px){.two{grid-template-columns:1.15fr 1fr;align-items:start}.two>.pane{position:sticky;top:112px;height:calc(100vh - 124px);height:calc(100dvh - 124px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);padding-right:6px}.two>.pane.passage{background:#fffdf7;border:1px solid #efe6cf;border-radius:14px;padding:10px 14px}.two>.pane.passage .pcard{background:transparent;border:0;border-bottom:1px dashed #e6dcc2;border-radius:0;padding:10px 2px}}
+@media(max-width:699px){.two>.pane.passage{max-height:46vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:2px solid #efe6cf;border-radius:14px;padding:8px 10px;background:#fffdf7}}
 .order-pool,.order-list{display:flex;flex-direction:column;gap:7px}
 .osent{border:1.5px dashed var(--line);background:#fff;border-radius:11px;padding:9px 12px;cursor:pointer;text-align:left;font:inherit;font-size:15px;color:var(--ink)}
 .osent.placed{border-style:solid;border-color:#c9bdf1;background:#f6f3ff}
@@ -436,14 +440,37 @@ function setTimer(sec, onEnd) {
 }
 function stopAll() { clearInterval(TM); AUD.stop(); SP.abort(); $('#timer').classList.add('hidden'); }
 
-/* ---------- vi phạm: chỉ cảnh báo ---------- */
-document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState !== 'hidden' || !X || X.done || isPV()) return;
-  if (X.cur === 'S') return;
-  X.viol = (X.viol || 0) + 1; LS.set('kap_viol', LS.get('kap_viol', 0) + 1); save();
-  var b = $('#warnbar'); b.textContent = '⚠️ Em vừa rời khỏi trang làm bài (' + X.viol + ' lần). Hãy tập trung như khi thi thật nhé!'; b.classList.remove('hidden');
-  setTimeout(function () { b.classList.add('hidden'); }, 6000);
+/* ---------- vi phạm: rời tab, chuyển cửa sổ, chia đôi / thu nhỏ màn hình ---------- */
+var MON = { last: 0, split: false };
+function monOn() { return X && !X.done && !isPV() && X.cur !== 'S'; }
+function isTyping() { var a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|submit)$/i.test(a.type))); }
+function isTouchDev() { return /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)); }
+function isSplit() {
+  if (/iPhone|iPod/.test(navigator.userAgent)) return false;                  /* iPhone không chia đôi được */
+  if (window.visualViewport && visualViewport.scale > 1.05) return MON.split;  /* đang phóng to */
+  if (isTyping()) return MON.split;                                            /* bàn phím ảo */
+  var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
+  var sw = land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  var w = document.documentElement.clientWidth || window.innerWidth;
+  var hh = window.innerHeight, sh = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+  return sw > 0 && (w / sw < 0.62 || (!isTouchDev() && sh > 0 && hh / sh < 0.45));
+}
+function violation(kind) {
+  if (!monOn()) return;
+  var now = Date.now(); if (now - MON.last < 2000) return; MON.last = now;
+  X.viol = (X.viol || 0) + 1; X.violLog = X.violLog || []; X.violLog.push(kind);
+  LS.set('kap_viol', LS.get('kap_viol', 0) + 1); save();
+  var b = $('#warnbar'); b.textContent = '⚠️ Vi phạm: ' + kind + ' (' + X.viol + ' lần). Không thoát tab, không chia đôi hay thu nhỏ màn hình khi làm bài – giáo viên sẽ thấy số lần vi phạm!'; b.classList.remove('hidden');
+  clearTimeout(MON.tb); MON.tb = setTimeout(function () { if (!isSplit()) b.classList.add('hidden'); }, 7000);
+}
+function checkSplit() { if (!monOn()) { MON.split = false; return; } var sp = isSplit(); if (sp && !MON.split) violation('Chia đôi / thu nhỏ màn hình'); MON.split = sp; if (sp) { var b = $('#warnbar'); b.textContent = '⚠️ Màn hình đang bị chia đôi / thu nhỏ – hãy mở rộng toàn màn hình để làm bài!'; b.classList.remove('hidden'); } }
+document.addEventListener('visibilitychange', function () { if (document.hidden) violation('Rời trang / chuyển tab / thu nhỏ cửa sổ'); });
+window.addEventListener('blur', function () {
+  if (isTouchDev()) return; /* điện thoại, iPad: chỉ tính khi rời trang hoặc chia đôi */
+  setTimeout(function () { if (!document.hidden && !document.hasFocus() && !isTyping()) violation('Chuyển sang cửa sổ / ứng dụng khác'); }, 400);
 });
+window.addEventListener('resize', function () { clearTimeout(MON.rt); MON.rt = setTimeout(checkSplit, 500); });
+setInterval(checkSplit, 3000);
 
 /* ---------- AUDIO: mỗi bài nghe tối đa 2 lần ---------- */
 var AUD = (function () {
@@ -581,13 +608,15 @@ function renderPart(p, t) {
     });
   }
   if (p === 'R3') {
-    h += '<div class="instr">' + esc(t.R3.instr) + '</div><div class="two"><div class="stick passage">' + (t.R3.topic ? '<h3>' + esc(t.R3.topic) + '</h3>' : '') + t.R3.paras.map(function (x) { return '<div class="pcard"><b class="pl">' + x[0] + '</b>' + esc(x[1]) + '</div>'; }).join('') + '</div><div>';
+    h += '<div class="instr">' + esc(t.R3.instr) + '</div><div class="two"><div class="pane passage"><div class="ph">📖 Bài đọc – cuộn trong khung này</div>' + (t.R3.topic ? '<h3>' + esc(t.R3.topic) + '</h3>' : '') + t.R3.paras.map(function (x) { return '<div class="pcard"><b class="pl">' + x[0] + '</b>' + esc(x[1]) + '</div>'; }).join('') + '</div><div class="pane"><div class="ph">✍️ Câu hỏi</div>';
     t.R3.qs.forEach(function (q) { h += '<div class="q"><div class="qt"><span class="qn">' + q.n + '</span>' + esc(q.q) + '</div>' + sel('R3.' + q.n, t.R3.paras.map(function (x) { return 'Person ' + x[0]; }), '– Chọn người –') + '</div>'; });
     h += '</div></div>';
   }
   if (p === 'R4') {
-    h += '<div class="instr">' + esc(t.R4.instr || 'Choose the best heading for each paragraph.') + '</div><div class="two"><div class="stick"><h3>' + esc(t.R4.topic) + '</h3><div class="heads">' + t.R4.heads.map(function (x) { return '<div><b>' + x[0] + '</b> &nbsp;' + esc(x[1]) + '</div>'; }).join('') + '</div></div><div class="passage">';
-    t.R4.paras.forEach(function (x) { h += '<div class="pcard"><div style="margin-bottom:8px;font-family:\'Be Vietnam Pro\'"><b class="pl">' + x[0] + '</b>' + sel('R4.' + x[0], t.R4.heads.map(function (z) { return z[1]; }), '– Chọn tiêu đề –', 'inl') + '</div>' + esc(x[1]) + '</div>'; });
+    h += '<div class="instr">' + esc(t.R4.instr || 'Choose the best heading for each paragraph.') + '</div><div class="two"><div class="pane passage"><div class="ph">📖 Bài đọc – cuộn trong khung này</div>' + (t.R4.topic ? '<h3>' + esc(t.R4.topic) + '</h3>' : '') + (t.R4.ex ? '<div class="pcard" style="background:#f3f7ff;border-color:#cfdcf5"><b class="pl">0</b><b style="color:var(--brand2)">Đoạn mẫu – đáp án ' + esc(t.R4.ex.head) + '</b><br>' + esc(t.R4.ex.text) + '</div>' : '');
+    t.R4.paras.forEach(function (x) { h += '<div class="pcard"><b class="pl">' + x[0] + '</b>' + esc(x[1]) + '</div>'; });
+    h += '</div><div class="pane"><div class="ph">🏷 Tiêu đề (Headings)</div><div class="heads" style="margin-bottom:14px">' + t.R4.heads.map(function (x) { return '<div><b>' + x[0] + '</b> &nbsp;' + esc(x[1]) + '</div>'; }).join('') + '</div><div class="ph">✍️ Chọn tiêu đề cho từng đoạn</div>';
+    t.R4.paras.forEach(function (x) { h += '<div class="q" style="padding:10px 12px"><div class="qt" style="margin-bottom:6px"><span class="qn">' + x[0] + '</span>Paragraph ' + x[0] + '</div>' + sel('R4.' + x[0], t.R4.heads.map(function (z) { return z[1]; }), '– Chọn tiêu đề –') + '</div>'; });
     h += '</div></div>';
   }
   if (p === 'L1') {
@@ -832,7 +861,7 @@ function finish() {
       else { var mt = '', rt = ''; try { mt = optText(p, it.k, it.mine, t); rt = optText(p, it.k, it.right, t); } catch (e) {} answers.push((it.ok ? '✓ ' : '✗ ') + lab + ': HS ' + (it.mine == null || it.mine === '' ? '(bỏ trống)' : it.mine + (mt && mt !== it.mine ? ' – ' + String(mt).slice(0, 80) : '')) + (it.ok ? '' : ' · Đúng ' + it.right + (rt && rt !== it.right ? ' – ' + String(rt).slice(0, 80) : ''))); }
     });
   });
-  KT.ev('APTIS ' + labelOf(X.key), pctAll, summary + (X.viol ? ' · ⚠️ rời trang ' + X.viol + ' lần' : ''), wrongs, (X.res.R || {}).cefr || '', answers);
+  KT.ev('APTIS ' + labelOf(X.key), pctAll, summary + (X.viol ? ' · ⚠️ vi phạm ' + X.viol + ' lần' + (X.violLog ? ' (' + X.violLog.slice(-8).join('; ') + ')' : '') : ''), wrongs, (X.res.R || {}).cefr || '', answers);
   saveDone(null, summary);
   showResult();
 }

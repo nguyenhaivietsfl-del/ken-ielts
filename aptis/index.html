@@ -442,7 +442,7 @@ function stopAll() { clearInterval(TM); AUD.stop(); SP.abort(); $('#timer').clas
 
 /* ---------- vi phạm: rời tab, chuyển cửa sổ, chia đôi / thu nhỏ màn hình ---------- */
 var MON = { last: 0, split: false };
-function monOn() { return X && !X.done && !isPV() && X.cur !== 'S'; }
+function monOn() { return X && !X.done && X.cur !== 'S'; }
 function isTyping() { var a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/^(button|checkbox|radio|submit)$/i.test(a.type))); }
 function isTouchDev() { return /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)); }
 function isSplit() {

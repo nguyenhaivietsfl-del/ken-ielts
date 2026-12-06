@@ -534,7 +534,7 @@ if (!UNITS.length) app.innerHTML = '<div class="card">Không tải được dữ
 /* ===== GIÁM SÁT: không được rời tab / chuyển ứng dụng khi đang học (chỉ cảnh báo, ghi vào báo cáo) ===== */
 (function () {
   var away = false, isTouch = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
-  function active() { return !!(student && S && student.sid !== '__teacher__' && document.querySelector('#quit')); }
+  function active() { return !!(student && S && document.querySelector('#quit')); }
   function typing() { var a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
   function warn(kind) {
     if (!S) return; var d = day(); d.viol = (d.viol || 0) + 1; S.data.violTotal = (S.data.violTotal || 0) + 1; S.save(); if (window.KT) KT.ev('viol', kind);

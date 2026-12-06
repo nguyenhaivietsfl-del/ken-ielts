@@ -356,7 +356,17 @@ function subOf(c, k) {
 
 /* ---------- bắt đầu bài ---------- */
 var X = null; /* phiên làm bài hiện tại */
-function loadTest(id) { return CACHE[id] ? Promise.resolve(CACHE[id]) : getJSON('data/' + id + '.json').then(function (t) { t.K = dec(t.k); CACHE[id] = t; return t; }); }
+function loadTest(id) { return CACHE[id] ? Promise.resolve(CACHE[id]) : getJSON('data/' + id + '.json').then(function (t) { t.K = dec(t.k); fixR2(t); CACHE[id] = t; return t; }); }
+/* Reading Part 2: như đề APTIS thật – câu đầu tiên là câu mẫu (cho sẵn), chỉ sắp xếp các câu còn lại */
+function fixR2(t) {
+  if (!t.R2 || !t.R2.texts) return;
+  t.R2.texts.forEach(function (x, i) {
+    var key = (t.K.ans || {})['R2.' + (i + 1)];
+    if (x.first || !key || !key.a || key.a.length < 3) return;
+    var l = key.a[0], s = x.sents.filter(function (z) { return z[0] === l; })[0]; if (!s) return;
+    x.first = s[1]; x.sents = x.sents.filter(function (z) { return z[0] !== l; }); key.a = key.a.slice(1);
+  });
+}
 function start(key) {
   var id = key.split('|')[0], what = key.split('|')[1];
   overlay(true, 'Đang mở đề…');
@@ -541,8 +551,8 @@ function renderPart(p, t) {
   if (p === 'R2') {
     t.R2.texts.forEach(function (x, i) {
       var k = 'R2.' + (i + 1), ord = X.ans[k] || [];
-      h += '<div class="q"><div class="qt">Text ' + (i + 1) + (x.topic ? ' · ' + esc(x.topic) : '') + '</div><div class="instr" style="margin-bottom:10px">' + esc(x.instr || 'Put the sentences in the right order.') + ' <i>Chạm vào câu ở khung dưới theo đúng thứ tự; chạm vào câu đã xếp để bỏ ra.</i></div>';
-      h += '<div class="order-list" data-k="' + k + '">' + (x.first ? '<div class="osent given"><span class="on">1</span>' + esc(x.first) + '</div>' : '');
+      h += '<div class="q"><div class="qt">Text ' + (i + 1) + (x.topic ? ' · ' + esc(x.topic) : '') + '</div><div class="instr" style="margin-bottom:10px">' + esc(x.instr || 'Put the sentences in the right order.') + ' <i>Câu 1 là <b>câu mẫu</b> cho sẵn (giống đề thi thật). Chạm vào các câu ở khung dưới theo đúng thứ tự tiếp theo; chạm vào câu đã xếp để bỏ ra.</i></div>';
+      h += '<div class="order-list" data-k="' + k + '">' + (x.first ? '<div class="osent given"><span class="on">1</span><b style="color:var(--brand2)">Câu mẫu (Example):</b> ' + esc(x.first) + '</div>' : '');
       ord.forEach(function (l, j) { var s = x.sents.filter(function (z) { return z[0] === l; })[0]; if (s) h += '<button type="button" class="osent placed" data-rm="' + l + '"><span class="on">' + (j + (x.first ? 2 : 1)) + '</span>' + esc(s[1]) + '</button>'; });
       h += '</div><div class="muted small" style="margin:10px 0 6px">Câu chưa xếp:</div><div class="order-pool" data-k="' + k + '">';
       x.sents.forEach(function (s) { if (ord.indexOf(s[0]) < 0) h += '<button type="button" class="osent" data-add="' + s[0] + '">' + esc(s[1]) + '</button>'; });
@@ -851,7 +861,7 @@ function reviewItem(p, it, t) {
     var i = +it.k.split('.')[1] - 1, tx = t.R2.texts[i];
     var txt = function (l) { var s = tx.sents.filter(function (z) { return z[0] === l; })[0]; return s ? s[1] : ''; };
     return '<div class="rv ' + (it.ok ? 'ok' : 'no') + '"><b>Text ' + (i + 1) + '</b> · ' + it.pts + '/' + it.of + ' vị trí đúng<div class="ans">Em xếp: <b class="' + (it.ok ? 'good' : 'wrong') + '">' + (it.mine.length ? it.mine.join(' – ') : '—') + '</b> · Đáp án: <b class="good">' + it.right.join(' – ') + '</b></div>' +
-      '<ol style="margin:6px 0 0 0;padding-left:22px;font-size:14.5px">' + (tx.first ? '<li>' + esc(tx.first) + ' <i>(given)</i></li>' : '') + it.right.map(function (l) { return '<li><b>' + l + '.</b> ' + esc(txt(l)) + '</li>'; }).join('') + '</ol>' + (it.ex ? '<div class="ex">💡 ' + esc(it.ex) + '</div>' : '') + '</div>';
+      '<ol style="margin:6px 0 0 0;padding-left:22px;font-size:14.5px">' + (tx.first ? '<li>' + esc(tx.first) + ' <i>(câu mẫu – cho sẵn)</i></li>' : '') + it.right.map(function (l) { return '<li><b>' + l + '.</b> ' + esc(txt(l)) + '</li>'; }).join('') + '</ol>' + (it.ex ? '<div class="ex">💡 ' + esc(it.ex) + '</div>' : '') + '</div>';
   }
   return '<div class="rv ' + (it.ok ? 'ok' : 'no') + '"><b>' + esc(it.k.split('.').slice(1).join('.')) + '.</b> ' + blank(qText(p, it.k, t)) +
     '<div class="ans">' + (it.ok ? '<span class="good">✓ ' + esc(optText(p, it.k, it.mine, t)) + '</span>' : 'Em chọn: <span class="wrong">' + esc(optText(p, it.k, it.mine, t)) + '</span> · Đáp án: <span class="good">' + esc(optText(p, it.k, it.right, t)) + '</span>') + '</div>' +

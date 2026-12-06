@@ -194,7 +194,7 @@ var PART = {
   S2: { sk: 'S', name: 'Speaking Part 2', desc: 'Describe a photo – 3 câu × 45 giây', min: 4 },
   S3: { sk: 'S', name: 'Speaking Part 3', desc: 'Compare two photos – 3 câu × 45 giây', min: 4 },
   S4: { sk: 'S', name: 'Speaking Part 4', desc: '1 phút chuẩn bị + 2 phút nói', min: 4 },
-  W1: { sk: 'W', name: 'Writing Part 1', desc: '5 câu trả lời ngắn (1–5 từ)', min: 3 },
+  W1: { sk: 'W', name: 'Writing Part 1', desc: '5 câu trả lời ngắn – mỗi câu là 1 câu hoàn chỉnh, tối đa 8 từ', min: 3 },
   W2: { sk: 'W', name: 'Writing Part 2', desc: 'Đoạn ngắn 20–30 từ', min: 7 },
   W3: { sk: 'W', name: 'Writing Part 3', desc: '3 câu trả lời chat 30–40 từ', min: 10 },
   W4: { sk: 'W', name: 'Writing Part 4', desc: 'Email thân mật ~50 từ + email trang trọng 120–150 từ', min: 30 }
@@ -309,10 +309,11 @@ function renderList() {
 function drawList() {
   LS.set('kap_view', VIEW);
   var H = hist();
-  var tabs = [['full', '📝 Đề đầy đủ (Full test)'], ['skill', '🎯 Theo kỹ năng'], ['part', '🧩 Theo dạng bài']];
+  var tabs = [['full', '📝 Đề đầy đủ (Full test)'], ['skill', '🎯 Theo kỹ năng'], ['part', '🧩 Theo dạng bài'], ['done', '📂 Bài đã làm (' + LS.get('kap_done', []).length + ')']];
   var h = '<div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><span class="eyebrow">Xin chào, ' + esc(student.name.split(' ').pop()) + '</span><h2 style="margin-top:10px">Chọn bài để luyện</h2></div><a class="btn accent" href="tu-vung/">📚 Luyện từ vựng giáo trình (953 từ)</a></div>' +
     '<div class="seg">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (VIEW.tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
   if (VIEW.tab === 'skill') h += '<div class="chips"><span class="lab">Kỹ năng:</span>' + ORDER.map(function (k) { return '<button data-skill="' + k + '" class="' + (VIEW.skill === k ? 'on' : '') + '">' + SK[k].icon + ' ' + SK[k].short + '</button>'; }).join('') + '</div>';
+  if (VIEW.tab === 'done') return doneList(h);
   if (VIEW.tab === 'part') {
     h += ORDER.map(function (k) { return '<div class="chips"><span class="lab">' + SK[k].icon + ' ' + SK[k].short + ':</span>' + SK[k].parts.map(function (p) { return '<button data-part="' + p + '" class="' + (VIEW.part === p ? 'on' : '') + '">' + (p === 'G' ? 'Grammar' : p === 'V' ? 'Vocabulary' : 'Part ' + p.charAt(1)) + '</button>'; }).join('') + '</div>'; }).join('');
     h += '<p class="muted small" style="margin:6px 0 0">' + PART[VIEW.part].name + ' – ' + PART[VIEW.part].desc + ' · ⏱ ' + PART[VIEW.part].min + ' phút</p>';
@@ -356,6 +357,26 @@ function subOf(c, k) {
 
 /* ---------- bắt đầu bài ---------- */
 var X = null; /* phiên làm bài hiện tại */
+
+/* ===== 📂 Bài đã làm: lưu bài làm để học sinh xem lại bất cứ lúc nào ===== */
+function saveDone(extra, summary) {
+  try {
+    var c = {}; for (var k in X) if (k !== 't') c[k] = X[k];
+    var js = JSON.stringify(c); if (js.length > 400000) return;
+    var L = LS.get('kap_done', []); L.unshift({ at: Date.now(), key: X.key, id: X.id, label: labelOf(X.key), summary: summary || '', ex: extra || null, X: JSON.parse(js) });
+    for (var n = Math.min(L.length, 40); n > 0; n = Math.floor(n * 0.6)) { try { localStorage.setItem('kap_done', JSON.stringify(L.slice(0, n))); break; } catch (e) {} }
+  } catch (e) {}
+}
+function doneList(h) {
+  var L = LS.get('kap_done', []);
+  h += '<p class="muted small" style="margin:12px 0 0">Tất cả bài em đã nộp được lưu ở đây (40 bài gần nhất, đồng bộ theo email). Bấm <b>Xem lại</b> để xem lại đáp án em chọn, đáp án đúng, lời giải/audio script và bài viết của em.</p>';
+  if (!L.length) h += '<div class="empty">Em chưa nộp bài nào.</div>';
+  else h += '<div class="tests">' + L.map(function (e, i) { var d = new Date(e.at); return '<div class="tcard"><span class="tag">' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + '</span><h3>' + esc(e.label) + '</h3>' + (e.summary ? '<span class="badge">' + esc(e.summary) + '</span>' : '') + '<button class="btn primary" data-rv="' + i + '">🔎 Xem lại bài làm</button></div>'; }).join('') + '</div>';
+  app.innerHTML = h;
+  $$('[data-tab]').forEach(function (b) { b.onclick = function () { VIEW.tab = b.dataset.tab; drawList(); }; });
+  $$('[data-lv]').forEach(function (b) { b.onclick = function () { VIEW.level = b.dataset.lv; drawList(); }; });
+  $$('[data-rv]').forEach(function (b) { b.onclick = function () { var e = L[+b.dataset.rv]; app.innerHTML = '<div class="loading">Đang mở bài làm…</div>'; loadTest(e.id).then(function (t) { X = JSON.parse(JSON.stringify(e.X)); X.t = t; X.done = true; X.review = true; showResult(); window.scrollTo(0, 0); }).catch(function (er) { toast('Không mở được: ' + er.message); drawList(); }); }; });
+}
 function loadTest(id) { return CACHE[id] ? Promise.resolve(CACHE[id]) : getJSON('data/' + id + '.json').then(function (t) { t.K = dec(t.k); fixR2(t); CACHE[id] = t; return t; }); }
 /* Reading Part 2: như đề APTIS thật – câu đầu tiên là câu mẫu (cho sẵn), chỉ sắp xếp các câu còn lại */
 function fixR2(t) {
@@ -596,8 +617,8 @@ function renderPart(p, t) {
     });
   }
   if (p === 'W1') {
-    h += '<div class="instr">' + esc(t.W1.instr) + '</div>';
-    t.W1.qs.forEach(function (q, i) { var k = 'W1.' + (i + 1); h += '<div class="q"><div class="qt"><span class="qn">' + (i + 1) + '</span>' + esc(q) + '</div><input data-w="' + k + '" value="' + esc(X.ans[k] || '') + '" placeholder="1–5 words" autocapitalize="sentences"><div class="wc" data-wc="' + k + '" data-r="1-5"></div></div>'; });
+    h += '<div class="instr">' + esc(String(t.W1.instr).replace(/\(?\s*1\s*[–-]\s*5 words\s*\)?/, '').replace(/\s+\./, '.').trim()) + '<br><b>✍️ Trả lời mỗi tin nhắn bằng 1 câu hoàn chỉnh (có chủ ngữ + động từ), tối đa 8 từ.</b> Không viết cụm từ/từ đơn lẻ. VD: <i>What is your favourite country?</i> → <i>My favourite country is Japan.</i></div>';
+    t.W1.qs.forEach(function (q, i) { var k = 'W1.' + (i + 1); h += '<div class="q"><div class="qt"><span class="qn">' + (i + 1) + '</span>' + esc(q) + '</div><input data-w="' + k + '" value="' + esc(X.ans[k] || '') + '" placeholder="A complete sentence (max 8 words)" autocapitalize="sentences"><div class="wc" data-wc="' + k + '" data-r="3-8"></div></div>'; });
   }
   if (p === 'W2') {
     h += '<div class="instr">Writing Part 2 · Write <b>20–30 words</b>. Use sentences.</div><div class="q"><div class="qt">' + esc(t.W2.prompt) + '</div><textarea data-w="W2" placeholder="Write 20–30 words…">' + esc(X.ans.W2 || '') + '</textarea><div class="wc" data-wc="W2" data-r="20-30"></div></div>';
@@ -616,7 +637,7 @@ function bindPart(p, t) {
   var root = $('#pbody');
   $$('input[type=radio]', root).forEach(function (r) { r.onchange = function () { X.ans[r.name] = r.value; save(); $$('input[name="' + r.name + '"]', root).forEach(function (z) { z.parentNode.classList.toggle('sel', z.checked); }); updTabs(); }; });
   $$('select[data-k]', root).forEach(function (s) { s.onchange = function () { X.ans[s.dataset.k] = s.value; save(); updTabs(); }; });
-  $$('[data-w]', root).forEach(function (el) { var upd = function () { X.ans[el.dataset.w] = el.value; var c = $('[data-wc="' + el.dataset.w + '"]', root); if (c) { var n = wc(el.value), r = c.dataset.r.split('-'); c.textContent = n + ' từ (yêu cầu ' + r[0] + '–' + r[1] + ')'; c.classList.toggle('bad', n && (n < +r[0] || n > +r[1] + 10)); } }; el.oninput = function () { upd(); clearTimeout(el._t); el._t = setTimeout(function () { save(); updTabs(); }, 500); }; upd(); el.onpaste = function (e) { if (!isPV()) { e.preventDefault(); toast('Không dán văn bản – em tự viết nhé!'); } }; });
+  $$('[data-w]', root).forEach(function (el) { var upd = function () { X.ans[el.dataset.w] = el.value; var c = $('[data-wc="' + el.dataset.w + '"]', root); if (c) { var n = wc(el.value), r = c.dataset.r.split('-'); var w1 = /^W1/.test(el.dataset.w); c.textContent = w1 ? n + ' từ (1 câu hoàn chỉnh, tối đa 8 từ)' + (n > 8 ? ' – quá 8 từ!' : '') : n + ' từ (yêu cầu ' + r[0] + '–' + r[1] + ')'; c.classList.toggle('bad', !!n && (w1 ? n > 8 || n < 3 : n < +r[0] || n > +r[1] + 10)); } }; el.oninput = function () { upd(); clearTimeout(el._t); el._t = setTimeout(function () { save(); updTabs(); }, 500); }; upd(); el.onpaste = function (e) { if (!isPV()) { e.preventDefault(); toast('Không dán văn bản – em tự viết nhé!'); } }; });
   $$('[data-add]', root).forEach(function (b) { b.onclick = function () { var k = b.parentNode.dataset.k; var a = X.ans[k] || []; a.push(b.dataset.add); X.ans[k] = a; save(); $('#pbody').innerHTML = renderPart(p, t); bindPart(p, t); updTabs(); }; });
   $$('[data-rm]', root).forEach(function (b) { b.onclick = function () { var k = b.parentNode.dataset.k; X.ans[k] = (X.ans[k] || []).filter(function (x) { return x !== b.dataset.rm; }); save(); $('#pbody').innerHTML = renderPart(p, t); bindPart(p, t); updTabs(); }; });
   AUD.bind(root);
@@ -664,7 +685,7 @@ function betweenSections() {
 /* ---------- WRITING: nộp + AI chấm ---------- */
 function writingTasks(code, t) {
   var parts = partsOf(code), out = [];
-  if (parts.indexOf('W1') >= 0) out.push({ label: 'Part 1 – Word-level writing (5 short answers, 1–5 words each)', prompt: t.W1.instr + '\n' + t.W1.qs.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n'), answer: t.W1.qs.map(function (q, i) { return (i + 1) + '. ' + (X.ans['W1.' + (i + 1)] || ''); }).join('\n') });
+  if (parts.indexOf('W1') >= 0) out.push({ label: 'Part 1 – Word-level writing (5 short answers). TEACHER RULE: each answer must be ONE COMPLETE SENTENCE with a subject and a verb, maximum 8 words (e.g. "My favourite country is Japan."). Single words or loose phrases (e.g. "Japan", "with friends") do NOT fulfil the task and must lose marks; answers over 8 words also lose marks', prompt: t.W1.instr + '\n' + t.W1.qs.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n'), answer: t.W1.qs.map(function (q, i) { return (i + 1) + '. ' + (X.ans['W1.' + (i + 1)] || ''); }).join('\n') });
   if (parts.indexOf('W2') >= 0) out.push({ label: 'Part 2 – Short text writing (20–30 words)', prompt: t.W2.prompt, answer: X.ans.W2 || '' });
   if (parts.indexOf('W3') >= 0) out.push({ label: 'Part 3 – Three written responses in a chat room (30–40 words each)', prompt: t.W3.instr + '\n' + t.W3.qs.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n'), answer: t.W3.qs.map(function (q, i) { return (i + 1) + '. ' + (X.ans['W3.' + (i + 1)] || ''); }).join('\n\n') });
   if (parts.indexOf('W4') >= 0) out.push({ label: 'Part 4 – Informal email (about 50 words) + formal email (120–150 words)', prompt: t.W4.notice.join('\n') + '\n\nTask 1: ' + (t.W4.tasks[0] || '') + '\nTask 2: ' + (t.W4.tasks[1] || ''), answer: 'EMAIL 1 (informal):\n' + (X.ans['W4.1'] || '') + '\n\nEMAIL 2 (formal):\n' + (X.ans['W4.2'] || '') });
@@ -812,6 +833,7 @@ function finish() {
     });
   });
   KT.ev('APTIS ' + labelOf(X.key), pctAll, summary + (X.viol ? ' · ⚠️ rời trang ' + X.viol + ' lần' : ''), wrongs, (X.res.R || {}).cefr || '', answers);
+  saveDone(null, summary);
   showResult();
 }
 function showResult() {
@@ -931,7 +953,7 @@ updateWho();
 if (student) renderList(); else renderInfo();
 if (/[?&]preview=1/.test(location.search)) setTimeout(function () { $('#pvBtn').click(); }, 300);
 </script>
-<script>window.KEN_ACCT={app:'aptis',student:'kap_student',keys:['kap_student','kap_hist','kap_sess_','kap_view','kap_viol'],skip:['kap_q_']};</script>
+<script>window.KEN_ACCT={app:'aptis',student:'kap_student',keys:['kap_student','kap_hist','kap_done','kap_sess_','kap_view','kap_viol'],skip:['kap_q_']};</script>
 <script src="../shared/ken-account.js"></script>
 </body>
 </html>

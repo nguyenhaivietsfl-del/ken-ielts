@@ -165,13 +165,14 @@ function detail(sid) {
     var k = $('#kf', d).value, l = EV.filter(function (e) { return !k || kindOf(e) === k; });
     $('#evs', d).innerHTML = l.length ? l.map(function (e) {
       var kd = kindOf(e), sc = e.score === '' || e.score == null ? '' : '<span class="pill ' + (+e.score >= 80 ? 'p-ok' : 'p-bad') + '">' + e.score + '%</span>';
-      var det = String(e.detail || ''), body = '';
+      var det = String(e.detail || ''), body = '', bl = '';
+      var bi = det.indexOf('Bài làm:\n'); if (bi > -1) { bl = det.slice(bi + 9).trim(); det = det.slice(0, bi).trim(); }
       var parts = det.split('Câu sai:\n'), steps = parts[0].trim(), wr = (parts[1] || '').trim(), rec = null, vl = '';
       var mm = det.match(/KETREC:(\{.*\})\s*$/); if (mm) { try { rec = JSON.parse(mm[1]); } catch (_) {} }
       if (!rec && cur === 'ket' && /Reading & Writing/.test(e.title || '')) { var mw = det.match(/BÀI VIẾT PART 9 \(\d+ từ\): ([\s\S]*?)\n(?:AI \(|Thời gian làm:)/), mp = String(e.id || '').match(/-p9_(\d)$/); rec = { p: 'rw', wt: mw ? mw[1].trim() : '', p9: mp ? +mp[1] : null, p9by: mp ? 'HS tự chọn / AI trên máy HS' : '' }; }
       if (rec || /\nKETREC:|^Thời gian làm:/m.test(wr)) { var ls = wr.split('\n'); vl = ls.filter(function (l) { return /^Thời gian làm:/.test(l); })[0] || ''; wr = ls.filter(function (l) { return /^Câu \d+:/.test(l); }).join('\n'); }
       var nw = wr ? wr.split('\n').length : 0;
-      if (steps) body += '<div class="small mut">' + esc(steps) + '</div>';
+      if (steps) body += steps.length > 400 || steps.split('\n').length > 4 ? '<details open><summary>Chi tiết / bài viết</summary><pre>' + esc(steps) + '</pre></details>' : '<div class="small mut" style="white-space:pre-wrap">' + esc(steps) + '</div>';
       if (vl) body += '<div class="small mut">' + esc(vl) + '</div>';
       if (rec && rec.p === 'rw') {
         var ai = rec.ai, aiT = ai ? 'AI (' + esc(ai.by) + ') chấm: <b>' + ai.mark + '/5</b>\n' + (ai.points || []).map(function (q) { return (q.communicated ? '✅ ' : '❌ ') + esc(q.point); }).join('\n') + (ai.comment_vi ? '\n' + esc(ai.comment_vi) : '') + ((ai.corrections || []).length ? '\nSửa lỗi: ' + ai.corrections.map(function (c) { return '<s>' + esc(c.wrong) + '</s> → ' + esc(c.right); }).join('; ') : '') + (ai.model_answer ? '\nBài mẫu: <i>' + esc(ai.model_answer) + '</i>' : '') : '';
@@ -180,6 +181,7 @@ function detail(sid) {
           (aiT ? '<div class="ai">' + aiT + '</div>' : '') +
           '<div class="row"><button class="btn" data-p9ai="1">🤖 Chấm lại bằng AI</button><span class="small mut">hoặc GV cho điểm:</span><select>' + [0, 1, 2, 3, 4, 5].map(function (n) { return '<option' + (rec.p9 === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select><button class="btn" data-p9save="1">💾 Lưu điểm</button><span class="small msg"></span></div></div>';
       }
+      if (bl) body += '<details><summary>📝 Xem toàn bộ bài làm (' + bl.split('\n').length + ' câu)</summary><pre>' + esc(bl) + '</pre></details>';
       if (wr) body += '<details><summary>Xem ' + nw + ' câu làm sai' + (kd === 'lesson' ? ' (kể cả các lần làm lại)' : '') + '</summary><pre>' + esc(wr) + '</pre></details>';
       return '<div class="ev ' + kd + '"><div class="t">' + esc(e.time) + ' · ' + esc(e.kind) + '</div><div><b>' + esc(e.title) + '</b> ' + sc + (kd === 'result' && e.nWrong === 0 ? ' <span class="pill p-ok">không sai câu nào</span>' : '') + '</div>' + body + '</div>';
     }).join('') : '<div class="empty">Chưa có hoạt động nào.</div>';

@@ -254,9 +254,9 @@ var KT = (function () {
   }
   function sync(ms) { clearTimeout(tm); tm = setTimeout(push, ms || 0); }
   return {
-    ev: function (title, score, detail, wrong, cefrTxt) {
+    ev: function (title, score, detail, wrong, cefrTxt, answers) {
       if (!student || isPV()) return;
-      var a = LS.get(qk(), []); a.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: new Date().toISOString(), kind: 'result', title: title, score: score, nWrong: wrong ? wrong.length : '', wrong: (wrong || []).slice(0, 40), cefr: cefrTxt || '', detail: detail || '' });
+      var a = LS.get(qk(), []); a.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: new Date().toISOString(), kind: 'result', title: title, score: score, nWrong: wrong ? wrong.length : '', wrong: (wrong || []).slice(0, 40), cefr: cefrTxt || '', detail: detail || '', answers: (answers || []).slice(0, 120) });
       LS.set(qk(), a.slice(-200)); sync(600);
     },
     sync: sync
@@ -802,7 +802,16 @@ function finish() {
   X.secs.forEach(function (code) { var r = X.res[code]; if (X.secs.length > 1 && r && SK[code] && !r.skipped) H[X.id + '|' + code] = { t: Date.now(), summary: r.score != null ? r.score + '/50' + (r.cefr ? ' (' + r.cefr + ')' : '') : 'đã nộp', score: r.score }; });
   LS.set('kap_hist', H); LS.del('kap_sess_' + X.key);
   var pctAll = (function () { var o = 0, tt = 0; X.secs.forEach(function (c) { var r = X.res[c]; if (r && r.tot) { o += r.ok; tt += r.tot; } }); return tt ? Math.round(o / tt * 100) : ''; })();
-  KT.ev('APTIS ' + labelOf(X.key), pctAll, summary + (X.viol ? ' · ⚠️ rời trang ' + X.viol + ' lần' : ''), wrongs, (X.res.R || {}).cefr || '');
+  var answers = [];
+  X.secs.forEach(function (code) {
+    var r = X.res[code] || {};
+    if (r.parts) for (var p in r.parts) r.parts[p].items.forEach(function (it) {
+      var lab = (PART[p] ? PART[p].name : p) + ' · ' + it.k.split('.').slice(1).join('.');
+      if (p === 'R2') answers.push((it.ok ? '✓ ' : '✗ ') + lab + ': HS xếp ' + ((it.mine || []).join('-') || '—') + ' · Đúng ' + it.right.join('-') + ' (' + it.pts + '/' + it.of + ')');
+      else { var mt = '', rt = ''; try { mt = optText(p, it.k, it.mine, t); rt = optText(p, it.k, it.right, t); } catch (e) {} answers.push((it.ok ? '✓ ' : '✗ ') + lab + ': HS ' + (it.mine == null || it.mine === '' ? '(bỏ trống)' : it.mine + (mt && mt !== it.mine ? ' – ' + String(mt).slice(0, 80) : '')) + (it.ok ? '' : ' · Đúng ' + it.right + (rt && rt !== it.right ? ' – ' + String(rt).slice(0, 80) : ''))); }
+    });
+  });
+  KT.ev('APTIS ' + labelOf(X.key), pctAll, summary + (X.viol ? ' · ⚠️ rời trang ' + X.viol + ' lần' : ''), wrongs, (X.res.R || {}).cefr || '', answers);
   showResult();
 }
 function showResult() {

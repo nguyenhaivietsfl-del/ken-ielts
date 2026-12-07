@@ -1073,6 +1073,7 @@ function doSubmit(auto, reason) {
       LS.del('kpet_sess_' + current.id);
       var h = LS.get('kpet_hist', {}); h[current.id] = { score: r.score, total: r.total, band: r.band }; LS.set('kpet_hist', h);
       renderResult(r, dur);
+      if (window.KEN_PASS && r.total) KEN_PASS.mount({ app: 'pet', key: current.id, title: current.title || current.id, pct: r.score / r.total * 100, st: student, el: document.querySelector('.result .card') ? document.querySelector('.result .card').firstChild : null });
     }).catch(function (e) {
       submitting = false; overlay(false);
       modal('Chưa nộp được bài', esc(e.message) + '<br>Bài làm vẫn được lưu trên máy. Kiểm tra mạng rồi bấm <b>Nộp lại</b>.', 'Nộp lại', false).then(function () { doSubmit(true); });
@@ -1766,5 +1767,6 @@ route();
 <script src="../shared/ken-config.js?v=20261204b"></script>
 <script>window.KEN_ACCT={app:'pet',student:'ken_student',keys:['ken_student','kpet_'],skip:['kpet_demo_']};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

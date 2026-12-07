@@ -97,7 +97,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}table.t td,table.t th
 /* ================== CẤU HÌNH ================== */
 var CONFIG = {
   LIST_SIZE: 30,          // số từ mỗi bài
-  PASS: 80,               // % tối thiểu để qua mỗi bài tập
+  PASS: 70,               // % tối thiểu để qua mỗi bài tập
   GOALS: [10, 20, 30, 40, 50],
   SCHOOLS: ['Ngoại Ngữ – ĐHTN', 'KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Lớp luyện tập']
 };
@@ -522,6 +522,7 @@ function resultPage(title, score, wrongs, again, extra) {
   app.innerHTML = '<div class="card center"><h2>' + title + '</h2><div class="score ' + (score >= CONFIG.PASS ? 'ok' : 'no') + '" style="margin:14px 0">' + score + '%</div>' + (extra || '') +
     (wrongs.length ? '<div style="text-align:left"><h3>Từ cần xem lại (' + wrongs.length + ')</h3>' + wrongTable(wrongs) + '</div>' : '<p>Không sai câu nào. Xuất sắc! 🌟</p>') +
     '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="home2">← Trang chính</button>' + (again ? '<button class="btn pri" id="again">Làm tiếp</button>' : '') + '</div></div>';
+  if (window.KEN_PASS) KEN_PASS.mount({ app: 'ielts-vocab', key: title.replace(/<[^>]+>/g, ''), title: title.replace(/<[^>]+>/g, ''), pct: score, st: student });
   $('#home2').onclick = renderHome; if (again) $('#again').onclick = again;
 }
 
@@ -709,5 +710,6 @@ KT.sync(2500);
 <footer class="ken-credit" style="text-align:center;font-size:12.5px;line-height:1.5;color:#7a7396;padding:18px 12px 22px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
 <script>window.KEN_ACCT={app:'vocab',student:'kv_student',keys:['kv_'],skip:[]};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

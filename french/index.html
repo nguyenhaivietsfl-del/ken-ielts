@@ -89,7 +89,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}table.t td,table.t th
 <script src="data/words.js"></script>
 <script>
 'use strict';
-var CONFIG = { PASS: 80, GOALS: [1, 2, 3, 4], SCHOOLS: ['Ngoại Ngữ – ĐHTN', 'KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Lớp luyện tập'] };
+var CONFIG = { PASS: 70, GOALS: [1, 2, 3, 4], SCHOOLS: ['Ngoại Ngữ – ĐHTN', 'KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Lớp luyện tập'] };
 var GROUPS = ['A1', 'A2', 'B1', 'WC'];
 var GNAME = { A1: 'A1 – Cơ bản', A2: 'A2 – Sơ cấp', B1: 'B1 – Trung cấp', WC: 'Từ loại thông dụng', ALL: 'Tổng hợp tất cả' };
 var SRS = [0, 1, 2, 4, 7, 15, 30, 60];
@@ -488,6 +488,7 @@ function resultPage(title, score, wrongs, again, extra) {
   app.innerHTML = '<div class="card center"><h2>' + title + '</h2><div class="score ' + (score >= CONFIG.PASS ? 'ok' : 'no') + '" style="margin:14px 0">' + score + '%</div>' + (extra || '') +
     (wrongs.length ? '<div style="text-align:left"><h3>Từ cần xem lại (' + wrongs.length + ')</h3>' + wrongTable(wrongs) + '</div>' : '<p>Không sai câu nào. Excellent ! 🌟</p>') +
     '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="home2">← Trang chính</button>' + (again ? '<button class="btn pri" id="again">Làm tiếp</button>' : '') + '</div></div>';
+  if (window.KEN_PASS) KEN_PASS.mount({ app: 'ielts-french', key: title.replace(/<[^>]+>/g, ''), title: title.replace(/<[^>]+>/g, ''), pct: score, st: student });
   $('#home2').onclick = renderHome; if (again) $('#again').onclick = again;
 }
 
@@ -673,5 +674,6 @@ KT.sync(2500);
 <footer class="ken-credit" style="text-align:center;font-size:12.5px;line-height:1.5;color:#7a7396;padding:18px 12px 22px;max-width:900px;margin:0 auto">Créé par <b>Nguyen Hai Viet</b> – Enseignant à l’École des langues étrangères, Université de Thai Nguyen<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – Document à usage interne</span></footer>
 <script>window.KEN_ACCT={app:'french',student:'kf_student',keys:['kf_'],skip:[]};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

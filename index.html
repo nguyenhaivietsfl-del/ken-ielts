@@ -1100,6 +1100,7 @@ function doSubmit(auto, reason) {
       LS.del('ken_sess_' + current.id);
       var h = LS.get('ken_hist', {}); h[current.id] = { score: r.score, total: r.total, band: r.band, review: r.review || null, answers: sess.answers, at: Date.now(), dur: dur, base: current.baseId || null, k: current.baseId ? current.partNo : null }; LS.set('ken_hist', h);
       renderResult(r, dur);
+      if (window.KEN_PASS && r.total) KEN_PASS.mount({ app: 'ielts', key: current.id, title: current.title || current.id, pct: r.score / r.total * 100, st: student, el: document.querySelector('.result .card') ? document.querySelector('.result .card').firstChild : null });
     }).catch(function (e) {
       submitting = false; overlay(false);
       modal('Chưa nộp được bài', esc(e.message) + '<br>Bài làm vẫn được lưu trên máy. Kiểm tra mạng rồi bấm <b>Nộp lại</b>.', 'Nộp lại', false).then(function () { doSubmit(true); });
@@ -1759,5 +1760,6 @@ route();
 <script src="shared/ken-config.js?v=20261204b"></script>
 <script>window.KEN_ACCT={app:'ielts',student:'ken_student',keys:['ken_student','ken_hist','ken_sess_','ken_split'],skip:['ken_demo_']};</script>
 <script src="shared/ken-account.js"></script>
+<script src="shared/ken-pass.js?v=1"></script>
 </body>
 </html>

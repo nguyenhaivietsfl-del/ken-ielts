@@ -873,7 +873,7 @@ function showResult() {
     return '<div class="sbox" style="--c:' + SK[sk].c + '"><div class="small muted">' + SK[sk].icon + ' ' + esc(nm) + '</div><div class="big">' + main + '</div>' + (r.cefr ? '<span class="cefr">' + r.cefr + '</span>' : '') + (r.tot && SK[code] ? '<div class="small muted">' + r.ok + '/' + r.tot + ' điểm thô</div>' : '') + (r.score == null && (sk === 'W' || sk === 'S') && !r.skipped ? '<div class="small muted">' + (r.ai ? 'AI đã chấm' : 'Chờ giáo viên chấm') + '</div>' : '') + '</div>';
   }).join('') + '</div><p class="small muted">Điểm 0–50 và CEFR là quy đổi tham khảo theo thang APTIS General. G&V không quy đổi CEFR (dùng để hỗ trợ xếp loại các kỹ năng khác).</p>';
   X.secs.forEach(function (code) { h += reviewSection(code); });
-  app.innerHTML = h; window.scrollTo(0, 0);
+  app.innerHTML = h; if (window.KEN_PASS && !X._kp && !X.review) { var _pa = (function () { var o = 0, tt = 0; X.secs.forEach(function (c) { var r = X.res[c]; if (r && r.tot) { o += r.ok; tt += r.tot; } }); return tt ? o / tt * 100 : null; })(); if (_pa != null) { X._kp = 1; KEN_PASS.mount({ app: 'aptis', key: X.key, title: 'APTIS ' + labelOf(X.key), pct: _pa, st: student, el: document.querySelector('.scores') }); } } window.scrollTo(0, 0);
   $('#backList').onclick = function () { X = null; renderList(); };
   AUD.bind(app);
 }
@@ -984,5 +984,6 @@ if (/[?&]preview=1/.test(location.search)) setTimeout(function () { $('#pvBtn').
 </script>
 <script>window.KEN_ACCT={app:'aptis',student:'kap_student',keys:['kap_student','kap_hist','kap_done','kap_sess_','kap_view','kap_viol'],skip:['kap_q_']};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

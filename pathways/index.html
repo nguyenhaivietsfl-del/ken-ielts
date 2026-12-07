@@ -144,7 +144,7 @@ table.t tr:nth-child(even) td{background:#fdfaff}
 <script src="data/units.js"></script>
 <script>
 'use strict';
-var CONFIG = { PASS: 80, DAYS_PER_UNIT: 21, GOALS: [1, 2, 3], SCHOOLS: ['KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Ngoại Ngữ – ĐHTN', 'Lớp luyện tập'] };
+var CONFIG = { PASS: 70, DAYS_PER_UNIT: 21, GOALS: [1, 2, 3], SCHOOLS: ['KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Ngoại Ngữ – ĐHTN', 'Lớp luyện tập'] };
 var GRADES = [1, 2, 3];
 var GN = { 1: 'ENGLISH 1A', 2: 'ENGLISH 2A', 3: 'ENGLISH 3A' };
 
@@ -460,6 +460,7 @@ function resultPage(title, score, wrongs, again, extra, back) {
   window.scrollTo(0, 0); updateWho();
   app.innerHTML = '<div class="card center"><h2>' + title + '</h2><div class="score ' + (score >= CONFIG.PASS ? 'ok' : 'no') + '" style="margin:14px 0">' + score + '%</div>' + (extra || '') + (wrongs.length ? '<div style="text-align:left"><h3>Cần xem lại (' + wrongs.length + ')</h3>' + wrongTable(wrongs) + '</div>' : '<p>Không sai câu nào. Xuất sắc! 🌟</p>') +
     '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="home2">← Quay lại</button>' + (again ? '<button class="btn pri" id="again">Làm lại</button>' : '') + '</div></div>';
+  if (window.KEN_PASS) KEN_PASS.mount({ app: 'ielts-pathways', key: title.replace(/<[^>]+>/g, ''), title: title.replace(/<[^>]+>/g, ''), pct: score, st: student });
   $('#home2').onclick = back || renderHome; if (again) $('#again').onclick = again;
 }
 function mixedItems(words, grams, n) {
@@ -646,5 +647,6 @@ function confetti() { var c = ['#f472b6', '#a78bfa', '#60a5fa', '#34d399', '#fbb
 <footer class="ken-credit" style="text-align:center;font-size:12.5px;line-height:1.5;color:#7a7396;padding:18px 12px 22px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
 <script>window.KEN_ACCT={app:'path',student:'kp_student',keys:['kp_'],skip:[]};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

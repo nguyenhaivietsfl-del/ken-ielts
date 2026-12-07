@@ -327,7 +327,9 @@ var CONFIG = {
   SCHOOLS: ['Ngoại Ngữ – ĐHTN', 'KEN CLASSES', 'VÕ NGUYÊN GIÁP', 'THPT TỨC TRANH', 'Lớp luyện tập'],
   READING_MINUTES: 45,          // Reading PET: 45 phút
   READING_LOCK_MIN: 35,         // chỉ được nộp sớm sau 35 phút (0 = nộp lúc nào cũng được)
-  LISTEN_EXTRA_SEC: 120,       // Listening: thêm 2 phút kiểm tra sau khi audio kết thúc
+  LISTEN_EXTRA_SEC: 120,
+  PART_EXTRA_SEC: 60,           // Luyện từng Part nghe: thêm 1 phút sau khi audio kết thúc
+  PART_READ_MIN: [6, 7, 8, 8, 8, 6], // Luyện từng Part đọc: số phút cho Part 1–6       // Listening: thêm 2 phút kiểm tra sau khi audio kết thúc
   MAX_VIOLATIONS: 5,           // số lần thoát tab/chia màn hình thì tự nộp bài (0 = chỉ ghi nhận)
   DEMO_PASSWORD: 'ken2026'
 };
@@ -587,7 +589,8 @@ function loadCatalog() {
 function renderList() {
   setTesting(false); updateWho();
   app.innerHTML = '<div class="list-head"><div><span class="eyebrow">Xin chào, ' + esc(student.name.split(' ').pop()) + '</span><h2 style="margin-top:10px">Chọn đề để luyện</h2></div>' +
-    '<div class="seg" id="seg"><button data-f="all">Tất cả</button><button data-f="Reading">📖 Reading</button><button data-f="Listening">🎧 Listening</button><button data-f="Writing">✍️ Writing</button><button data-f="Speaking">🎤 Speaking</button></div></div>' +
+    '<div class="seg" id="seg"><button data-f="all">Tất cả</button><button data-f="Reading">📖 Reading</button><button data-f="Listening">🎧 Listening</button><button data-f="Writing">✍️ Writing</button><button data-f="Speaking">🎤 Speaking</button><button data-f="parts">🎯 Luyện theo Part</button></div></div>' +
+    '<div class="seg" id="psub" style="margin-top:8px;display:none"></div>' +
     '<div class="toolbar"><input id="q" placeholder="🔍 Tìm đề (VD: Test 3, Succeed…)" value="' + esc(filt.q) + '"><select id="vol"><option value="">Tất cả bộ đề</option></select></div>' +
     '<div id="tests"><div class="loading">Đang tải đề…</div></div>';
   document.getElementById('seg').onclick = function (e) { var b = e.target.closest('button'); if (b) { filt.type = b.getAttribute('data-f'); drawTests(); } };
@@ -602,6 +605,8 @@ function renderList() {
 function volOf(t) { return t.set || (t.custom ? 'Đề giáo viên' : 'Khác'); }
 function drawTests() {
   [].forEach.call(document.querySelectorAll('#seg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-f') === filt.type); });
+  var psb = document.getElementById('psub'); if (psb) psb.style.display = filt.type === 'parts' ? '' : 'none';
+  if (filt.type === 'parts') return drawParts();
   var hist = LS.get('kpet_hist', {}), q = filt.q.trim().toLowerCase();
   var list = allTests.filter(function (t) {
     return (filt.type === 'all' || t.type === filt.type) && (!filt.vol || volOf(t) === filt.vol) && (!q || (t.title + ' ' + t.source).toLowerCase().indexOf(q) > -1);
@@ -622,6 +627,75 @@ function drawTests() {
     }).join('') + '</div>';
   }).join('');
   box.onclick = function (e) { var b = e.target.closest('[data-start]'); if (b) startTest(b.getAttribute('data-start')); };
+}
+
+/* ===== 🎯 LUYỆN THEO PART: Reading 1–6 · Listening 1–4 · Writing 1–2 · Speaking 1–4 ===== */
+var LPARTS = null;
+var PART_INFO = {
+  Reading: [['Part 1', '5 thông báo, tin nhắn ngắn – chọn ý đúng (A/B/C)'], ['Part 2', 'Ghép 5 người với 8 đoạn mô tả'], ['Part 3', 'Bài đọc dài – 5 câu trắc nghiệm'], ['Part 4', 'Điền 5 câu bị lược vào bài (gapped text)'], ['Part 5', 'Đọc điền từ – 6 câu trắc nghiệm'], ['Part 6', 'Đọc điền 6 từ (open cloze)']],
+  Listening: [['Part 1', '7 đoạn ngắn – chọn tranh đúng'], ['Part 2', '6 đoạn hội thoại – trắc nghiệm'], ['Part 3', 'Bài nói – điền 6 thông tin'], ['Part 4', 'Phỏng vấn – 6 câu trắc nghiệm']],
+  Writing: [['Part 1', 'Viết email trả lời (≈100 từ)'], ['Part 2', 'Viết article hoặc story (≈100 từ)']],
+  Speaking: [['Part 1', 'Phỏng vấn về bản thân'], ['Part 2', 'Tả tranh (≈1 phút/tranh)'], ['Part 3', 'Thảo luận tình huống (≈2 phút)'], ['Part 4', 'Trả lời câu hỏi mở rộng chủ đề']]
+};
+function drawParts() {
+  if (!filt.part) filt.part = 'Reading|0';
+  var ps = document.getElementById('psub'), box = document.getElementById('tests');
+  var ic = { Reading: '📖', Listening: '🎧', Writing: '✍️', Speaking: '🎤' }, opts = [];
+  Object.keys(PART_INFO).forEach(function (ty) { PART_INFO[ty].forEach(function (p, k) { opts.push([ty + '|' + k, ic[ty] + ' ' + ty.charAt(0) + (k + 1)]); }); });
+  ps.innerHTML = opts.map(function (o) { return '<button data-p="' + o[0] + '" class="' + (filt.part === o[0] ? 'on' : '') + '" title="' + o[0].replace('|', ' Part ') + '">' + o[1] + '</button>'; }).join('');
+  ps.onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) { filt.part = b.getAttribute('data-p'); drawParts(); } };
+  if (!LPARTS) { box.innerHTML = '<div class="loading">Đang tải…</div>'; getJSON('data/lparts.json').then(function (x) { LPARTS = x || {}; drawParts(); }).catch(function () { LPARTS = {}; drawParts(); }); return; }
+  var a = filt.part.split('|'), type = a[0], k = +a[1], info = PART_INFO[type][k], hist = LS.get('kpet_hist', {}), q = filt.q.trim().toLowerCase();
+  var list = allTests.filter(function (t) { return t.type === type && !t.custom && (type !== 'Listening' || (LPARTS[t.id] && LPARTS[t.id].length === 5)) && (!filt.vol || volOf(t) === filt.vol) && (!q || (t.title + ' ' + t.source).toLowerCase().indexOf(q) > -1); });
+  if (!list.length) { box.innerHTML = '<div class="empty">Chưa có bài phù hợp.</div>'; return; }
+  box.innerHTML = '<h3 class="vol-h">' + ic[type] + ' ' + type + ' ' + info[0] + ' <small>– ' + esc(info[1]) + ' (' + list.length + ' bài)</small></h3><div class="tests">' + list.map(function (t, i) {
+    var pid = t.id + '-P' + (k + 1), h = hist[pid], ip = LS.get('kpet_sess_' + pid, null), lp = (LPARTS || {})[t.id];
+    var time = type === 'Reading' ? CONFIG.PART_READ_MIN[k] + ' phút' : type === 'Listening' ? fmtTime(lp[k + 1] - lp[k]) + ' nghe' : type === 'Writing' ? '20 phút' : 'ghi âm';
+    return '<div class="tcard ' + type + '"><span class="tag ' + type + '">' + ic[type] + ' ' + type + ' ' + info[0] + '</span><h3>' + esc(t.source || t.title) + '</h3>' +
+      '<div class="meta"><span>' + esc(info[1]) + '</span><span>⏱ ' + time + '</span></div>' +
+      (h && h.done ? '<span class="badge">✅ Đã nộp – chờ giáo viên chấm</span>' : h ? '<span class="badge">Lần gần nhất: ' + h.score + '/' + h.total + '</span>' : '') +
+      '<button class="btn ' + (ip ? 'accent' : 'primary') + '" data-pt="' + esc(t.id) + '|' + k + '">' + (ip ? 'Làm tiếp ▶' : h ? 'Làm lại' : 'Bắt đầu') + '</button></div>';
+  }).join('') + '</div>';
+  box.onclick = function (e) { var b = e.target.closest('[data-pt]'); if (!b) return; var x = b.getAttribute('data-pt').split('|'); startPart(x[0], +x[1]); };
+}
+function partOf(t, k) {
+  var c = {}; for (var x in t) c[x] = t[x];
+  var info = PART_INFO[t.type][k];
+  c.baseId = t.id; c.id = t.id + '-P' + (k + 1); c.partNo = k; c.partTitle = t.type + ' ' + info[0];
+  c.title = c.partTitle + ' · ' + (t.source || t.title);
+  if (t.type === 'Reading' || t.type === 'Listening') {
+    var p = t.parts[k]; c.parts = [p]; c.range = [p.nums[0], p.nums[p.nums.length - 1]]; c.count = p.nums.length;
+    if (t.type === 'Reading') c.minutes = CONFIG.PART_READ_MIN[k]; else { var b = LPARTS[t.id]; c.seg = [b[k], b[k + 1]]; c.duration = Math.round(c.seg[1] - c.seg[0]); }
+  } else if (t.type === 'Writing') { c.onlyPart = k + 1; c.minutes = 20; }
+  else c.onlyPart = 'Part ' + (k + 1);
+  return c;
+}
+function startPart(id, k) {
+  var card = allTests.filter(function (x) { return x.id === id; })[0] || { id: id };
+  var pid = id + '-P' + (k + 1), key = 'kpet_sess_' + pid, old = LS.get(key, null), ty = card.type, info = PART_INFO[ty][k];
+  var go = function () {
+    overlay(true, 'Đang mở đề…');
+    getJSON('data/tests/' + id + '.json').then(function (t) {
+      overlay(false);
+      if ((ty === 'Reading' || ty === 'Listening') && !t.parts[k]) throw new Error('Đề này không có ' + info[0]);
+      var c = partOf(t, k);
+      if (ty === 'Writing' || ty === 'Speaking') return startProd(c, key);
+      current = c; sess = LS.get(key, null);
+      var limit = ty === 'Reading' ? c.minutes * 60 : 0;
+      if (sess && sess.end && sess.end < Date.now()) { LS.del(key); sess = null; }
+      if (!sess) sess = { answers: {}, viol: [], start: ty === 'Reading' ? Date.now() : 0, end: limit ? Date.now() + limit * 1000 : 0, audioDone: false };
+      LS.set(key, sess); curPart = 0; renderTest(); if (ty === 'Reading') goFull();
+    }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
+  };
+  if (old) return go();
+  var lp = (LPARTS || {})[id];
+  modal('Luyện theo Part', '<b>' + esc(card.source || card.title) + ' · ' + ty + ' ' + info[0] + '</b><br>' + esc(info[1]) + '<br>' +
+    (ty === 'Reading' ? '⏱ Thời gian <b>' + CONFIG.PART_READ_MIN[k] + ' phút</b>, nộp lúc nào cũng được. Hết giờ bài tự nộp.'
+      : ty === 'Listening' ? '🎧 Chỉ phát đoạn nghe của <b>' + info[0] + '</b>' + (lp ? ' (khoảng ' + fmtTime(lp[k + 1] - lp[k]) + ', mỗi đoạn đọc 2 lần)' : '') + ', <b>một lần</b>, không tua, không dừng. Đeo tai nghe trước khi bắt đầu.'
+      : ty === 'Writing' ? '✍️ Chỉ viết <b>' + info[0] + '</b> (khoảng 100 từ) trong <b>20 phút</b>. Không dán chữ. Bài được chấm bằng AI và gửi giáo viên.'
+      : '🎤 Chỉ luyện <b>' + info[0] + '</b>. Bài nói được ghi âm liên tục và gửi giáo viên. Cho phép dùng micro khi trình duyệt hỏi.') +
+    '<br>🚫 Không chuyển tab, mở ứng dụng khác hay chia đôi màn hình. Mọi lần vi phạm đều được ghi lại.',
+    'Bắt đầu', 'Để sau').then(function (ok) { if (ok) go(); });
 }
 
 function startTest(id) {
@@ -898,7 +972,7 @@ function audioPanel() {
     '<label class="vol">🔊<input type="range" id="aVol" min="0" max="1" step="0.05" value="1"></label>' +
     '<div class="a-bar"><i id="aBar"></i></div></div></div>';
 }
-function audioDur() { return (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (current.duration || 0); }
+function audioDur() { if (current && current.seg) return current.seg[1] - current.seg[0]; return (audioEl && isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (current.duration || 0); }
 function setupAudio() {
   if (audioEl) { audioEl.pause(); audioEl.src = ''; }
   var url = current.audio || '';
@@ -941,13 +1015,14 @@ function setupAudio() {
     var first = !sess.start;
     var off = first ? 0 : (Date.now() - sess.start) / 1000;
     if (!first && off >= audioDur()) { audioEnded(); return; }
-    try { if (off > 0) audioEl.currentTime = off; } catch (e) {}
+    var base = current.seg ? current.seg[0] : 0;
+    try { if (off + base > 0) audioEl.currentTime = base + off; } catch (e) {}
     btn.disabled = true; st.innerHTML = 'Đang mở audio…<small>Vui lòng chờ</small>';
     audioEl.play().then(function () {
       btn.classList.add('hidden'); btn.disabled = false;
       if (first) {
         var d = audioDur();
-        sess.start = Date.now(); sess.end = Date.now() + (d + CONFIG.LISTEN_EXTRA_SEC) * 1000; sess.dur = d;
+        sess.start = Date.now(); sess.end = Date.now() + (d + (current.baseId ? CONFIG.PART_EXTRA_SEC : CONFIG.LISTEN_EXTRA_SEC)) * 1000; sess.dur = d;
         LS.set('kpet_sess_' + current.id, sess);
         goFull();
       }
@@ -964,7 +1039,7 @@ function setupAudio() {
   });
   audioEl.addEventListener('seeking', function () {
     if (!sess.start || sess.audioDone) return;
-    var should = (Date.now() - sess.start) / 1000;
+    var should = (Date.now() - sess.start) / 1000 + (current.seg ? current.seg[0] : 0);
     if (Math.abs(audioEl.currentTime - should) > 3) audioEl.currentTime = should;
   });
   audioEl.addEventListener('ended', audioEnded);
@@ -973,7 +1048,7 @@ function setupAudio() {
 function audioEnded() {
   if (sess.audioDone) return;
   sess.audioDone = true; LS.set('kpet_sess_' + current.id, sess);
-  var st = document.getElementById('aState'); if (st) st.innerHTML = '✅ Audio đã kết thúc<small>Bạn có ' + Math.round(CONFIG.LISTEN_EXTRA_SEC / 60) + ' phút để kiểm tra và nộp bài</small>';
+  var st = document.getElementById('aState'); if (st) st.innerHTML = '✅ Audio đã kết thúc<small>Bạn có ' + Math.round((current.baseId ? CONFIG.PART_EXTRA_SEC : CONFIG.LISTEN_EXTRA_SEC) / 60) + ' phút để kiểm tra và nộp bài</small>';
   var b = document.getElementById('aPlay'); if (b) b.classList.add('hidden');
   var bar = document.getElementById('aBar'); if (bar) bar.style.width = '100%';
   if (audioEl) audioEl.pause();
@@ -983,7 +1058,7 @@ function audioEnded() {
 function lockLeft() {
   if (!sess.start) return Infinity;
   var el = (Date.now() - sess.start) / 1000;
-  if (current.type === 'Reading') return Math.min(CONFIG.READING_LOCK_MIN, current.minutes || CONFIG.READING_MINUTES) * 60 - el;
+  if (current.type === 'Reading') return current.baseId ? 0 : Math.min(CONFIG.READING_LOCK_MIN, current.minutes || CONFIG.READING_MINUTES) * 60 - el;
   return sess.audioDone ? 0 : (sess.dur || audioDur()) - el;
 }
 function tick() {
@@ -1067,7 +1142,10 @@ function doSubmit(auto, reason) {
     if (audioEl) { audioEl.pause(); }
     overlay(true, reason ? reason + ' Đang nộp bài…' : 'Đang nộp bài…');
     var dur = Math.round((Math.min(Date.now(), sess.end || Date.now()) - (sess.start || Date.now())) / 1000);
-    api('submit', { id: current.id, title: current.title, student: student, answers: sess.answers, duration: dur, viol: sess.viol || [] }).then(function (r) {
+    var pay = { id: current.baseId || current.id, title: current.title, student: student, answers: sess.answers, duration: dur, viol: sess.viol || [] };
+    if (current.baseId) { pay.from = current.range[0]; pay.to = current.range[1]; pay.partTitle = current.partTitle; pay.answers = {}; current.parts[0].nums.forEach(function (n) { if (sess.answers[n] != null) pay.answers[n] = sess.answers[n]; }); }
+    api('submit', pay).then(function (r) {
+      if (current.baseId) { if (r.review) r.review = r.review.filter(function (x) { return x.n >= current.range[0] && x.n <= current.range[1]; }); if (r.total !== current.count) { r.total = current.count; r.band = bandScore(current.type, r.score, r.total); } }
       submitting = false; overlay(false); monitor(false);
       if (audioEl) { audioEl.src = ''; audioEl = null; }
       LS.del('kpet_sess_' + current.id);
@@ -1140,6 +1218,7 @@ function renderWriting() {
     '</div></section></div>' +
     '<div class="bottom"><div class="ptabs"><button data-go="wp1">Part 1 <small id="t1c"></small></button><button data-go="wp2">Part 2 <small id="t2c"></small></button></div></div></div>';
   var root = document.getElementById('testRoot');
+  if (t.onlyPart) { var hideId = t.onlyPart === 1 ? 'wp2' : 'wp1', hs = document.getElementById(hideId); if (hs) hs.style.display = 'none'; var tb = root.querySelector('.ptabs [data-go="' + hideId + '"]'); if (tb) tb.style.display = 'none'; var rl = root.querySelector('.rule'); if (rl) rl.innerHTML = '✍️ Luyện riêng <b>Part ' + t.onlyPart + '</b> · khoảng <b>100 từ</b> · 🚫 Không dán chữ, không rời trang'; }
   var upd = function () {
     [['w1', 'p1', 't1c'], ['w2', 'p2', 't2c']].forEach(function (x) {
       var n = wordCount(a[x[1]]), el = document.getElementById(x[0] + 'c');
@@ -1187,15 +1266,15 @@ function prodSubmit(auto, reason) {
   if (current.type === 'Speaking') { if (auto) spFinish(reason); else toast('Hãy làm hết các phần, bài sẽ tự nộp khi kết thúc.'); return; }
   var a = sess.answers, n1 = wordCount(a.p1), n2 = wordCount(a.p2);
   var warn = [];
-  if (n1 < 20) warn.push('Part 1 mới có ' + n1 + ' từ');
-  if (!a.choice || n2 < 20) warn.push('Part 2 ' + (a.choice ? 'mới có ' + n2 + ' từ' : 'chưa chọn câu hỏi'));
+  if (n1 < 20 && current.onlyPart !== 2) warn.push('Part 1 mới có ' + n1 + ' từ');
+  if (current.onlyPart !== 1 && (!a.choice || n2 < 20)) warn.push('Part 2 ' + (a.choice ? 'mới có ' + n2 + ' từ' : 'chưa chọn câu hỏi'));
   var p = auto ? Promise.resolve(true) : modal('Nộp bài Writing?', (warn.length ? '⚠️ ' + warn.join('; ') + '.<br>' : '') + 'Part 1: <b>' + n1 + '</b> từ · Part 2: <b>' + n2 + '</b> từ. Nộp xong không sửa được nữa.', 'Nộp bài', 'Viết tiếp');
   p.then(function (ok) {
     if (!ok) return;
     submitting = true; clearInterval(timerId);
     overlay(true, (reason ? reason + ' ' : '') + 'Đang nộp bài và chấm bằng AI (khoảng 20–60 giây)…');
     var dur = Math.round((Math.min(Date.now(), sess.end) - sess.start) / 1000);
-    api('submit_writing', { id: current.id, title: current.title, student: student, p1: a.p1, p2: a.p2, choice: a.choice, q1: htmlText(current.q1), q2: htmlText(a.choice === 'Q3' ? current.q3 : current.q2), duration: dur, viol: sess.viol || [] }).then(function (r) {
+    api('submit_writing', { id: current.baseId || current.id, only: current.onlyPart || 0, title: current.title, student: student, p1: a.p1, p2: a.p2, choice: a.choice, q1: htmlText(current.q1), q2: htmlText(a.choice === 'Q3' ? current.q3 : current.q2), duration: dur, viol: sess.viol || [] }).then(function (r) {
       submitting = false; overlay(false); monitor(false);
       LS.del('kpet_sess_' + current.id);
       var h = LS.get('kpet_hist', {}); h[current.id] = { done: true }; LS.set('kpet_hist', h);
@@ -1286,6 +1365,7 @@ function spSteps(t) {
     tip: 'Thi thật bạn thảo luận với một thí sinh khác. Ở đây bạn tự nói: lần lượt nêu ưu/nhược điểm của từng lựa chọn, rồi chốt lựa chọn tốt nhất và giải thích vì sao.' });
   t.p4.forEach(function (q, i) { s.push({ part: 'Part 4', head: 'Part 4 – Question ' + (i + 1) + ' / ' + t.p4.length, q: q, say: (i ? '' : 'Now, some more questions about this topic. ') + q, rec: 30 }); });
   s.push({ part: 'End', head: 'Kết thúc', say: 'Thank you. That is the end of the test.', rec: 0, end: true });
+  if (t.onlyPart) s = s.filter(function (x) { return x.part === t.onlyPart || x.end; });
   return s;
 }
 function renderSpeaking() {
@@ -1411,7 +1491,7 @@ function spUpload(blob, url, dur) {
   var rd = new FileReader();
   rd.onload = function () {
     var b64 = String(rd.result).split(',')[1] || '';
-    api('submit_speaking', { id: current.id, title: current.title, student: student, audio: b64, mime: blob.type || 'audio/webm', duration: dur, timeline: sess.timeline.join('\n'), transcript: spTranscript(), viol: sess.viol || [] }).then(function (r) {
+    api('submit_speaking', { id: current.baseId || current.id, title: current.title, student: student, audio: b64, mime: blob.type || 'audio/webm', duration: dur, timeline: sess.timeline.join('\n'), transcript: spTranscript(), viol: sess.viol || [] }).then(function (r) {
       submitting = false; overlay(false);
       var h = LS.get('kpet_hist', {}); h[current.id] = { done: true }; LS.set('kpet_hist', h);
       prodResult(dur, 0, 0, url, r);

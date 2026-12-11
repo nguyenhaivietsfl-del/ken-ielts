@@ -840,9 +840,9 @@ function showPart(i) {
   curPart = i;
   var p = current.parts[i];
   var saved = (sess.hl || {})[i];
-  document.getElementById('ppane').innerHTML = '<article id="art">' + (saved || ('<div class="part-banner"><b>' + esc(p.title || ('Part ' + (i + 1))) + '</b> · ' + esc(p.intro || ('Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1])) + '</div><p class="hl-tip">🖍 Bôi đen chữ trong bài đọc rồi bấm <b>Tô vàng</b> để đánh dấu; bấm vào chỗ đã tô để xóa.</p>' + p.passage)) + '</article>';
+  document.getElementById('ppane').innerHTML = '<article id="art">' + (saved || ('<div class="part-banner"><b>' + esc(p.title || ('Part ' + (i + 1))) + '</b> · ' + esc(p.intro || ('Questions ' + p.nums[0] + '–' + p.nums[p.nums.length - 1])) + '</div><p class="hl-tip">🖍 Bôi đen chữ (bài đọc hoặc câu hỏi) rồi bấm <b>Tô vàng</b> hoặc <b>Ghi chú</b>; bấm vào chỗ đã tô để sửa ghi chú hoặc bỏ tô.</p>' + p.passage)) + '</article>';
   hideHl();
-  document.getElementById('qpane').innerHTML = '<div class="qwrap">' + partHTML(p, true) + '</div>';
+  document.getElementById('qpane').innerHTML = '<div class="qwrap">' + ((sess.qhl || {})[i] || partHTML(p, true)) + '</div>';
   [].forEach.call(document.querySelectorAll('#qpane input.ans'), function (el) { var v = sess.answers[el.getAttribute('data-n')]; if (v) { el.value = v; el.classList.add('filled'); } });
   document.getElementById('ppane').scrollTop = 0; document.getElementById('qpane').scrollTop = 0;
   drawNav();
@@ -924,6 +924,7 @@ function showHlAt(rect, mode) {
   bar.style.top = top + 'px'; bar.style.left = left + 'px';
 }
 function selInArt() {
+  if (window.KENHL) return null;
   var s = window.getSelection(), art = document.getElementById('art');
   if (!s || s.isCollapsed || !s.rangeCount || !art) return null;
   var r = s.getRangeAt(0);
@@ -947,7 +948,9 @@ function unwrap(m) { var p = m.parentNode; while (m.firstChild) p.insertBefore(m
 function saveHl() {
   var art = document.getElementById('art'); if (!art || !sess) return;
   sess.hl = sess.hl || {};
-  if (art.querySelector('mark.hl')) sess.hl[curPart] = art.innerHTML; else delete sess.hl[curPart];
+  if (art.querySelector('mark.hl,mark.khl')) sess.hl[curPart] = art.innerHTML; else delete sess.hl[curPart];
+  var qw = document.querySelector('#qpane .qwrap'); sess.qhl = sess.qhl || {};
+  if (qw && document.getElementById('ppane')) { if (qw.querySelector('mark.khl')) sess.qhl[curPart] = qw.innerHTML; else delete sess.qhl[curPart]; }
   LS.set('kpet_sess_' + current.id, sess);
 }
 var hlTimer = null;
@@ -1844,6 +1847,8 @@ if (MODE === 'demo') document.getElementById('demoBanner').classList.remove('hid
 route();
 </script>
 <footer class="ken-credit" style="text-align:center;font-size:12.5px;line-height:1.5;color:#7a7396;padding:18px 12px 22px;max-width:900px;margin:0 auto">Created by <b>Nguyen Hai Viet</b> – Lecturer at School of Foreign Languages, Thai Nguyen University<br><span style="opacity:.8">Tài liệu lưu hành nội bộ – For in-house use only</span></footer>
+<script src="../shared/ken-hl.js?v=1"></script>
+<script>KENHL.init({ zones: '.is-reading #art, .is-reading #qpane, .is-listening #qpane', onchange: function () { try { saveHl(); } catch (e) {} } });</script>
 <script src="../shared/ken-config.js?v=20261204b"></script>
 <script>window.KEN_ACCT={app:'pet',student:'ken_student',keys:['ken_student','kpet_'],skip:['kpet_demo_']};</script>
 <script src="../shared/ken-account.js"></script>

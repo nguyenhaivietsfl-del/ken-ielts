@@ -529,6 +529,7 @@ function drawSection() {
   var h = '<div class="exam-head"><div><span class="eyebrow">Test ' + t.n + ' · ' + (X.secs.length > 1 ? 'Phần ' + (X.si + 1) + '/' + X.secs.length + ' · ' : '') + SK[sk].name + '</span><h2 style="margin-top:8px">' + SK[sk].icon + ' ' + (p === 'G' ? 'Grammar' : p === 'V' ? 'Vocabulary' : SK[sk].name + ' · Part ' + p.charAt(1)) + '</h2></div>' +
     '<button class="btn ghost sm" id="exitBtn">⏸ Tạm dừng</button></div>';
   if (parts.length > 1) h += '<div class="ptabs">' + parts.map(function (x, i) { var c = countDone(x); return '<button data-pi="' + i + '" class="' + (i === X.pi ? 'on' : '') + '">' + (x === 'G' ? 'Grammar' : x === 'V' ? 'Vocabulary' : 'Part ' + x.charAt(1)) + '<span class="cnt">' + c[0] + '/' + c[1] + '</span></button>'; }).join('') + '</div>';
+  if (/^[RL]/.test(p)) h += '<div class="small muted" style="margin:4px 0">💡 Bôi đen chữ (bài đọc / câu hỏi) để <b>tô vàng</b> hoặc <b>ghi chú</b>.</div>';
   h += '<div id="pbody">' + renderPart(p, t) + '</div>';
   h += '<div class="nav-bottom"><button class="btn ghost" id="prevP"' + (X.pi === 0 ? ' disabled' : '') + '>← Phần trước</button>' +
     (X.pi < parts.length - 1 ? '<button class="btn primary" id="nextP">Phần tiếp →</button>' : '<button class="btn accent" id="subBtn">✔ Nộp bài ' + (SK[code] ? SK[code].short : PART[code].name) + '</button>') + '</div>';
@@ -984,6 +985,8 @@ if (/[?&]preview=1/.test(location.search)) setTimeout(function () { $('#pvBtn').
 </script>
 <script>window.KEN_ACCT={app:'aptis',student:'kap_student',keys:['kap_student','kap_hist','kap_done','kap_sess_','kap_view','kap_viol'],skip:['kap_q_']};</script>
 <script src="../shared/ken-account.js"></script>
+<script src="../shared/ken-hl.js?v=1"></script>
+<script>KENHL.init({ zones: '#pbody' });</script>
 <script src="../shared/ken-pass.js?v=1"></script>
 </body>
 </html>

@@ -306,6 +306,11 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#fff8e6}
 table.ai-tbl{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}table.ai-tbl th,table.ai-tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 table.ai-tbl th{width:34%;font-weight:600}table.ai-tbl td.sc{font-weight:800;white-space:nowrap;color:#5a3ea8;width:70px}
 .ai-fix div{padding:7px 10px;border-radius:8px;background:#fffdf8;border:1px solid var(--line);margin:6px 0}.ai-fix s{color:var(--bad)}.ai-fix b{color:var(--ok)}.ai-fix small{display:block;color:var(--muted)}
+.teach-banner{background:#fef3c7;color:#92400e;border-bottom:2px solid #fcd34d;padding:8px 14px;font-weight:700;font-size:14px;text-align:center}.teach-banner a{margin-left:8px;background:#92400e;color:#fff;border-radius:10px;padding:3px 10px;text-decoration:none}
+.opt.right{background:#dcfce7!important;border-color:#16a34a!important}.opt.right b{background:#16a34a!important;color:#fff!important}.opt.wrong{background:#fee2e2!important;border-color:#dc2626!important}
+input.ans.t-ok{background:#dcfce7;border-color:#16a34a}input.ans.t-bad{background:#fee2e2;border-color:#dc2626}
+.tfb{display:block;margin:6px 0 10px;padding:6px 10px;border-radius:10px;font-size:14.5px}span.tfb{display:inline-block;margin:4px 6px}.tfb.ok{background:#dcfce7;color:#14532d}.tfb.bad{background:#fff1f2;color:#9f1239}.txb{border:0;background:#fff;border-radius:8px;padding:2px 8px;margin-left:6px;cursor:pointer;font:inherit;font-size:13px}.txp{margin-top:6px;color:#334155;font-weight:400;white-space:pre-line}
+body.bigtxt #testRoot{font-size:21px}body.bigtxt .opt{font-size:20px}
 </style>
 </head>
 <body>
@@ -542,6 +547,76 @@ function demoApi(b) {
 /* ================= HỌC VIÊN ================= */
 var student = LS.get('ken_student', null);
 var timerId = null, current = null, sess = null, submitting = false, audioEl = null, curPart = 0;
+/* ================= CHẾ ĐỘ GIẢNG DẠY (gv.html → ?day=1) – không tính giờ, kiểm tra đáp án ngay từng câu ================= */
+var TEACH = /[?&]day=1/.test(location.search), TK = null;
+if (TEACH) {
+  var _lsGet = LS.get, _lsSet = LS.set;
+  LS.get = function (k, d) { if (/^kpet_(sess|hist)/.test(k)) return d; return _lsGet.call(LS, k, d); };
+  LS.set = function (k, v) { if (/^kpet_(sess|hist)/.test(k)) return; return _lsSet.call(LS, k, v); };
+  document.documentElement.classList.add('teach');
+}
+function b64u8(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function tkOpen(pw) {
+  return (window.TKE ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'data/tk.js?v=1'; s.onload = ok; s.onerror = function () { no(new Error('Không tải được dữ liệu đáp án.')); }; document.head.appendChild(s); }))
+    .then(function () { return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); })
+    .then(function (km) { return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64u8(TKE.s), iterations: TKE.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+    .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(TKE.i) }, k, b64u8(TKE.c)); })
+    .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); }, function (e) { if (e && /tải/.test(e.message)) throw e; throw new Error('Sai mật khẩu giáo viên.'); });
+}
+function teachLogin() {
+  var go = function (pw) {
+    return tkOpen(pw).then(function (d) {
+      TK = d; try { localStorage.setItem('kpet_tpw', pw); } catch (e) {}
+      student = { name: 'Giáo viên', sid: 'GV', school: '—', cls: 'Chế độ giảng dạy' };
+      var b = document.createElement('div'); b.className = 'teach-banner'; b.innerHTML = '👩‍🏫 Chế độ GIẢNG DẠY – không tính giờ, không giám sát, chọn đáp án là kiểm tra ngay · kết quả không gửi đi. <a href="./">Thoát</a>';
+      document.body.insertBefore(b, document.body.firstChild);
+      route();
+    });
+  };
+  var saved = ''; try { saved = localStorage.getItem('kpet_tpw') || ''; } catch (e) {}
+  var ask = function (msg) {
+    app.innerHTML = '<section class="hero"><form class="card" id="tlf" style="max-width:440px;margin:0 auto"><h2>👩‍🏫 PET – Chế độ giảng dạy</h2><p class="lead" style="font-size:15px">Nhập <b>mật khẩu giáo viên</b> (giống mật khẩu trang Giáo viên) để mở đề kèm đáp án.</p><label>Mật khẩu<input type="password" id="tpw" autocomplete="current-password"></label><div class="err-text" id="terr">' + esc(msg || '') + '</div><button class="btn primary big" type="submit">Vào dạy →</button></form></section>';
+    document.getElementById('tpw').focus();
+    document.getElementById('tlf').onsubmit = function (e) { e.preventDefault(); var b = this.querySelector('button'); b.disabled = true; b.textContent = 'Đang mở…'; go(document.getElementById('tpw').value).catch(function (er) { ask(er.message); }); };
+  };
+  if (saved) go(saved).catch(function () { ask(''); }); else ask('');
+}
+function tNums() { return current.type === 'Reading' ? current.parts[curPart].nums : [].concat.apply([], current.parts.map(function (p) { return p.nums; })); }
+function tCheck(n, reveal) {
+  var id = current.baseId || current.id, raw = ((TK.k || {})[id] || {})[n]; if (raw == null) return;
+  var pk = parseKey(raw), u = sess.answers[n], has = !!String(u || '').trim(), ok = has && pk.acc.indexOf(normAns(u)) > -1;
+  if (!has && !reveal) return;
+  var box = document.querySelector('#testRoot .opts[data-n="' + n + '"]'), inp = document.querySelector('#testRoot input.ans[data-n="' + n + '"]');
+  var old = document.getElementById('tfb' + n); if (old) old.remove();
+  var xp = ((TK.x || {})[id] || {})[n];
+  var fb = document.createElement(box ? 'div' : 'span'); fb.id = 'tfb' + n; fb.className = 'tfb ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = (ok ? '✓ Đúng' : (has ? '✗ ' : '👁 ') + 'Đáp án: <b>' + esc(pk.show) + '</b>') + (xp ? ' <button type="button" class="txb">💡 Giải thích</button><div class="txp hidden">' + esc(xp) + '</div>' : '');
+  if (box) {
+    [].forEach.call(box.querySelectorAll('.opt'), function (o) { var v = o.getAttribute('data-v'); o.classList.toggle('right', pk.acc.indexOf(normAns(v)) > -1); o.classList.toggle('wrong', !ok && v === u); });
+    box.parentNode.insertBefore(fb, box.nextSibling);
+  } else if (inp) { inp.classList.toggle('t-ok', ok); inp.classList.toggle('t-bad', has && !ok); inp.parentNode.insertBefore(fb, inp.nextSibling); }
+  var bt = fb.querySelector('.txb'); if (bt) bt.onclick = function () { fb.querySelector('.txp').classList.toggle('hidden'); };
+}
+function teachTest() {
+  var t = current, tm = document.getElementById('timer'), sb = document.getElementById('submitBtn'), rule = document.querySelector('#testRoot .rule');
+  if (tm) tm.textContent = '👩‍🏫 Giảng dạy';
+  if (rule) rule.innerHTML = '👩‍🏫 <b>Chế độ giảng dạy</b>: không tính giờ · bấm chọn đáp án là biết ngay đúng/sai · câu gõ chữ: gõ xong bấm Enter hoặc chạm ra ngoài · <button type="button" class="btn ghost" id="tBack" style="padding:4px 10px">← Danh sách đề</button> <button type="button" class="btn ghost" id="tBig" style="padding:4px 10px">🔍 Chữ to</button> <button type="button" class="btn ghost" id="tClr" style="padding:4px 10px">↺ Xoá câu trả lời</button>';
+  sb.textContent = '👁 Hiện tất cả đáp án'; sb.onclick = function () { tNums().forEach(function (n) { tCheck(n, true); }); };
+  document.getElementById('tBack').onclick = function () { if (audioEl) { audioEl.pause(); } var ta = document.getElementById('tAud'); if (ta) ta.pause(); setTesting(false); route(); };
+  document.getElementById('tBig').onclick = function () { document.body.classList.toggle('bigtxt'); };
+  document.getElementById('tClr').onclick = function () { sess.answers = {}; [].forEach.call(document.querySelectorAll('#testRoot .tfb'), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll('#testRoot input.ans'), function (x) { x.value = ''; x.className = x.className.replace(/\b(t-ok|t-bad|filled)\b/g, ''); }); [].forEach.call(document.querySelectorAll('#testRoot .opt'), function (x) { x.classList.remove('sel', 'right', 'wrong'); }); updateNav(); };
+  var root = document.getElementById('testRoot');
+  root.addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) setTimeout(function () { tCheck(b.parentNode.getAttribute('data-n')); }, 0); });
+  root.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('ans')) tCheck(e.target.getAttribute('data-n')); });
+  if (t.type === 'Listening') {
+    var ap = root.querySelector('.audio-panel'), seg = t.seg;
+    if (ap) {
+      ap.innerHTML = '<div class="audio-inner"><div class="a-state">🎧 Audio – giáo viên điều khiển<small>Phát, dừng, tua, nghe lại tuỳ ý</small></div><audio controls preload="metadata" id="tAud" style="width:100%" src="' + esc(t.audio || '') + '"></audio></div>';
+      var a = document.getElementById('tAud');
+      if (seg) { a.addEventListener('loadedmetadata', function () { a.currentTime = seg[0]; }, { once: true }); a.addEventListener('timeupdate', function () { if (a.currentTime > seg[1] + 1) a.pause(); }); }
+    }
+  }
+}
 
 function setTesting(on) { document.body.classList.toggle('testing', !!on); if (!on) { monitor(false); if (typeof hideHl === 'function') hideHl(); } }
 function updateWho() {
@@ -684,10 +759,10 @@ function startPart(id, k) {
       var limit = ty === 'Reading' ? c.minutes * 60 : 0;
       if (sess && sess.end && sess.end < Date.now()) { LS.del(key); sess = null; }
       if (!sess) sess = { answers: {}, viol: [], start: ty === 'Reading' ? Date.now() : 0, end: limit ? Date.now() + limit * 1000 : 0, audioDone: false };
-      LS.set(key, sess); curPart = 0; renderTest(); if (ty === 'Reading') goFull();
+      LS.set(key, sess); curPart = 0; renderTest(); if (ty === 'Reading' && !TEACH) goFull();
     }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
   };
-  if (old) return go();
+  if (old || TEACH) return go();
   var lp = (LPARTS || {})[id];
   modal('Luyện theo Part', '<b>' + esc(card.source || card.title) + ' · ' + ty + ' ' + info[0] + '</b><br>' + esc(info[1]) + '<br>' +
     (ty === 'Reading' ? '⏱ Thời gian <b>' + CONFIG.PART_READ_MIN[k] + ' phút</b>, nộp lúc nào cũng được. Hết giờ bài tự nộp.'
@@ -714,10 +789,10 @@ function startTest(id) {
       LS.set(key, sess);
       curPart = 0;
       renderTest();
-      if (t.type === 'Reading') goFull();
+      if (t.type === 'Reading' && !TEACH) goFull();
     }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
   };
-  if (old) return go();
+  if (old || TEACH) return go();
   var rd = card.type === 'Reading';
   if (IS_PROD(card)) return modal('Quy chế làm bài', prodRules(card), 'Tôi đã hiểu, vào thi', 'Để sau').then(function (ok) { if (ok) go(); });
   modal('Quy chế làm bài', '<b>' + esc(card.title || '') + '</b> · ' + esc(card.source || '') + '<br>' +
@@ -826,7 +901,8 @@ function renderTest() {
   };
   document.getElementById('qnav').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) jumpTo(+b.getAttribute('data-go')); };
   document.getElementById('submitBtn').onclick = function () { doSubmit(false); };
-  if (isR) setupDivider(); else setupAudio();
+  if (isR) setupDivider(); else if (!TEACH) setupAudio();
+  if (TEACH) { teachTest(); return; }
   monitor(true);
   clearInterval(timerId); tick(); timerId = setInterval(tick, 1000);
 }
@@ -846,6 +922,7 @@ function showPart(i) {
   [].forEach.call(document.querySelectorAll('#qpane input.ans'), function (el) { var v = sess.answers[el.getAttribute('data-n')]; if (v) { el.value = v; el.classList.add('filled'); } });
   document.getElementById('ppane').scrollTop = 0; document.getElementById('qpane').scrollTop = 0;
   drawNav();
+  if (TEACH && TK) { [].forEach.call(document.querySelectorAll('#testRoot .tfb'), function (x) { x.remove(); }); p.nums.forEach(function (n) { tCheck(n); }); }
 }
 function restoreOpts() {
   [].forEach.call(document.querySelectorAll('#testRoot .opts'), function (box) {
@@ -1834,6 +1911,7 @@ function goHome() { if (location.hash) location.hash = ''; else route(); }
 function route() {
   clearInterval(timerId); app.onclick = null;
   if (location.hash === '#admin') return renderAdmin();
+  if (TEACH && !TK) return teachLogin();
   updateWho();
   if (!student) return renderInfo();
   renderList();

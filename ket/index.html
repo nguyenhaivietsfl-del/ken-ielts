@@ -125,6 +125,9 @@ mark.hl{background:#fff176;color:inherit;padding:0;border-radius:2px}.hlmode mar
 .dochtml{overflow-x:auto}.dochtml img.docimg{max-width:100%;height:auto}.dochtml .opts{margin:4px 0 10px 30px}.dochtml .pics{margin:6px 0 12px 0}
 .opts.lets.il{display:inline-flex;margin:4px 0 4px 6px;vertical-align:middle}.dochtml b.qn{display:inline-block;min-width:26px;background:#14325f;color:#fff;border-radius:6px;text-align:center;padding:0 5px;margin-right:4px}
 .dochtml input.gap{width:150px}@media(max-width:560px){.dochtml input.gap{width:120px}.dochtml td{padding:4px 5px}}
+.teach-banner{background:#fef3c7;color:#92400e;border-bottom:2px solid #fcd34d;padding:8px 14px;font-weight:700;font-size:14px;text-align:center}.teach-banner a{margin-left:8px;background:#92400e;color:#fff;border-radius:10px;padding:3px 10px;text-decoration:none}
+.key.tk{display:inline-block;margin:4px 6px;padding:2px 8px;border-radius:8px;background:var(--oks)}.key.tk.bad{color:var(--bad);background:var(--bads)}
+body.bigtxt #paper{font-size:21px}
 </style>
 </head>
 <body>
@@ -136,6 +139,7 @@ mark.hl{background:#fff176;color:inherit;padding:0;border-radius:2px}.hlmode mar
 let DATA=null;const AUDIO={};const AB='https://nguyenhaivietsfl-del.github.io/ken-minitest/ket-audio/';const AMAP={extra_1:'k40_23',extra_2:'k40_1',extra_3:'k40_7',extra_4:'k40_12',v6_1:'k40_13',v6_2:'k40_14',v6_3:'k40_15',v6_4:'k40_26',v7_1:'k40_27',v7_2:'k40_28',v7_3:'k40_29',v7_4:'k40_30'};function akey(b,t,n){return (AMAP[b+'_'+t]||b+'_'+t)+'_'+n;}
 const PAPERS={rw:{name:'Reading & Writing',min:70,max:55},l:{name:'Listening',min:30,max:25}};
 const st={}; // state per key book-test-paper
+const TEACH=/[?&]day=1/.test(location.search);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function md(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/__([^_]+)__/g,'<i>$1</i>');}
 const GAPRE=/\*\*\((\d+)\)\*\*\s*……………/g;
@@ -422,14 +426,36 @@ function testView(book,test,paper,part){const B=DATA[book],T=B.tests[test];part=
     lpgo.hidden=true;lui();a.play().catch(()=>{lpgo.hidden=false;lpt.textContent='🎧 Bấm “Tiếp tục nghe” để phát tiếp từ chỗ đang dừng.';});};
   if(lpgo)lpgo.onclick=()=>{lpgo.hidden=true;LA&&LA.paused&&LA.src?LA.play().catch(()=>{lpgo.hidden=false;}):lplay();};
   lui();
+  if(TEACH){teachKET(root,T,paper,book,test,part);return;}
   if(S.done){S.done=false;finish();}else if(S.started){run();if(paper==='l'&&S.lp&&!S.lp.done)lplay();}show();}
+// ---- CHẾ ĐỘ GIẢNG DẠY (gv.html → ?day=1): không tính giờ, không giám sát, chọn là kiểm tra ngay
+function teachKET(root,T,paper,book,test,part){const K=(paper==='rw'?T.keyRW:T.keyL)||{};
+  const S={started:true,done:false,left:0};document.getElementById('intro').hidden=true;root.classList.remove('locked');root.classList.add('hlok');
+  const tm=document.getElementById('tm'),go=document.getElementById('go'),rs=document.getElementById('reset'),bm=document.getElementById('bmsg');
+  tm.textContent='👩‍🏫 Giảng dạy';tm.classList.remove('low');document.getElementById('hlb').hidden=true;document.getElementById('hlx').hidden=true;
+  bm.innerHTML='Chọn đáp án là kiểm tra ngay · ô chữ: gõ rồi Enter <button class="btn ghost" id="tbig" style="padding:4px 10px">🔍 Chữ to</button>';
+  go.disabled=false;go.textContent='👁 Hiện tất cả đáp án';rs.hidden=false;rs.textContent='↺ Xoá câu trả lời';
+  const fbOf=(el,q,ok,ans,show)=>{root.querySelector(`[data-tk="${q}"]`)?.remove();if(!show&&ok==null)return;const s=document.createElement('span');s.className='key tk'+(ok?'':' bad');s.dataset.tk=q;s.textContent=ok?'✓ Đúng':(ok===false?'✗ ':'👁 ')+'Đáp án: '+ans;el.after(s);};
+  const chkMc=(g,show)=>{const q=g.dataset.mc,k=K[q];if(!k)return;const sel=g.querySelector('.sel');if(!sel&&!show)return;const ok=sel?sel.dataset.v===k.mc:null;
+    g.querySelectorAll('[data-v]').forEach(o=>{o.classList.toggle('right',o.dataset.v===k.mc&&(ok!==false||true));o.classList.toggle('wrong',!!sel&&o===sel&&!ok);});fbOf(g,q,ok,k.mc,show);};
+  const chkTx=(inp,show)=>{const q=inp.dataset.q,k=K[q];if(!k)return;const v=inp.value.trim();if(!v&&!show)return;const ok=v?textOk(inp.value,k.txt||k.mc||''):null;inp.classList.toggle('right',ok===true);inp.classList.toggle('wrong',ok===false);fbOf(inp,q,ok,keyText(k),show);};
+  root.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(!o)return;const g=o.closest('[data-mc]');g.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');setTimeout(()=>chkMc(g),0);},true);
+  root.addEventListener('change',e=>{if(e.target.matches('input[data-q]'))chkTx(e.target);});
+  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-q]')){e.preventDefault();chkTx(e.target);}});
+  go.onclick=()=>{root.querySelectorAll('[data-mc]').forEach(g=>chkMc(g,true));root.querySelectorAll('input[data-q]').forEach(i=>chkTx(i,true));root.querySelectorAll('.must').forEach(m=>m.hidden=false);};
+  rs.onclick=()=>{root.querySelectorAll('.tk').forEach(x=>x.remove());root.querySelectorAll('.sel,.right,.wrong').forEach(x=>x.classList.remove('sel','right','wrong'));root.querySelectorAll('input[data-q]').forEach(i=>{i.value='';i.classList.remove('right','wrong');});};
+  document.getElementById('tbig').onclick=()=>document.body.classList.toggle('bigtxt');
+  const lp=document.getElementById('lp');if(lp)lp.hidden=true;
+  root.querySelectorAll('[data-lp]').forEach(x=>{const n=+x.dataset.lp;x.outerHTML=`<div class="lpart now">🎧 Part ${n} – giáo viên điều khiển (phát, dừng, tua, nghe lại tuỳ ý)<audio controls preload="metadata" style="width:100%;margin-top:6px" src="${AB+akey(book,test,n)}.mp3"></audio></div>`;});
+  CUR=null;}
 let LA=null;function lstop(){if(LA){LA._stop=true;LA.pause();LA.removeAttribute('src');LA.load();LA=null;}}
 function unmark(m){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}
 function confirmBox(msg,yes){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="box"><p>${esc(msg)}</p><button class="btn ghost">Hủy</button> <button class="btn">Đồng ý</button></div>`;document.body.appendChild(d);const [no,ok]=d.querySelectorAll('button');no.onclick=()=>d.remove();ok.onclick=()=>{d.remove();yes();};}
-function persist(){try{localStorage.setItem('ketweb',JSON.stringify(st))}catch(e){}}
+function persist(){if(TEACH)return;try{localStorage.setItem('ketweb',JSON.stringify(st))}catch(e){}}
 function route(){clearInterval(tick);lstop();CUR=null;document.querySelector('.splitcover')?.remove();splitOn=false;const h=location.hash.slice(1);if(h==='giao-vien'){teacherView();scrollTo(0,0);return;}window.SPK&&SPK.stop();const sm=h.match(/^(v6|v7|extra)-(\d)-s$/);if(sm&&window.SPK){SPK.view(sm[1],sm[2]);scrollTo(0,0);return;}const pm=h.match(/^part-(rw|l)-(\d)$/);if(pm){partHome(pm[1],+pm[2]);scrollTo(0,0);return;}if(h==='parts'){partHome('rw',0);scrollTo(0,0);return;}const m=h.match(/^([a-z0-9]+)-(\d+)-(rw|l)(?:-p(\d))?$/);if(m&&DATA[m[1]]&&DATA[m[1]].tests[m[2]])testView(m[1],m[2],m[3],m[4]);else{app.innerHTML=home();wireHome();}scrollTo(0,0);}
 const app=document.getElementById('app');
-try{Object.assign(st,JSON.parse(localStorage.getItem('ketweb')||'{}'))}catch(e){}
+try{if(!TEACH)Object.assign(st,JSON.parse(localStorage.getItem('ketweb')||'{}'))}catch(e){}
+if(TEACH){document.documentElement.classList.add('teach');const b=document.createElement('div');b.className='teach-banner';b.innerHTML='👩‍🏫 Chế độ GIẢNG DẠY – không tính giờ, không giám sát, chọn đáp án là kiểm tra ngay · không lưu, không gửi kết quả. <a href="./">Thoát</a>';document.body.insertBefore(b,document.body.firstChild);}
 fetch('data.json?v=20261210').then(r=>r.json()).then(d=>{const al=d._audio||[];delete d._audio;DATA=d;return al;}).then(list=>{list.forEach(f=>AUDIO[f]=1);route();});
 addEventListener('hashchange',route);
 </script>

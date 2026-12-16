@@ -93,6 +93,10 @@ body.testing main#app{max-width:none;padding:0}
 @keyframes pulse{to{opacity:.7}}
 .test-bar .btn{background:var(--accent);color:#3a2500;min-height:40px}
 .test-bar .btn[disabled]{background:rgba(255,255,255,.18);color:#fff;opacity:1}
+.teach-banner{background:#fef3c7;color:#92400e;border-bottom:2px solid #fcd34d;padding:8px 14px;font-weight:700;font-size:14px;text-align:center}.teach-banner a{margin-left:8px;background:#92400e;color:#fff;border-radius:10px;padding:3px 10px;text-decoration:none}
+input.ans.t-ok{background:#dcfce7!important;border-color:#16a34a!important}input.ans.t-bad{background:#fee2e2!important;border-color:#dc2626!important}
+.tfb{display:inline-block;margin:4px 6px;padding:3px 9px;border-radius:10px;font-size:14.5px}.tfb.ok{background:#dcfce7;color:#14532d}.tfb.bad{background:#fff1f2;color:#9f1239}
+body.bigtxt #testRoot{font-size:21px}body.bigtxt #testRoot input.ans{font-size:19px}
 .viol-chip{font-size:12px;background:var(--bad);border-radius:999px;padding:4px 9px;font-weight:700}
 .rule{background:#fff8e6;color:#6b4a00;font-size:13px;padding:6px 14px;border-bottom:1px solid #f1dfb4;text-align:center}
 .mtabs{display:none;background:#fff;border-bottom:1px solid var(--line)}
@@ -479,6 +483,83 @@ function demoApi(b) {
   }
   throw new Error('Yêu cầu không hợp lệ.');
 }
+/* ================= CHẾ ĐỘ GIẢNG DẠY (gv.html → ?day=1) – không tính giờ, không giám sát, kiểm tra đáp án ngay từng câu ================= */
+var TEACH = /[?&]day=1/.test(location.search), TK = null;
+if (TEACH) {
+  var _lsGet = LS.get, _lsSet = LS.set;
+  LS.get = function (k, d) { if (/^ken_(sess|hist)/.test(k)) return d; return _lsGet.call(LS, k, d); };
+  LS.set = function (k, v) { if (/^ken_(sess|hist)/.test(k)) return; return _lsSet.call(LS, k, v); };
+  document.documentElement.classList.add('teach');
+}
+function b64u8(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function tkOpen(pw) {
+  return (window.TKE ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'data/tk.js?v=1'; s.onload = ok; s.onerror = function () { no(new Error('Không tải được dữ liệu đáp án.')); }; document.head.appendChild(s); }))
+    .then(function () { return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); })
+    .then(function (km) { return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64u8(TKE.s), iterations: TKE.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+    .then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64u8(TKE.i) }, k, b64u8(TKE.c)); })
+    .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); }, function (e) { if (e && /tải/.test(e.message)) throw e; throw new Error('Sai mật khẩu giáo viên.'); });
+}
+function teachLogin() {
+  var go = function (pw) {
+    return tkOpen(pw).then(function (d) {
+      TK = d; TK.pw = pw; try { localStorage.setItem('kielts_tpw', pw); } catch (e) {}
+      student = { name: 'Giáo viên', sid: 'GV', school: '—', cls: 'Chế độ giảng dạy' };
+      var b = document.createElement('div'); b.className = 'teach-banner'; b.innerHTML = '👩‍🏫 Chế độ GIẢNG DẠY – không tính giờ, không giám sát, gõ đáp án là kiểm tra ngay · kết quả không gửi đi. <a href="./">Thoát</a>';
+      document.body.insertBefore(b, document.body.firstChild);
+      /* đề tự tạo trên trang GV: lấy đáp án từ máy chủ (không bắt buộc) */
+      try { api('admin_data', { pw: pw }).then(function (r) { (r.custom || []).forEach(function (c) { TK.k[c.id] = parseKeysText(c.keys); var g = keyGroups(TK.k[c.id]); if (g && g.length) TK.g[c.id] = g; }); }).catch(function () {}); } catch (e) {}
+      route();
+    });
+  };
+  var saved = ''; try { saved = localStorage.getItem('kielts_tpw') || ''; } catch (e) {}
+  var ask = function (msg) {
+    setTesting(false);
+    app.innerHTML = '<section class="hero"><form class="card" id="tlf" style="max-width:440px;margin:0 auto"><h2>👩‍🏫 KEN IELTS – Chế độ giảng dạy</h2><p class="lead" style="font-size:15px">Nhập <b>mật khẩu giáo viên</b> (giống mật khẩu trang Giáo viên) để mở đề kèm đáp án.</p><label>Mật khẩu<input type="password" id="tpw" autocomplete="current-password" style="display:block;width:100%;margin-top:6px"></label>' + (msg ? '<p style="color:var(--bad);font-weight:700">' + esc(msg) + '</p>' : '') + '<div class="row" style="margin-top:12px"><button class="btn primary" type="submit">Mở chế độ giảng dạy</button></div></form></section>';
+    document.getElementById('tpw').focus();
+    document.getElementById('tlf').onsubmit = function (e) { e.preventDefault(); var b = this.querySelector('button'); b.disabled = true; b.textContent = 'Đang mở…'; go(document.getElementById('tpw').value).catch(function (er) { ask(er.message); }); };
+  };
+  if (saved) go(saved).catch(function () { ask(''); }); else ask('');
+}
+function tNums() { return current.type === 'Reading' ? current.parts[curPart].nums : [].concat.apply([], current.parts.map(function (p) { return p.nums; })); }
+function tAcc(id, n) {
+  var K = (TK.k || {})[id] || {}; if (K[n] == null) return null;
+  var g = ((TK.g || {})[id] || []).filter(function (x) { return x.map(String).indexOf(String(n)) > -1; })[0];
+  if (!g) { var p = parseKey(K[n]); return { acc: p.acc, show: p.show }; }
+  var acc = [], shows = []; g.forEach(function (m) { if (K[m] != null) { var p = parseKey(K[m]); acc = acc.concat(p.acc); shows.push(p.show); } });
+  return { acc: acc, show: shows.join(' / ') + ' (any order)' };
+}
+function tCheck(n, reveal) {
+  var id = current.baseId || current.id, pk = tAcc(id, n); if (!pk) return;
+  var inp = document.querySelector('#testRoot input.ans[data-n="' + n + '"]'); if (!inp) return;
+  var u = inp.value, has = !!String(u || '').trim(), ok = has && pk.acc.indexOf(normAns(u)) > -1;
+  var old = document.getElementById('tfb' + n); if (old) old.remove();
+  inp.classList.remove('t-ok', 't-bad');
+  if (!has && !reveal) return;
+  var fb = document.createElement('span'); fb.id = 'tfb' + n; fb.className = 'tfb ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = ok ? '✓ Đúng' : (has ? '✗ ' : '👁 ') + 'Đáp án: <b>' + esc(pk.show) + '</b>';
+  inp.classList.toggle('t-ok', ok); inp.classList.toggle('t-bad', has && !ok); inp.parentNode.insertBefore(fb, inp.nextSibling);
+}
+function teachTest() {
+  var t = current, tm = document.getElementById('timer'), sb = document.getElementById('submitBtn'), rule = document.querySelector('#testRoot .rule');
+  if (tm) tm.textContent = '👩‍🏫 Giảng dạy';
+  if (rule) rule.innerHTML = '👩‍🏫 <b>Chế độ giảng dạy</b>: không tính giờ · gõ đáp án xong bấm <b>Enter</b> hoặc chạm ra ngoài là biết ngay đúng/sai · ' +
+    '<button type="button" class="btn ghost" id="tBack" style="padding:4px 10px">← Danh sách đề</button> <button type="button" class="btn ghost" id="tBig" style="padding:4px 10px">🔍 Chữ to</button> <button type="button" class="btn ghost" id="tClr" style="padding:4px 10px">↺ Xoá đáp án</button>';
+  sb.disabled = false; sb.textContent = '👁 Hiện tất cả đáp án'; sb.onclick = function () { tNums().forEach(function (n) { tCheck(n, true); }); };
+  document.getElementById('tBack').onclick = function () { var ta = document.getElementById('tAud'); if (ta) ta.pause(); setTesting(false); route(); };
+  document.getElementById('tBig').onclick = function () { document.body.classList.toggle('bigtxt'); };
+  document.getElementById('tClr').onclick = function () { sess.answers = {}; [].forEach.call(document.querySelectorAll('#testRoot .tfb'), function (x) { x.remove(); }); [].forEach.call(document.querySelectorAll('#testRoot input.ans'), function (x) { x.value = ''; x.classList.remove('t-ok', 't-bad', 'filled'); }); updateNav(); };
+  var root = document.getElementById('testRoot');
+  root.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('ans')) tCheck(e.target.getAttribute('data-n')); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('ans')) tCheck(e.target.getAttribute('data-n')); }, true);
+  if (t.type === 'Listening') {
+    var ap = root.querySelector('.audio-panel'), seg = t.seg;
+    if (ap) {
+      ap.innerHTML = '<div class="audio-inner"><div class="a-state">🎧 Audio – giáo viên điều khiển<small> · phát, dừng, tua, nghe lại tuỳ ý</small></div><audio controls preload="metadata" id="tAud" style="width:100%;margin-top:6px" src="' + esc(t.audio || '') + '"></audio></div>';
+      var a = document.getElementById('tAud');
+      if (seg) { a.addEventListener('loadedmetadata', function () { a.currentTime = seg[0]; }, { once: true }); a.addEventListener('timeupdate', function () { if (a.currentTime > seg[1] + 1) a.pause(); }); }
+    }
+  }
+}
 /* ================= HỌC VIÊN ================= */
 var student = LS.get('ken_student', null);
 var timerId = null, current = null, sess = null, submitting = false, audioEl = null, curPart = 0;
@@ -639,10 +720,10 @@ function startPart(id, k) {
       LS.set(key, sess);
       curPart = 0;
       renderTest();
-      if (isR) goFull();
+      if (isR && !TEACH) goFull();
     }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
   };
-  if (old) return go();
+  if (old || TEACH) return go();
   var px0 = (PARTS || []).filter(function (x) { return x.id === id && x.k === k; })[0], r = (px0 && px0.range) || PART_NUMS[card.type][k], lp = (LPARTS || {})[id];
   modal('Luyện theo phần', '<b>' + esc(card.title || '') + ' · ' + (isR ? 'Passage ' : 'Part ') + (k + 1) + '</b> (câu ' + r[0] + '–' + r[1] + ')<br>' +
     (isR ? '⏱ Thời gian <b>' + (k === 2 ? 30 : 20) + ' phút</b>, nộp bài lúc nào cũng được. Hết giờ bài tự nộp.<br>✍️ Điền đáp án bằng <b>chữ thường</b>.'
@@ -654,7 +735,7 @@ function startPart(id, k) {
 function startTest(id) {
   var card = allTests.filter(function (x) { return x.id === id; })[0] || { id: id };
   var key = 'ken_sess_' + id, old = LS.get(key, null);
-  if (IS_PROD(card)) { if (old && card.type === 'Writing') return startProd(card); return modal('Quy chế làm bài', prodRules(card), 'Tôi đã hiểu, vào thi', 'Để sau').then(function (ok) { if (ok) startProd(card); }); }
+  if (IS_PROD(card)) { if (TEACH) return startProd(card); if (old && card.type === 'Writing') return startProd(card); return modal('Quy chế làm bài', prodRules(card), 'Tôi đã hiểu, vào thi', 'Để sau').then(function (ok) { if (ok) startProd(card); }); }
   var go = function () {
     overlay(true, 'Đang mở đề…');
     (card.custom ? api('get', { id: id }).then(function (r) { return r.test; }) : getJSON('data/tests/' + id + '.json')).then(function (t) {
@@ -667,10 +748,10 @@ function startTest(id) {
       LS.set(key, sess);
       curPart = 0;
       renderTest();
-      if (t.type === 'Reading') goFull();
+      if (t.type === 'Reading' && !TEACH) goFull();
     }).catch(function (e) { overlay(false); modal('Không mở được đề', esc(e.message), 'Đóng', false); });
   };
-  if (old) return go();
+  if (old || TEACH) return go();
   var rd = card.type === 'Reading';
   modal('Quy chế làm bài', '<b>' + esc(card.title || '') + '</b><br>' +
     (rd ? '⏱ Thời gian 60 phút, chỉ được nộp sớm sau 50 phút. Hết giờ bài tự nộp.<br>✍️ Điền đáp án bằng <b>chữ thường</b>.'
@@ -769,7 +850,8 @@ function renderTest() {
   };
   document.getElementById('qnav').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) jumpTo(+b.getAttribute('data-go')); };
   document.getElementById('submitBtn').onclick = function () { doSubmit(false); };
-  if (isR) setupDivider(); else setupAudio();
+  if (isR) setupDivider(); else if (!TEACH) setupAudio();
+  if (TEACH) { teachTest(); return; }
   monitor(true);
   clearInterval(timerId); tick(); timerId = setInterval(tick, 1000);
 }
@@ -790,6 +872,7 @@ function showPart(i) {
   [].forEach.call(document.querySelectorAll('#qpane input.ans'), function (el) { var v = sess.answers[el.getAttribute('data-n')]; if (v) { el.value = v; el.classList.add('filled'); } });
   document.getElementById('ppane').scrollTop = 0; document.getElementById('qpane').scrollTop = 0;
   drawNav();
+  if (TEACH && TK) p.nums.forEach(function (n) { tCheck(n); });
 }
 function drawNav() {
   var p = current.parts[curPart];
@@ -1053,6 +1136,7 @@ function onFs() {
 }
 function checkSplit() { var s = isSplit(); if (s && !mon.split) violation('Chia đôi / thu nhỏ màn hình'); mon.split = s; }
 function monitor(on) {
+  if (TEACH) return;
   if (on === mon.on) return;
   mon.on = on;
   var f = on ? 'addEventListener' : 'removeEventListener';
@@ -1063,6 +1147,7 @@ function monitor(on) {
   else if (document.fullscreenElement && document.exitFullscreen) { mon.full = false; document.exitFullscreen().catch(function () {}); }
 }
 function violation(kind) {
+  if (TEACH) return;
   if (!mon.on || !sess || submitting) return;
   if (current.type === 'Listening' && !sess.start) return;
   var now = Date.now(); if (now - mon.last < 2000) return; mon.last = now;
@@ -1195,7 +1280,7 @@ function startProd(t) {
     sess = LS.get(key, null);
     if (sess && sess.end && sess.end < Date.now() - 6 * 3600e3) { LS.del(key); sess = null; }
     if (!sess) sess = { answers: { t1: '', t2: '' }, viol: [], start: Date.now(), end: Date.now() + t.minutes * 60000 };
-    LS.set(key, sess); renderWriting(); goFull();
+    LS.set(key, sess); renderWriting(); if (!TEACH) goFull();
   } else {
     sess = { answers: {}, viol: [], start: 0, end: 0, timeline: [], notes: '' };
     renderSpeaking();
@@ -1230,6 +1315,7 @@ function renderWriting() {
   ['paste', 'drop', 'copy', 'cut', 'contextmenu'].forEach(function (ev) { root.addEventListener(ev, function (e) { e.preventDefault(); if (ev === 'paste' || ev === 'drop') toast('Không được dán chữ vào bài viết.'); }); });
   root.addEventListener('click', function (e) { var g = e.target.closest('[data-go]'); if (g) document.getElementById(g.getAttribute('data-go')).scrollIntoView({ behavior: 'smooth' }); });
   document.getElementById('submitBtn').onclick = function () { prodSubmit(false); };
+  if (TEACH) { document.getElementById('timer').textContent = '👩‍🏫 Giảng dạy'; var sb2 = document.getElementById('submitBtn'); sb2.textContent = '← Danh sách đề'; sb2.onclick = function () { setTesting(false); route(); }; upd(); return; }
   upd(); monitor(true); showViol();
   clearInterval(timerId); prodTick(); timerId = setInterval(prodTick, 1000);
 }
@@ -1744,6 +1830,7 @@ function goHome() { if (location.hash) location.hash = ''; else route(); }
 function route() {
   clearInterval(timerId); app.onclick = null;
   if (location.hash === '#admin') return renderAdmin();
+  if (TEACH && !TK) return teachLogin();
   updateWho();
   if (!student) return renderInfo();
   renderList();

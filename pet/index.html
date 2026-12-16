@@ -721,7 +721,7 @@ function drawParts() {
   ps.onclick = function (e) { var b = e.target.closest('[data-p]'); if (b) { filt.part = b.getAttribute('data-p'); drawParts(); } };
   if (!LPARTS) { box.innerHTML = '<div class="loading">Đang tải…</div>'; getJSON('data/lparts.json').then(function (x) { LPARTS = x || {}; drawParts(); }).catch(function () { LPARTS = {}; drawParts(); }); return; }
   var a = filt.part.split('|'), type = a[0], k = +a[1], info = PART_INFO[type][k], hist = LS.get('kpet_hist', {}), q = filt.q.trim().toLowerCase();
-  var list = allTests.filter(function (t) { return t.type === type && !t.custom && (type !== 'Listening' || (LPARTS[t.id] && LPARTS[t.id].length === 5)) && (!filt.vol || volOf(t) === filt.vol) && (!q || (t.title + ' ' + t.source).toLowerCase().indexOf(q) > -1); });
+  var list = allTests.filter(function (t) { return t.type === type && !t.custom && !t.old && (type !== 'Listening' || (LPARTS[t.id] && LPARTS[t.id].length === 5)) && (!filt.vol || volOf(t) === filt.vol) && (!q || (t.title + ' ' + t.source).toLowerCase().indexOf(q) > -1); });
   if (!list.length) { box.innerHTML = '<div class="empty">Chưa có bài phù hợp.</div>'; return; }
   box.innerHTML = '<h3 class="vol-h">' + ic[type] + ' ' + type + ' ' + info[0] + ' <small>– ' + esc(info[1]) + ' (' + list.length + ' bài)</small></h3><div class="tests">' + list.map(function (t, i) {
     var pid = t.id + '-P' + (k + 1), h = hist[pid], ip = LS.get('kpet_sess_' + pid, null), lp = (LPARTS || {})[t.id];
@@ -1286,15 +1286,15 @@ function renderWriting() {
   app.innerHTML = '<div class="test is-writing" id="testRoot">' +
     '<div class="test-bar"><div class="tb-title"><b>' + esc(t.title) + '</b><small>' + esc(student.name) + ' · ' + esc(student.sid) + ' · ' + esc(t.source || '') + '</small></div>' +
     '<span class="viol-chip hidden" id="violChip"></span><div class="timer" id="timer">--:--</div><button class="btn" id="submitBtn">Nộp bài</button></div>' +
-    '<div class="rule">✍️ Làm <b>cả 2 phần</b> · mỗi bài khoảng <b>100 từ</b> · 🚫 Không dán chữ, không rời trang</div>' +
+    '<div class="rule">' + (t.old ? '✍️ Làm <b>cả 2 phần</b>: Question 6 (35–45 từ) và Question 7 hoặc 8 (≈100 từ) · 🚫 Không dán chữ, không rời trang' : '✍️ Làm <b>cả 2 phần</b> · mỗi bài khoảng <b>100 từ</b> · 🚫 Không dán chữ, không rời trang') + '</div>' +
     '<div class="test-body"><section class="pane questions" id="qpane"><div class="qwrap">' +
-    '<section class="wpart" id="wp1"><h3>Part 1 · Question 1 <small>(bắt buộc)</small></h3>' + t.q1 + box('w1', a.p1, 'Viết email của bạn ở đây…') + '</section>' +
-    '<section class="wpart" id="wp2"><h3>Part 2 · Chọn <b>một</b> trong hai câu</h3>' +
-    '<div class="choice"><button type="button" class="opt' + (a.choice === 'Q2' ? ' sel' : '') + '" data-c="Q2"><b>2</b><span>Article – bài báo</span></button><button type="button" class="opt' + (a.choice === 'Q3' ? ' sel' : '') + '" data-c="Q3"><b>3</b><span>Story – câu chuyện</span></button></div>' +
-    '<div class="wq ' + (a.choice === 'Q2' ? '' : 'hidden') + '" id="wq2"><h4>Question 2</h4>' + t.q2 + '</div>' +
-    '<div class="wq ' + (a.choice === 'Q3' ? '' : 'hidden') + '" id="wq3"><h4>Question 3</h4>' + t.q3 + '</div>' +
+    '<section class="wpart" id="wp1"><h3>' + (t.old ? 'Part 2 · Question 6 <small>(bắt buộc · 35–45 từ)</small>' : 'Part 1 · Question 1 <small>(bắt buộc)</small>') + '</h3>' + t.q1 + box('w1', a.p1, t.old ? 'Viết bài của bạn ở đây (35–45 từ)…' : 'Viết email của bạn ở đây…') + '</section>' +
+    '<section class="wpart" id="wp2"><h3>' + (t.old ? 'Part 3' : 'Part 2') + ' · Chọn <b>một</b> trong hai câu</h3>' +
+    '<div class="choice"><button type="button" class="opt' + (a.choice === 'Q2' ? ' sel' : '') + '" data-c="Q2"><b>' + (t.old ? '7' : '2') + '</b><span>' + (t.old ? 'Letter – thư' : 'Article – bài báo') + '</span></button><button type="button" class="opt' + (a.choice === 'Q3' ? ' sel' : '') + '" data-c="Q3"><b>' + (t.old ? '8' : '3') + '</b><span>Story – câu chuyện</span></button></div>' +
+    '<div class="wq ' + (a.choice === 'Q2' ? '' : 'hidden') + '" id="wq2"><h4>Question ' + (t.old ? '7' : '2') + '</h4>' + t.q2 + '</div>' +
+    '<div class="wq ' + (a.choice === 'Q3' ? '' : 'hidden') + '" id="wq3"><h4>Question ' + (t.old ? '8' : '3') + '</h4>' + t.q3 + '</div>' +
     '<div id="w2wrap" class="' + (a.choice ? '' : 'hidden') + '">' + box('w2', a.p2, 'Viết bài của bạn ở đây…') + '</div>' +
-    '<p class="inst" id="w2hint">' + (a.choice ? '' : '👆 Bấm chọn Question 2 hoặc Question 3 để bắt đầu viết.') + '</p></section>' +
+    '<p class="inst" id="w2hint">' + (a.choice ? '' : (t.old ? '👆 Bấm chọn Question 7 hoặc Question 8 để bắt đầu viết.' : '👆 Bấm chọn Question 2 hoặc Question 3 để bắt đầu viết.')) + '</p></section>' +
     '</div></section></div>' +
     '<div class="bottom"><div class="ptabs"><button data-go="wp1">Part 1 <small id="t1c"></small></button><button data-go="wp2">Part 2 <small id="t2c"></small></button></div></div></div>';
   var root = document.getElementById('testRoot');
@@ -1302,7 +1302,8 @@ function renderWriting() {
   var upd = function () {
     [['w1', 'p1', 't1c'], ['w2', 'p2', 't2c']].forEach(function (x) {
       var n = wordCount(a[x[1]]), el = document.getElementById(x[0] + 'c');
-      if (el) { el.textContent = n + ' từ' + (n < 80 ? ' · cần khoảng 100 từ' : n > 140 ? ' · hơi dài, khoảng 100 từ là đủ' : ' ✓'); el.className = 'wc ' + (n < 80 ? 'low' : n > 140 ? 'high' : 'ok'); }
+      var lo = 80, hi = 140, tg = 'khoảng 100 từ'; if (t.old && x[0] === 'w1') { lo = 35; hi = 50; tg = '35–45 từ'; }
+      if (el) { el.textContent = n + ' từ' + (n < lo ? ' · cần ' + tg : n > hi ? ' · hơi dài, ' + tg + ' là đủ' : ' ✓'); el.className = 'wc ' + (n < lo ? 'low' : n > hi ? 'high' : 'ok'); }
       document.getElementById(x[2]).textContent = '(' + n + ' từ)';
     });
   };
@@ -1319,7 +1320,7 @@ function renderWriting() {
         [].forEach.call(root.querySelectorAll('[data-c]'), function (b) { b.classList.toggle('sel', b === c); });
         document.getElementById('wq2').classList.toggle('hidden', v !== 'Q2'); document.getElementById('wq3').classList.toggle('hidden', v !== 'Q3');
         document.getElementById('w2wrap').classList.remove('hidden'); document.getElementById('w2hint').textContent = '';
-        if (v === 'Q3' && !a.p2.trim()) { a.p2 = current.first + ' '; document.getElementById('w2').value = a.p2; LS.set(key, sess); upd(); }
+        if (v === 'Q3' && current.first && !a.p2.trim()) { a.p2 = current.first + ' '; document.getElementById('w2').value = a.p2; LS.set(key, sess); upd(); }
       };
       if (a.choice && a.choice !== v && a.p2.trim() && a.p2.trim() !== current.first) modal('Đổi câu hỏi?', 'Bạn đã viết cho ' + a.choice + '. Đổi sang ' + v + ' thì phần đã viết vẫn giữ trong ô, hãy sửa lại cho phù hợp.', 'Đổi', 'Thôi').then(function (ok) { if (ok) go(); });
       else go();
@@ -1405,7 +1406,7 @@ function prodResult(dur, n1, n2, audioUrl, res) {
     '<span>Vi phạm</span><span>' + (nv ? '<b style="color:var(--bad)">' + nv + ' lần</b>' : 'Không') + '</span></div>' +
     (audioUrl ? '<p style="margin-top:14px"><b>Nghe lại bài của bạn:</b></p><audio controls src="' + audioUrl + '" style="width:100%"></audio>' : '') +
     '<div class="row" style="margin-top:18px"><button class="btn primary" id="backList">← Về danh sách đề</button></div></div>';
-  if (W && (t.notes.q1 || t.notes.q2)) html += '<div class="card review"><h2>Tự kiểm tra: bài của bạn đã có đủ các ý này chưa?</h2><p><b>Part 1 (email):</b> ' + esc(t.notes.q1) + '</p>' + (sess.answers.choice === 'Q2' && t.notes.q2 ? '<p><b>Part 2 (article):</b> ' + esc(t.notes.q2) + '</p>' : '') +
+  if (W && (t.notes.q1 || t.notes.q2)) html += '<div class="card review"><h2>Tự kiểm tra: bài của bạn đã có đủ các ý này chưa?</h2><p><b>' + (t.old ? 'Question 6' : 'Part 1 (email)') + ':</b> ' + esc(t.notes.q1) + '</p>' + (sess.answers.choice === 'Q2' && t.notes.q2 ? '<p><b>Part 2 (article):</b> ' + esc(t.notes.q2) + '</p>' : '') +
     '<p style="color:var(--muted);font-size:14px">Tiêu chí chấm PET: Content (đủ ý), Communicative Achievement (đúng thể loại, giọng văn), Organisation (bố cục, từ nối), Language (từ vựng, ngữ pháp).</p></div>';
   html = html.replace('<div class="card review">', aiCard(res) + '<div class="card review">');
   if (res && !html.match(/class="card review ai"|Chấm bằng AI/)) html += aiCard(res);
@@ -1584,7 +1585,7 @@ function spUpload(blob, url, dur) {
 }
 
 function prodRules(card) {
-  if (card.type === 'Writing') return '<b>' + esc(card.title) + '</b> · ' + esc(card.source || '') + '<br>⏱ Thời gian <b>45 phút</b>, hết giờ bài tự nộp.<br>✍️ Làm <b>cả hai phần</b>: Part 1 (email, bắt buộc) và Part 2 (chọn <b>article</b> hoặc <b>story</b>), mỗi bài khoảng <b>100 từ</b>. Máy tự đếm số từ.<br>🚫 Không được dán chữ, không chuyển tab, không mở ứng dụng khác hay chia đôi màn hình. Mọi lần vi phạm đều được ghi lại, đến lần thứ ' + CONFIG.MAX_VIOLATIONS + ' bài sẽ tự nộp.<br>📝 Bài làm được gửi cho giáo viên chấm.';
+  if (card.type === 'Writing') return '<b>' + esc(card.title) + '</b> · ' + esc(card.source || '') + '<br>⏱ Thời gian <b>45 phút</b>, hết giờ bài tự nộp.<br>✍️ Làm <b>cả hai phần</b>: ' + (card.old ? 'Question 6 (bắt buộc, 35–45 từ) và chọn Question 7 (<b>letter</b>) hoặc Question 8 (<b>story</b>) khoảng <b>100 từ</b>.' : 'Part 1 (email, bắt buộc) và Part 2 (chọn <b>article</b> hoặc <b>story</b>), mỗi bài khoảng <b>100 từ</b>.') + ' Máy tự đếm số từ.<br>🚫 Không được dán chữ, không chuyển tab, không mở ứng dụng khác hay chia đôi màn hình. Mọi lần vi phạm đều được ghi lại, đến lần thứ ' + CONFIG.MAX_VIOLATIONS + ' bài sẽ tự nộp.<br>📝 Bài làm được gửi cho giáo viên chấm.';
   return '<b>' + esc(card.title) + '</b> · ' + esc(card.source || '') + '<br>🎙 Bài nói được <b>ghi âm liên tục</b> (khoảng 12–14 phút) và gửi cho giáo viên chấm. Cần <b>micro</b> và nơi yên tĩnh; nên đeo tai nghe.<br>🔊 Máy đọc câu hỏi bằng tiếng Anh; câu hỏi cũng hiện trên màn hình. Mỗi câu có đồng hồ đếm ngược, hết giờ tự chuyển câu.<br>🗂 Part 1: trả lời câu hỏi về bản thân · Part 2: tả 2 bức ảnh, mỗi ảnh 1 phút · Part 3: nói về tình huống 2 phút · Part 4: trả lời câu hỏi mở rộng.<br>⚠️ Làm một lần từ đầu đến cuối, không dừng hay làm lại giữa chừng. Không tải lại trang.<br>🚫 Không chuyển tab hay mở ứng dụng khác; đến lần vi phạm thứ ' + CONFIG.MAX_VIOLATIONS + ' bài sẽ tự kết thúc và nộp.';
 }
 var adminSubsData = [];
@@ -1639,7 +1640,7 @@ function drawSubs() {
     var W = x.kind === 'Writing';
     return '<details class="sub-row"><summary><span class="tag ' + esc(x.kind) + '">' + esc(x.kind) + '</span><b>' + esc(x.name) + '</b><span>' + esc(x.sid) + ' · ' + esc(x.cls) + '</span><span>' + esc(x.testTitle) + '</span><span style="color:var(--muted)">' + esc(x.time) + '</span>' +
       (+x.violations ? '<span class="viol-chip" style="color:#fff">⚠ ' + esc(x.violations) + '</span>' : '') + (x.score ? '<span class="badge">Điểm: ' + esc(x.score) + '</span>' : '') + '</summary>' +
-      (W ? '<p><b>Part 1 – email</b> (' + esc(x.words1) + ' từ)</p><pre>' + esc(x.p1) + '</pre><p><b>Part 2 – ' + (x.choice === 'Q3' ? 'story' : 'article') + '</b> (' + esc(x.words2) + ' từ)</p><pre>' + esc(x.p2) + '</pre>'
+      (W ? '<p><b>' + (/^OP/.test(x.testId || '') ? 'Question 6' : 'Part 1 – email') + '</b> (' + esc(x.words1) + ' từ)</p><pre>' + esc(x.p1) + '</pre><p><b>' + (/^OP/.test(x.testId || '') ? (x.choice === 'Q3' ? 'Question 8 – story' : 'Question 7 – letter') : 'Part 2 – ' + (x.choice === 'Q3' ? 'story' : 'article')) + '</b> (' + esc(x.words2) + ' từ)</p><pre>' + esc(x.p2) + '</pre>'
         : '<p>' + (/^https?:/.test(x.audioUrl) ? '<a class="btn primary sm" href="' + esc(x.audioUrl) + '" target="_blank" rel="noopener">🎧 Mở file ghi âm</a>' : esc(x.audioUrl || '')) + ' · ' + esc(x.duration) + ' phút</p><pre>' + esc(x.timeline) + '</pre>') +
       (x.violLog ? '<p style="color:var(--bad);font-size:13px">Vi phạm: ' + esc(x.violLog) + '</p>' : '') + (x.comment ? '<p><b>Nhận xét:</b> ' + esc(x.comment) + '</p>' : '') + (x.aiRes ? aiCard(x.aiRes).replace(' id="aiBox"', '') : '') + (x.aiErr ? '<p style="color:var(--bad)">AI: ' + esc(x.aiErr) + '</p>' : '') +
       '<p><button class="btn sm' + (x.score ? '' : ' primary') + '" data-ai="' + adminSubsData.indexOf(x) + '">' + (x.score ? '🔄 Chấm lại bằng AI' : '🤖 Chấm bằng AI') + '</button></p></details>';

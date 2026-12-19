@@ -463,5 +463,9 @@ addEventListener('hashchange',route);
 <script>KENHL.init({ zones: '#paper.hlok' });</script>
 <script src="../shared/ken-pass.js?v=2"></script>
 <script src="speaking.js?v=20261210"></script>
+<script>window.TNAV_CFG = { item: 'a[href^="#"]:not([href^="#part-"]):not([href="#home"]):not([href="#giao-vien"]):not([href="#parts"]):not([href="#"])', parent: 'a[href^="#part-"]',
+  capture: function () { return !/^#[^-]+-\d+-/.test(location.hash); },
+  inEx: function () { return /^#[^-]+-\d+-/.test(location.hash); } };</script>
+<script src="../tnav.js?v=1"></script>
 </body>
 </html>

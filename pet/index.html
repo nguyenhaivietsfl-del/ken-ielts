@@ -1932,5 +1932,12 @@ route();
 <script>window.KEN_ACCT={app:'pet',student:'ken_student',keys:['ken_student','kpet_'],skip:['kpet_demo_']};</script>
 <script src="../shared/ken-account.js"></script>
 <script src="../shared/ken-pass.js?v=1"></script>
+<script>window.TNAV_CFG = { avoid: '#testRoot .bottom, #qnav', item: '#tests [data-start], #tests [data-part], #tests [data-pt]', parent: '#psub [data-p]',
+  capture: function () { return !document.body.classList.contains('testing'); },
+  inEx: function () { return document.body.classList.contains('testing'); },
+  up: function () { var a = document.getElementById('tAud'); if (a) a.pause(); try { if (audioEl) audioEl.pause(); } catch (e) {} setTesting(false); route(); },
+  upParent: function () { this.up(); },
+  label: function (el) { var c = el.closest('.tcard'), h = c && c.querySelector('h3'), t = el.textContent.trim(); return (h ? h.textContent : '') + (/^(Bắt đầu|Làm lại|Làm tiếp)/.test(t) || !h ? '' : ' – ' + t); } };</script>
+<script src="../tnav.js?v=1"></script>
 </body>
 </html>

@@ -266,6 +266,14 @@ table.ai-tbl th{width:34%;font-weight:600}table.ai-tbl td.sc{font-weight:800;whi
 #art .ptitle{font-size:20px;text-align:center;margin:8px 0 2px}#art .psub{text-align:center;margin:0 0 10px}
 #art .plab{font-family:system-ui,sans-serif;color:#1d4f86;margin-right:4px}
 </style>
+<style id="gvgridcss">
+.gvt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.gvt button{border:1px solid #dfe3ec;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;color:#3d4a66}.gvt button.on{background:#14213d;color:#fff;border-color:#14213d}
+.gvg{overflow:auto;max-height:72vh;border:1px solid #dfe3ec;border-radius:12px;background:#fff}.gvg table{border-collapse:collapse;width:100%;font-size:15px}
+.gvg th,.gvg td{padding:10px 12px;border-bottom:1px solid #dfe3ec;text-align:left;vertical-align:middle;color:#14213d}.gvg th{background:#f8f9fb;position:sticky;top:0;z-index:1;font-size:12.5px;font-weight:700;color:#3d4a66}
+.gvg th.h{text-align:center;min-width:72px;max-width:130px;white-space:normal;line-height:1.25}.gvg td.c{text-align:center;white-space:nowrap}.gvg .l{display:block;font-size:12.5px;color:#6b7590;margin-top:2px}
+.gvg .nm{min-width:190px}.gvg .nm b{font-size:15.5px}.gvg .nm span{display:block;color:#6b7590;font-size:13px}
+.gvp{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}.gvp.ok{background:#e6f4ec;color:#1b7a4b}.gvp.bad{background:#fbe9e7;color:#b3261e}
+</style>
 </head>
 <body>
 <div class="demo-banner hidden" id="demoBanner">Chế độ dùng thử: kết quả chỉ lưu trên máy này. Mật khẩu giáo viên thử: <b>ken2026</b></div>
@@ -1722,8 +1730,8 @@ function adminResults() {
       '<select id="fTest"><option value="">Tất cả đề</option>' + uniq('testTitle').map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>' +
       '<select id="fSchool"><option value="">Tất cả trường</option>' + uniq('school').map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>' +
       '<input id="fCls" placeholder="Lọc theo lớp…"><input id="fName" placeholder="Tìm tên / mã SV…"></div>' +
-      '<div class="stats" id="stats"></div><div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="csv">⬇ Tải file Excel (CSV)</button><button class="btn ghost sm" id="reload">↻ Làm mới</button></div>' +
-      '<div class="tbl-wrap"><table class="res"><thead><tr><th>Thời gian</th><th>Họ tên</th><th>Mã SV/HS</th><th>Trường</th><th>Lớp</th><th>Đề</th><th>Điểm</th><th>Band</th><th>Phút</th><th>Vi phạm</th></tr></thead><tbody id="rtb"></tbody></table></div>';
+      '<div class="gvt" id="gvt"><button data-rv="grid">📊 Tiến độ từng học viên</button><button data-rv="list">📋 Danh sách bài nộp</button></div><div class="stats" id="stats"></div><div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="csv">⬇ Tải file Excel (CSV)</button><button class="btn ghost sm" id="reload">↻ Làm mới</button></div>' +
+      '<div id="gvgrid"></div><div class="tbl-wrap" id="gvlist"><table class="res"><thead><tr><th>Thời gian</th><th>Họ tên</th><th>Mã SV/HS</th><th>Trường</th><th>Lớp</th><th>Đề</th><th>Điểm</th><th>Band</th><th>Phút</th><th>Vi phạm</th></tr></thead><tbody id="rtb"></tbody></table></div>';
     ['fTest', 'fSchool', 'fCls', 'fName'].forEach(function (id) { document.getElementById(id).addEventListener('input', drawRes); });
     document.getElementById('csv').onclick = downloadCSV;
     document.getElementById('reload').onclick = adminResults;
@@ -1737,6 +1745,17 @@ function filteredRes() {
     return (!ft || String(x.testTitle).toLowerCase() === ft) && (!fs || String(x.school).toLowerCase() === fs) && (!fc || String(x.cls).toLowerCase().indexOf(fc) > -1) && (!fn || (x.name + ' ' + x.sid).toLowerCase().indexOf(fn) > -1);
   });
 }
+
+var RV = (function () { try { return localStorage.getItem('ken_rv') || 'grid'; } catch (e) { return 'grid'; } })();
+function gvGrid(rows) {
+  var S = {}, T = {}, TL = [];
+  rows.forEach(function (x) { var t = String(x.testTitle || '').trim(); if (!t) return; if (!T[t]) { T[t] = 1; TL.push(t); } var k = String(x.sid).toLowerCase() + '|' + String(x.cls || '').toLowerCase(); var o = S[k] = S[k] || { name: x.name, sid: x.sid, cls: x.cls, school: x.school, m: {} }; var tot = +x.total || 0, sc = +x.score || 0, p = tot ? Math.round(sc / tot * 100) : null; var c = o.m[t] = o.m[t] || { n: 0, p: -1, s: '', v: 0 }; c.n++; if (+x.violations) c.v++; if (p != null && p > c.p) { c.p = p; c.s = sc + '/' + tot; } });
+  TL.sort(function (a, b) { return a.localeCompare(b, 'vi', { numeric: true }); });
+  var A = Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return String(a.cls).localeCompare(String(b.cls), 'vi', { numeric: true }) || String(a.name).localeCompare(String(b.name), 'vi'); });
+  if (!A.length) return '<p style="text-align:center;padding:24px;color:#6b7590">Chưa có kết quả.</p>';
+  return '<p style="margin:0 0 8px;color:#6b7590;font-size:14px">Mỗi ô: điểm cao nhất và số lần làm · <span class="gvp ok">✓</span> đạt (≥ 70%) · <span class="gvp bad">%</span> chưa đạt · – chưa làm. Lọc theo lớp / đề ở trên để bảng gọn hơn.</p><div class="gvg"><table><thead><tr><th>Học viên</th><th>Lớp</th>' + TL.map(function (t) { return '<th class="h" title="' + esc(t) + '">' + esc(t.length > 40 ? t.slice(0, 38) + '…' : t) + '</th>'; }).join('') + '<th class="h">Hoàn thành</th></tr></thead><tbody>' +
+    A.map(function (o) { var k = 0; return '<tr><td class="nm"><b>' + esc(o.name) + '</b><span>' + esc(o.sid) + (o.school ? ' · ' + esc(o.school) : '') + '</span></td><td>' + esc(o.cls) + '</td>' + TL.map(function (t) { var c = o.m[t]; if (!c) return '<td class="c" style="color:#6b7590">–</td>'; var ok = c.p >= 70; if (ok) k++; return '<td class="c"><span class="gvp ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ ' : '') + (c.p >= 0 ? c.p + '%' : '?') + '</span><span class="l">' + esc(c.s) + ' · ' + c.n + ' lần' + (c.v ? ' · ⚠️' : '') + '</span></td>'; }).join('') + '<td class="c"><b>' + k + '/' + TL.length + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+}
 function drawRes() {
   var rows = filteredRes();
   var avg = rows.length ? rows.reduce(function (s, x) { return s + (+x.band || 0); }, 0) / rows.length : 0;
@@ -1746,6 +1765,8 @@ function drawRes() {
   document.getElementById('rtb').innerHTML = rows.length ? rows.map(function (x) {
     return '<tr title="' + esc(x.violLog || '') + '"><td>' + esc(x.time) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.sid) + '</td><td>' + esc(x.school) + '</td><td>' + esc(x.cls) + '</td><td>' + esc(x.testTitle) + '</td><td><b>' + esc(x.score) + '</b>/' + esc(x.total) + '</td><td>' + esc(x.band) + '</td><td>' + esc(x.duration) + '</td><td class="' + (+x.violations ? 'v-bad' : '') + '">' + (+x.violations || 0) + '</td></tr>';
   }).join('') : '<tr><td colspan="10" class="empty">Chưa có kết quả.</td></tr>';
+  var gt = document.getElementById('gvt'); if (gt) { [].forEach.call(gt.children, function (b) { b.className = b.getAttribute('data-rv') === RV ? 'on' : ''; }); gt.onclick = function (e) { var b = e.target.closest('[data-rv]'); if (!b) return; RV = b.getAttribute('data-rv'); try { localStorage.setItem('ken_rv', RV); } catch (_) {} drawRes(); }; }
+  document.getElementById('gvlist').style.display = RV === 'grid' ? 'none' : ''; document.getElementById('gvgrid').innerHTML = RV === 'grid' ? gvGrid(rows) : '';
 }
 function downloadCSV() {
   var cols = ['time', 'name', 'sid', 'school', 'cls', 'testTitle', 'type', 'score', 'total', 'band', 'duration', 'violations', 'violLog', 'detail'];
